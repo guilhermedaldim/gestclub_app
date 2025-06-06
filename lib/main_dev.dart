@@ -1,4 +1,4 @@
-import 'package:uniclub_core/uniclub_core.dart';
+import 'package:gestclub_core/gestclub_core.dart';
 import 'main.dart' as main_common;
 
 Future<void> main() async {

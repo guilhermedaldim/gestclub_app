@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:uniclub_core/uniclub_core.dart';
+import 'package:gestclub_core/gestclub_core.dart';
 
 void main() {
   const String flavor = String.fromEnvironment('FLAVOR');

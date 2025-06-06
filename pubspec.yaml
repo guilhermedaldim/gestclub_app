@@ -10,8 +10,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  uniclub_core:
-    path: ../uniclub_core
+  gestclub_core:
+    path: ../gestclub_core
 
 dev_dependencies:
   flutter_test:
