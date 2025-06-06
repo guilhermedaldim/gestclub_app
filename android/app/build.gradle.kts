@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.uniclub_app"
+    namespace = "com.example.gestclub_app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +21,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.uniclub_app"
+        applicationId = "com.example.gestclub_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -31,10 +31,21 @@ android {
     }
 
     buildTypes {
-        release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+        getByName("debug") {}
+        getByName("release") {}
+    }
+
+    flavorDimensions += "default"
+    productFlavors {
+        create("dev") {
+            dimension = "default"
+            resValue(type = "string", name = "app_name", value = "GestClub App Dev")
+            applicationIdSuffix = "dev"
+        }
+
+        create("prod") {
+            dimension = "default"
+            resValue(type = "string", name = "app_name", value = "GestClub App")
         }
     }
 }

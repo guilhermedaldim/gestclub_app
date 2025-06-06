@@ -1,15 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:uniclub_core/uniclub_core.dart';
+import 'main.dart' as main_common;
 
-void main() {
-  const flavor = FlavorTypes.dev;
-  final featureFlags = FeatureFlags.fromFlavor(flavor);
-
-  runApp(
-    AppRoot(
-      clientId: 'uniclub_app',
-      clientName: 'UniClub - App - ${AppFlavor.flavorMessage}',
-      featureFlags: featureFlags,
-    ),
-  );
+Future<void> main() async {
+  AppFlavor.flavorType = FlavorTypes.dev;
+  main_common.main();
 }

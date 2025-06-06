@@ -1,5 +1,5 @@
-name: uniclub_app
-description: "Uniclub App - Gerenciador de clubes."
+name: gestclub_app
+description: "GestClub App - Gerenciador de clubes."
 publish_to: 'none'
 version: 0.1.0
 resolution: workspace
@@ -20,3 +20,4 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  default-flavor: dev

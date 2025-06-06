@@ -1,12 +1,15 @@
-import 'package:uniclub_app/main.dart' as prod;
-import 'package:uniclub_app/main.dart' as dev;
+import 'package:flutter/material.dart';
+import 'package:uniclub_core/uniclub_core.dart';
 
 void main() {
   const String flavor = String.fromEnvironment('FLAVOR');
+  FeatureFlags featureFlags = FeatureFlags.fromFlavor(AppFlavor.flavorType);
 
-  if (flavor == 'prod') {
-    prod.main();
-  } else {
-    dev.main();
-  }
+  runApp(
+    AppRoot(
+      clientId: 'uniclub_app',
+      clientName: 'Uniclub App $flavor',
+      featureFlags: featureFlags,
+    ),
+  );
 }
