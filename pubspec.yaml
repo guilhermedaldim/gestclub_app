@@ -19,6 +19,7 @@ dependencies:
   gestclub_design_system:
     path: ../gestclub_design_system
 
+  bloc: ^9.0.0
   flutter_bloc: ^9.1.1
   firebase_auth: ^5.0.0
   firebase_core: ^3.13.1
