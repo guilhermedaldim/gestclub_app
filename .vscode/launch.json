@@ -28,5 +28,17 @@
                 "--dart-define=ENVIRONMENT=prod"
             ]
         },
+        {
+            "name": "GestClub App Dev Web",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_dev.dart",
+            "args": [
+                "-d",
+                "chrome",
+                "--web-experimental-hot-reload",
+            ]
+        },
+        
     ]
 }

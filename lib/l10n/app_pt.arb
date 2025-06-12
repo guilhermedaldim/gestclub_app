@@ -1,0 +1,10 @@
+{
+  "loginEmailInput": "E-mail",
+  "loginPasswordInput": "Senha",
+  "loginForgetPasswordText": "Esqueceu sua senha?",
+  "loginEnterButton": "Entrar",
+  "loginEmailValidatorInformeEmail": "Informe seu e-mail",
+  "loginEmailValidatorEmailInvalido": "E-mail inválido",
+  "loginPasswordValidatorInformeSenha": "Informe sua senha",
+  "loginEmailForgetPasswordEmailSuccess": "E-mail enviado com sucesso!"
+}

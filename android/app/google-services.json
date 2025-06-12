@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1025241553157",
+    "project_id": "gestclub-app-dev",
+    "storage_bucket": "gestclub-app-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1025241553157:android:4472bd131b3cd20f89bf6c",
+        "android_client_info": {
+          "package_name": "com.example.gestclub_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAk8H8BUVurBFsq5R_CIihp9jmQNVqOmCQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
