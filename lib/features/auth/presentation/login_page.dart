@@ -52,14 +52,14 @@ class _LoginPageState extends State<LoginPage> {
               ),
               emailInput: GestClubInput(
                 controller: emailController,
-                label: 'E-mail',
+                label: AppLocalizations.of(context)!.loginEmailInput,
                 validator: emailValidator,
               ),
               passwordInput: BlocBuilder<PasswordVisibilityCubit, bool>(
                 builder: (context, isVisible) {
                   return GestClubInput(
                     controller: passwordController,
-                    label: 'Senha',
+                    label: AppLocalizations.of(context)!.loginPasswordInput,
                     obscure: isVisible,
                     validator: passwordValidator,
                     suffixIcon: Padding(
@@ -75,11 +75,11 @@ class _LoginPageState extends State<LoginPage> {
                 },
               ),
               forgetPasswordButton: GestClubTextButton(
-                text: 'Esqueceu sua senha?',
+                text: AppLocalizations.of(context)!.loginForgetPasswordText,
                 onPressed: forgotPassword,
               ),
               button: GestClubElevatedButton(
-                text: 'Entrar',
+                text: AppLocalizations.of(context)!.loginEnterButton,
                 isLoading: isLoading,
                 onPressed: signIn,
               ),
@@ -116,7 +116,9 @@ class _LoginPageState extends State<LoginPage> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showGestClubSnackBar(
           context: context,
-          message: 'E-mail enviado com sucesso!',
+          message: AppLocalizations.of(
+            context,
+          )!.loginEmailForgetPasswordEmailSuccess,
           backgroundColor: GestClubColors.green,
         );
       });
@@ -125,12 +127,12 @@ class _LoginPageState extends State<LoginPage> {
 
   String? emailValidator(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Informe seu e-mail';
+      return AppLocalizations.of(context)!.loginEmailValidatorInformeEmail;
     }
 
     final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
     if (!emailRegex.hasMatch(value)) {
-      return 'E-mail inválido';
+      return AppLocalizations.of(context)!.loginEmailValidatorEmailInvalido;
     }
 
     return null;
@@ -138,7 +140,7 @@ class _LoginPageState extends State<LoginPage> {
 
   String? passwordValidator(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Informe sua senha';
+      return AppLocalizations.of(context)!.loginPasswordValidatorInformeSenha;
     }
 
     return null;
