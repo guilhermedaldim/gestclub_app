@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gestclub_app/core/extension/gestclub_app_extension.dart';
 import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
-import 'package:get_it/get_it.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -25,18 +25,15 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   void initState() {
-    _authBloc = GetIt.instance.get<AuthBloc>();
+    _authBloc = context.getIt.get<AuthBloc>();
     _passwordVisibilityCubit = PasswordVisibilityCubit();
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => _authBloc),
-        BlocProvider(create: (context) => _passwordVisibilityCubit),
-      ],
+    return BlocProvider(
+      create: (context) => _passwordVisibilityCubit,
       child: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
           handleAuthState(state);
@@ -108,8 +105,7 @@ class _LoginPageState extends State<LoginPage> {
 
     if (state is SuccessState) {
       isLoading = false;
-      print('${state.user}');
-      //TODO navegar para home
+      context.router.go(GestClubConstants.pathHome);
     }
 
     if (state is ForgotPasswordSuccessState) {
