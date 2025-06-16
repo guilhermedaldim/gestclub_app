@@ -13,127 +13,148 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late final AuthBloc _authBloc;
+  late final EventsBloc _eventsBloc;
 
   @override
   void initState() {
     _authBloc = context.getIt.get<AuthBloc>();
+    _eventsBloc = context.getIt.get<EventsBloc>();
+    _eventsBloc.add(EventsEvent.getEvents());
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AuthBloc, AuthState>(
-      builder: (context, state) {
-        final user = state is SuccessState ? state.user : null;
+    return BlocProvider(
+      create: (context) => context.getIt.get<EventsBloc>(),
+      child: BlocBuilder<AuthBloc, AuthState>(
+        builder: (context, state) {
+          final user = state is SuccessAuthState ? state.user : null;
 
-        if (state is LogoutSuccessState) {
-          context.router.go(GestClubConstants.pathLogin);
-        }
+          if (state is LogoutSuccessAuthState) {
+            context.router.go(GestClubConstants.pathLogin);
+          }
 
-        return Scaffold(
-          appBar: AppBar(
-            title: Text('GestClub', style: GestClubTypography.body),
-            centerTitle: true,
-          ),
-          drawer: Drawer(
-            child: Column(
-              children: [
-                if (user != null) ...[
-                  UserAccountsDrawerHeader(
-                    accountName: Text(
-                      user.name!,
-                      style: GestClubTypography.body,
+          return Scaffold(
+            appBar: AppBar(
+              title: Text('GestClub', style: GestClubTypography.body),
+              centerTitle: true,
+            ),
+            drawer: Drawer(
+              child: Column(
+                children: [
+                  if (user != null) ...[
+                    UserAccountsDrawerHeader(
+                      accountName: Text(
+                        user.name!,
+                        style: GestClubTypography.body,
+                      ),
+                      accountEmail: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: GestClubSizes.eight,
+                        children: [
+                          Text(user.email, style: GestClubTypography.paragraph),
+                          Text(
+                            user.category ?? '',
+                            style: GestClubTypography.paragraph,
+                          ),
+                        ],
+                      ),
+                      currentAccountPicture: GestClubUserAvatar(
+                        text: user.name!.initials,
+                      ),
+                      currentAccountPictureSize: Size.square(
+                        GestClubSizes.fortyEight,
+                      ),
                     ),
-                    accountEmail: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: GestClubSizes.eight,
-                      children: [
-                        Text(user.email, style: GestClubTypography.paragraph),
-                        Text(
-                          user.category ?? '',
-                          style: GestClubTypography.paragraph,
+                  ],
+                  Expanded(
+                    child: ListView(
+                      padding: EdgeInsets.zero,
+                      children: const [
+                        GestClubListTile(
+                          leading: Icon(Icons.leaderboard),
+                          title: Text(
+                            'Ranking',
+                            style: GestClubTypography.body,
+                          ),
+                        ),
+                        GestClubListTile(
+                          leading: Icon(Icons.schedule),
+                          title: Text(
+                            'Agendamentos',
+                            style: GestClubTypography.body,
+                          ),
+                        ),
+                        GestClubListTile(
+                          leading: Icon(Icons.event),
+                          title: Text(
+                            'Eventos',
+                            style: GestClubTypography.body,
+                          ),
+                        ),
+                        GestClubListTile(
+                          leading: Icon(Icons.payment),
+                          title: Text(
+                            'Pagamentos',
+                            style: GestClubTypography.body,
+                          ),
                         ),
                       ],
                     ),
-                    currentAccountPicture: GestClubUserAvatar(
-                      text: user.name!.initials,
-                    ),
-                    currentAccountPictureSize: Size.square(
-                      GestClubSizes.fortyEight,
-                    ),
                   ),
-                ],
-                Expanded(
-                  child: ListView(
-                    padding: EdgeInsets.zero,
-                    children: const [
-                      GestClubListTile(
-                        leading: Icon(Icons.leaderboard),
-                        title: Text('Ranking', style: GestClubTypography.body),
-                      ),
-                      GestClubListTile(
-                        leading: Icon(Icons.schedule),
-                        title: Text(
-                          'Agendamentos',
-                          style: GestClubTypography.body,
-                        ),
-                      ),
-                      GestClubListTile(
-                        leading: Icon(Icons.event),
-                        title: Text('Eventos', style: GestClubTypography.body),
-                      ),
-                      GestClubListTile(
-                        leading: Icon(Icons.payment),
-                        title: Text(
-                          'Pagamentos',
-                          style: GestClubTypography.body,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                GestClubListTile(
-                  leading: const Icon(Icons.logout),
-                  title: const Text('Sair'),
-                  onTap: () => _authBloc.add(const AuthEvent.signOut()),
-                ),
-              ],
-            ),
-          ),
-          body: Padding(
-            padding: const EdgeInsets.all(GestClubSizes.twentyFour),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: GestClubSizes.sixteen,
-                children: [
-                  const GestClubCard(
-                    title: 'Cadastre suas notícias, eventos e torneios aqui!',
-                    subtitle:
-                        'Aqui é onde os próximos eventos do seu clube será exibidos!',
-                    icon: Icons.event,
-                  ),
-                  const GestClubCard(
-                    title: 'Próximo evento - Torneio interno de Tênis',
-                    subtitle: '24 de Junho de 2025',
-                    icon: Icons.event,
-                    image: NetworkImage(
-                      'https://images.pexels.com/photos/5741292/pexels-photo-5741292.jpeg',
-                    ),
-                  ),
-                  const GestClubCard(
-                    title: 'Última notícia',
-                    subtitle: 'Nova academia será inaugurada em breve!',
-                    image: NetworkImage(
-                      'https://images.pexels.com/photos/260352/pexels-photo-260352.jpeg',
-                    ),
+                  GestClubListTile(
+                    leading: const Icon(Icons.logout),
+                    title: const Text('Sair'),
+                    onTap: () => _authBloc.add(const AuthEvent.signOut()),
                   ),
                 ],
               ),
             ),
-          ),
-        );
-      },
+            body: BlocBuilder<EventsBloc, EventsState>(
+              builder: (context, state) {
+                if (state is LoadingEventsState) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (state is ErrorEventsState) {
+                  return Center(
+                    child: Text(
+                      state.error ?? 'Erro ao carregar eventos',
+                      style: GestClubTypography.body,
+                    ),
+                  );
+                }
+
+                final events = state is SuccessEventsState ? state.events : [];
+
+                return Padding(
+                  padding: const EdgeInsets.all(GestClubSizes.twentyFour),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: GestClubSizes.eight,
+                      children: [
+                        ...events.map(
+                          (event) => GestClubCard(
+                            title: event.title,
+                            description: event.description,
+                            icon: event.type == EventType.event
+                                ? Icons.event
+                                : Icons.newspaper,
+                            imageUrl: event.image,
+                            date: TimestampSerializer().fromJson(event.date),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
     );
   }
 }
