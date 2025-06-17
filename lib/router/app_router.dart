@@ -7,7 +7,7 @@ class AppRouter {
   static final routes = GoRouter(
     initialLocation: GestClubConstants.pathLogin,
     redirect: (context, state) async {
-      final authBloc = context.getIt.get<AuthBloc>();
+      final authBloc = GetIt.instance.get<AuthBloc>();
 
       final authLocalDatabase = context.getIt.get<AuthLocalDatabase>();
       final userId = await authLocalDatabase.getUser();

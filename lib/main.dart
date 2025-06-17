@@ -13,7 +13,7 @@ void main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  DependencyInjection.initialize();
+  await DependencyInjection.initialize();
 
   runApp(
     AppRoot(

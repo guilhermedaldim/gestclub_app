@@ -114,7 +114,14 @@ class _HomePageState extends State<HomePage> {
             body: BlocBuilder<EventsBloc, EventsState>(
               builder: (context, state) {
                 if (state is LoadingEventsState) {
-                  return const Center(child: CircularProgressIndicator());
+                  return Column(
+                    spacing: GestClubSizes.eight,
+                    children: const [
+                      GestClubCardShimmer(),
+                      GestClubCardShimmer(),
+                      GestClubCardShimmer(),
+                    ],
+                  );
                 }
 
                 if (state is ErrorEventsState) {
@@ -126,30 +133,31 @@ class _HomePageState extends State<HomePage> {
                   );
                 }
 
-                final events = state is SuccessEventsState ? state.events : [];
+                if (state is SuccessEventsState) {
+                  final events = state.events;
 
-                return Padding(
-                  padding: const EdgeInsets.all(GestClubSizes.twentyFour),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: GestClubSizes.eight,
-                      children: [
-                        ...events.map(
-                          (event) => GestClubCard(
+                  return Padding(
+                    padding: const EdgeInsets.all(GestClubSizes.twelve),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        spacing: GestClubSizes.eight,
+                        children: events.map((event) {
+                          return GestClubCard(
                             title: event.title,
                             description: event.description,
                             icon: event.type == EventType.event
                                 ? Icons.event
-                                : Icons.newspaper,
+                                : Icons.article,
                             imageUrl: event.image,
                             date: TimestampSerializer().fromJson(event.date),
-                          ),
-                        ),
-                      ],
+                          );
+                        }).toList(),
+                      ),
                     ),
-                  ),
-                );
+                  );
+                }
+
+                return const SizedBox.shrink(); // fallback
               },
             ),
           );
