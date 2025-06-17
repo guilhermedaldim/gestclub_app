@@ -53,7 +53,7 @@ class _HomePageState extends State<HomePage> {
                         style: GestClubTypography.body,
                       ),
                       accountEmail: Text(
-                        user.category ?? '',
+                        user.category?.translated ?? '',
                         style: GestClubTypography.paragraph,
                       ),
                       currentAccountPicture: GestClubUserAvatar(
