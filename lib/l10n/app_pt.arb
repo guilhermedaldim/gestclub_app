@@ -6,5 +6,11 @@
   "loginEmailValidatorInformeEmail": "Informe seu e-mail",
   "loginEmailValidatorEmailInvalido": "E-mail inválido",
   "loginPasswordValidatorInformeSenha": "Informe sua senha",
-  "loginEmailForgetPasswordEmailSuccess": "E-mail enviado com sucesso!"
+  "loginEmailForgetPasswordEmailSuccess": "E-mail enviado com sucesso!",
+  "homeAppBarTitle": "GestClub",
+  "homeDrawerRanking" : "Ranking",
+  "homeDrawerAgendamentos" : "Agendamentos",
+  "homeDrawerEventos" : "Eventos",
+  "homeDrawerPagamentos" : "Pagamentos",
+  "homeDrawerSair" : "Sair"
 }

@@ -32,4 +32,22 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get loginEmailForgetPasswordEmailSuccess =>
       'E-mail enviado com sucesso!';
+
+  @override
+  String get homeAppBarTitle => 'GestClub';
+
+  @override
+  String get homeDrawerRanking => 'Ranking';
+
+  @override
+  String get homeDrawerAgendamentos => 'Agendamentos';
+
+  @override
+  String get homeDrawerEventos => 'Eventos';
+
+  @override
+  String get homeDrawerPagamentos => 'Pagamentos';
+
+  @override
+  String get homeDrawerSair => 'Sair';
 }

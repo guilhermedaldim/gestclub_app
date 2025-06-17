@@ -141,6 +141,42 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'E-mail enviado com sucesso!'**
   String get loginEmailForgetPasswordEmailSuccess;
+
+  /// No description provided for @homeAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'GestClub'**
+  String get homeAppBarTitle;
+
+  /// No description provided for @homeDrawerRanking.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ranking'**
+  String get homeDrawerRanking;
+
+  /// No description provided for @homeDrawerAgendamentos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agendamentos'**
+  String get homeDrawerAgendamentos;
+
+  /// No description provided for @homeDrawerEventos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Eventos'**
+  String get homeDrawerEventos;
+
+  /// No description provided for @homeDrawerPagamentos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamentos'**
+  String get homeDrawerPagamentos;
+
+  /// No description provided for @homeDrawerSair.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sair'**
+  String get homeDrawerSair;
 }
 
 class _AppLocalizationsDelegate

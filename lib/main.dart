@@ -2,10 +2,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:gestclub_app/core/extension/gestclub_app_extension.dart';
 import 'package:gestclub_app/firebase_options.dart';
 import 'package:gestclub_app/lib.dart';
-import 'package:gestclub_core/core/injection/dependency_injection.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
 
@@ -15,7 +13,7 @@ void main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  DependencyInjection.initialize();
+  await DependencyInjection.initialize();
 
   runApp(
     AppRoot(

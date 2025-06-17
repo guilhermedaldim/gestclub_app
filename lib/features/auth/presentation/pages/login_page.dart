@@ -87,11 +87,11 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void handleAuthState(AuthState state) {
-    if (state is LoadingState) {
+    if (state is LoadingAuthState) {
       isLoading = true;
     }
 
-    if (state is ErrorState) {
+    if (state is ErrorAuthState) {
       isLoading = false;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showGestClubSnackBar(
@@ -102,12 +102,12 @@ class _LoginPageState extends State<LoginPage> {
       });
     }
 
-    if (state is SuccessState) {
+    if (state is SuccessAuthState) {
       isLoading = false;
       context.router.go(GestClubConstants.pathHome);
     }
 
-    if (state is ForgotPasswordSuccessState) {
+    if (state is ForgotPasswordSuccessAuthState) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showGestClubSnackBar(
           context: context,
