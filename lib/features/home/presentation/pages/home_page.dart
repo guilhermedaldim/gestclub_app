@@ -37,7 +37,10 @@ class _HomePageState extends State<HomePage> {
 
           return Scaffold(
             appBar: AppBar(
-              title: Text('GestClub', style: GestClubTypography.body),
+              title: Text(
+                AppLocalizations.of(context)!.homeAppBarTitle,
+                style: GestClubTypography.body,
+              ),
               centerTitle: true,
             ),
             drawer: Drawer(
@@ -49,16 +52,9 @@ class _HomePageState extends State<HomePage> {
                         user.name!,
                         style: GestClubTypography.body,
                       ),
-                      accountEmail: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: GestClubSizes.eight,
-                        children: [
-                          Text(user.email, style: GestClubTypography.paragraph),
-                          Text(
-                            user.category ?? '',
-                            style: GestClubTypography.paragraph,
-                          ),
-                        ],
+                      accountEmail: Text(
+                        user.category ?? '',
+                        style: GestClubTypography.paragraph,
                       ),
                       currentAccountPicture: GestClubUserAvatar(
                         text: user.name!.initials,
@@ -71,32 +67,34 @@ class _HomePageState extends State<HomePage> {
                   Expanded(
                     child: ListView(
                       padding: EdgeInsets.zero,
-                      children: const [
+                      children: [
                         GestClubListTile(
                           leading: Icon(Icons.leaderboard),
                           title: Text(
-                            'Ranking',
+                            AppLocalizations.of(context)!.homeDrawerRanking,
                             style: GestClubTypography.body,
                           ),
                         ),
                         GestClubListTile(
                           leading: Icon(Icons.schedule),
                           title: Text(
-                            'Agendamentos',
+                            AppLocalizations.of(
+                              context,
+                            )!.homeDrawerAgendamentos,
                             style: GestClubTypography.body,
                           ),
                         ),
                         GestClubListTile(
                           leading: Icon(Icons.event),
                           title: Text(
-                            'Eventos',
+                            AppLocalizations.of(context)!.homeDrawerEventos,
                             style: GestClubTypography.body,
                           ),
                         ),
                         GestClubListTile(
                           leading: Icon(Icons.payment),
                           title: Text(
-                            'Pagamentos',
+                            AppLocalizations.of(context)!.homeDrawerPagamentos,
                             style: GestClubTypography.body,
                           ),
                         ),
@@ -105,7 +103,10 @@ class _HomePageState extends State<HomePage> {
                   ),
                   GestClubListTile(
                     leading: const Icon(Icons.logout),
-                    title: const Text('Sair'),
+                    title: Text(
+                      AppLocalizations.of(context)!.homeDrawerSair,
+                      style: GestClubTypography.body,
+                    ),
                     onTap: () => _authBloc.add(const AuthEvent.signOut()),
                   ),
                 ],
@@ -126,10 +127,7 @@ class _HomePageState extends State<HomePage> {
 
                 if (state is ErrorEventsState) {
                   return Center(
-                    child: Text(
-                      state.error ?? 'Erro ao carregar eventos',
-                      style: GestClubTypography.body,
-                    ),
+                    child: Text(state.error!, style: GestClubTypography.body),
                   );
                 }
 
@@ -157,7 +155,7 @@ class _HomePageState extends State<HomePage> {
                   );
                 }
 
-                return const SizedBox.shrink(); // fallback
+                return const SizedBox.shrink();
               },
             ),
           );
