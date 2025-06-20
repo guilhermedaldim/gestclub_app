@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -104,7 +105,7 @@ class _LoginPageState extends State<LoginPage> {
 
     if (state is SuccessAuthState) {
       isLoading = false;
-      context.router.go(GestClubConstants.pathHome);
+      context.go(GestClubConstants.pathHome);
     }
 
     if (state is ForgotPasswordSuccessAuthState) {
