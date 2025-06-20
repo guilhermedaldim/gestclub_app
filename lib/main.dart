@@ -17,8 +17,15 @@ void main() async {
 
   runApp(
     AppRoot(
-      builder: (context) => BlocProvider<AuthBloc>(
-        create: (context) => context.getIt.get<AuthBloc>(),
+      builder: (context) => MultiBlocProvider(
+        providers: [
+          BlocProvider<AuthBloc>(
+            create: (context) => context.getIt.get<AuthBloc>(),
+          ),
+          BlocProvider<EventsBloc>(
+            create: (context) => context.getIt.get<EventsBloc>(),
+          ),
+        ],
         child: MaterialApp.router(
           title: 'GestClub $flavor',
           theme: GestClubTheme.light,

@@ -5,34 +5,41 @@ import 'package:go_router/go_router.dart';
 
 class AppRouter {
   static final routes = GoRouter(
-    initialLocation: GestClubConstants.pathLogin,
+    initialLocation: GestClubConstants.pathSplash,
     redirect: (context, state) async {
       final authBloc = GetIt.instance.get<AuthBloc>();
 
       final authLocalDatabase = context.getIt.get<AuthLocalDatabase>();
       final userId = await authLocalDatabase.getUser();
 
-      final currentUserUsecase = GetIt.instance.get<CurrentUserUsecase>();
-      final result = await currentUserUsecase();
-
       bool logged = false;
 
-      result.fold((_) {}, (user) {
-        if (user != null && user.id == userId) {
-          logged = true;
-          authBloc.add(CurrentUser());
-        } else {
-          logged = false;
-        }
-      });
+      if (userId != null) {
+        logged = true;
+        authBloc.add(CurrentUser());
+      } else {
+        logged = false;
+      }
 
-      if (logged) {
+      final isSplash = state.fullPath == GestClubConstants.pathSplash;
+      final isHome = state.fullPath == GestClubConstants.pathHome;
+
+      if (logged && (isSplash || isHome)) {
         return GestClubConstants.pathHome;
+      }
+
+      if (!logged && isSplash) {
+        return GestClubConstants.pathLogin;
       }
 
       return null;
     },
     routes: [
+      GoRoute(
+        path: GestClubConstants.pathSplash,
+        name: GestClubConstants.splash,
+        builder: (context, state) => const SplashPage(),
+      ),
       GoRoute(
         path: GestClubConstants.pathLogin,
         name: GestClubConstants.login,
@@ -42,6 +49,12 @@ class AppRouter {
         path: GestClubConstants.pathHome,
         name: GestClubConstants.home,
         builder: (context, state) => HomePage(),
+      ),
+      GoRoute(
+        path: GestClubConstants.pathAppointments,
+        name: GestClubConstants.appointments,
+        builder: (context, state) =>
+            AppointmentsPage(user: state.extra as UserEntity),
       ),
     ],
   );
