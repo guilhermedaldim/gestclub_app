@@ -45,24 +45,22 @@ class _HomePageState extends State<HomePage> {
           drawer: Drawer(
             child: Column(
               children: [
-                if (user != null) ...[
-                  UserAccountsDrawerHeader(
-                    accountName: Text(
-                      user.name!,
-                      style: GestClubTypography.body,
-                    ),
-                    accountEmail: Text(
-                      user.category?.translated ?? '',
-                      style: GestClubTypography.paragraph,
-                    ),
-                    currentAccountPicture: GestClubUserAvatar(
-                      text: user.name!.initials,
-                    ),
-                    currentAccountPictureSize: Size.square(
-                      GestClubSizes.sixtyFour,
-                    ),
+                UserAccountsDrawerHeader(
+                  accountName: Text(
+                    user?.name ?? '',
+                    style: GestClubTypography.body,
                   ),
-                ],
+                  accountEmail: Text(
+                    user?.category?.translated ?? '',
+                    style: GestClubTypography.paragraph,
+                  ),
+                  currentAccountPicture: GestClubUserAvatar(
+                    text: user?.name?.initials ?? '',
+                  ),
+                  currentAccountPictureSize: Size.square(
+                    GestClubSizes.sixtyFour,
+                  ),
+                ),
                 Expanded(
                   child: ListView(
                     padding: EdgeInsets.zero,
@@ -76,7 +74,7 @@ class _HomePageState extends State<HomePage> {
                         onTap: () {
                           context.pop(); //Fecha o drawer
 
-                          context.go(
+                          context.pushNamed(
                             GestClubConstants.pathAppointments,
                             extra: user as UserEntity,
                           );
@@ -157,7 +155,9 @@ class _HomePageState extends State<HomePage> {
                               ? Icons.event
                               : Icons.article,
                           imageUrl: event.image,
-                          date: TimestampSerializer().fromJson(event.date),
+                          date: TimestampSerializer()
+                              .fromJson(event.date)
+                              .formatDate(),
                         );
                       }).toList(),
                     ),
