@@ -1,10 +1,15 @@
 class GestClubConstants {
-  static const String splash = 'splash';
-  static const String pathSplash = '/';
-  static const String login = 'login';
-  static const String pathLogin = '/login';
-  static const String home = 'home';
-  static const String pathHome = '/home';
-  static const String appointments = 'appointments';
-  static const String pathAppointments = '/appointments';
+  //PATHS
+  static const pathSplash = '/splash';
+  static const pathLogin = '/login';
+  static const pathHome = '/home';
+  static const pathAppointments = 'appointments';
+  static const pathAppointmentsCalendar = 'calendar';
+
+  //NAME
+  static const splash = 'splash';
+  static const login = 'login';
+  static const home = 'home';
+  static const appointments = 'appointments';
+  static const appointmentsCalendar = 'appointmentsCalendar';
 }
