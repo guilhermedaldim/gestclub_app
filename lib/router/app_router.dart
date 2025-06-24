@@ -49,12 +49,28 @@ class AppRouter {
         path: GestClubConstants.pathHome,
         name: GestClubConstants.home,
         builder: (context, state) => HomePage(),
-      ),
-      GoRoute(
-        path: GestClubConstants.pathAppointments,
-        name: GestClubConstants.appointments,
-        builder: (context, state) =>
-            AppointmentsPage(user: state.extra as UserEntity),
+        routes: [
+          GoRoute(
+            path: GestClubConstants.pathAppointments,
+            name: GestClubConstants.appointments,
+            builder: (context, state) =>
+                AppointmentsPage(user: state.extra as UserEntity),
+            routes: [
+              GoRoute(
+                path: GestClubConstants.pathAppointmentsCalendar,
+                name: GestClubConstants.appointmentsCalendar,
+                builder: (context, state) {
+                  final map = state.extra as Map<String, dynamic>;
+
+                  return AppointmentsCalendar(
+                    space: map['space'] as SpaceEntity,
+                    user: map['user'] as UserEntity,
+                  );
+                },
+              ),
+            ],
+          ),
+        ],
       ),
     ],
   );
