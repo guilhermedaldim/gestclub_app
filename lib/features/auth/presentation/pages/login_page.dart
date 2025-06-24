@@ -26,64 +26,61 @@ class _LoginPageState extends State<LoginPage> {
   @override
   void initState() {
     _authBloc = context.getIt.get<AuthBloc>();
-    _passwordVisibilityCubit = PasswordVisibilityCubit();
+    _passwordVisibilityCubit = context.getIt.get<PasswordVisibilityCubit>();
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => _passwordVisibilityCubit,
-      child: BlocBuilder<AuthBloc, AuthState>(
-        builder: (context, state) {
-          handleAuthState(state);
+    return BlocBuilder<AuthBloc, AuthState>(
+      builder: (context, state) {
+        handleAuthState(state);
 
-          return Form(
-            key: _formKey,
-            child: AuthBasePage(
-              image: Image.asset(
-                'assets/images/logo.png',
-                fit: BoxFit.cover,
-                width: 300.0,
-                height: 300.0,
-              ),
-              emailInput: GestClubInput(
-                controller: emailController,
-                label: AppLocalizations.of(context)!.loginEmailInput,
-                validator: emailValidator,
-              ),
-              passwordInput: BlocBuilder<PasswordVisibilityCubit, bool>(
-                builder: (context, isVisible) {
-                  return GestClubInput(
-                    controller: passwordController,
-                    label: AppLocalizations.of(context)!.loginPasswordInput,
-                    obscure: isVisible,
-                    validator: passwordValidator,
-                    suffixIcon: Padding(
-                      padding: EdgeInsets.only(right: GestClubSizes.eight),
-                      child: IconButton(
-                        icon: Icon(
-                          isVisible ? Icons.visibility_off : Icons.visibility,
-                        ),
-                        onPressed: () => _passwordVisibilityCubit.toggle(),
-                      ),
-                    ),
-                  );
-                },
-              ),
-              forgetPasswordButton: GestClubTextButton(
-                text: AppLocalizations.of(context)!.loginForgetPasswordText,
-                onPressed: forgotPassword,
-              ),
-              button: GestClubElevatedButton(
-                text: AppLocalizations.of(context)!.loginEnterButton,
-                isLoading: isLoading,
-                onPressed: signIn,
-              ),
+        return Form(
+          key: _formKey,
+          child: AuthBasePage(
+            image: Image.asset(
+              'assets/images/logo.png',
+              fit: BoxFit.cover,
+              width: 300.0,
+              height: 300.0,
             ),
-          );
-        },
-      ),
+            emailInput: GestClubInput(
+              controller: emailController,
+              label: AppLocalizations.of(context)!.loginEmailInput,
+              validator: emailValidator,
+            ),
+            passwordInput: BlocBuilder<PasswordVisibilityCubit, bool>(
+              builder: (context, isVisible) {
+                return GestClubInput(
+                  controller: passwordController,
+                  label: AppLocalizations.of(context)!.loginPasswordInput,
+                  obscure: isVisible,
+                  validator: passwordValidator,
+                  suffixIcon: Padding(
+                    padding: EdgeInsets.only(right: GestClubSizes.eight),
+                    child: IconButton(
+                      icon: Icon(
+                        isVisible ? Icons.visibility_off : Icons.visibility,
+                      ),
+                      onPressed: () => _passwordVisibilityCubit.toggle(),
+                    ),
+                  ),
+                );
+              },
+            ),
+            forgetPasswordButton: GestClubTextButton(
+              text: AppLocalizations.of(context)!.loginForgetPasswordText,
+              onPressed: forgotPassword,
+            ),
+            button: GestClubElevatedButton(
+              text: AppLocalizations.of(context)!.loginEnterButton,
+              isLoading: isLoading,
+              onPressed: signIn,
+            ),
+          ),
+        );
+      },
     );
   }
 
