@@ -41,15 +41,8 @@ class _AppointmentsPageState extends State<AppointmentsPage>
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<SpacesBloc>(
-          create: (context) => context.getIt.get<SpacesBloc>(),
-        ),
-        BlocProvider<AppointmentsBloc>(
-          create: (context) => context.getIt.get<AppointmentsBloc>(),
-        ),
-      ],
+    return BlocProvider<SpacesBloc>(
+      create: (context) => context.getIt.get<SpacesBloc>(),
       child: Scaffold(
         appBar: AppBar(
           title: Text(
@@ -67,6 +60,20 @@ class _AppointmentsPageState extends State<AppointmentsPage>
               Tab(text: 'Agendar Horário'),
               Tab(text: 'Meus agendamentos'),
             ],
+            onTap: (value) {
+              switch (value) {
+                case 0:
+                  _spacesBloc.add(SpacesEvent.getSpaces(user: widget.user));
+                  break;
+                case 1:
+                  _appointmentsBloc.add(
+                    AppointmentsEvent.getUserAppointments(
+                      userId: widget.user.id,
+                    ),
+                  );
+                  break;
+              }
+            },
           ),
         ),
         body: TabBarView(
@@ -113,9 +120,10 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                           icon: getIcon(type: space.type),
                           imageUrl: space.image,
                           button: GestClubElevatedButton(
-                            onPressed: () {
-                              // Lógica para reservar o espaço
-                            },
+                            onPressed: () => context.pushNamed(
+                              GestClubConstants.appointmentsCalendar,
+                              extra: {'space': space, 'user': widget.user},
+                            ),
                             text: 'Reservar',
                           ),
                         );
@@ -130,13 +138,18 @@ class _AppointmentsPageState extends State<AppointmentsPage>
               bloc: _appointmentsBloc,
               builder: (context, state) {
                 if (state is LoadingAppointmentsState) {
-                  return Column(
-                    spacing: GestClubSizes.eight,
-                    children: const [
-                      GestClubCardShimmer(),
-                      GestClubCardShimmer(),
-                      GestClubCardShimmer(),
-                    ],
+                  return SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.all(GestClubSizes.sixteen),
+                      child: Column(
+                        spacing: GestClubSizes.eight,
+                        children: const [
+                          GestClubAppointmentCardShimmer(),
+                          GestClubAppointmentCardShimmer(),
+                          GestClubAppointmentCardShimmer(),
+                        ],
+                      ),
+                    ),
                   );
                 }
 
@@ -148,7 +161,7 @@ class _AppointmentsPageState extends State<AppointmentsPage>
 
                 if (state is SuccessAppointmentsState) {
                   return Padding(
-                    padding: const EdgeInsets.all(GestClubSizes.twelve),
+                    padding: const EdgeInsets.all(GestClubSizes.sixteen),
                     child: ListView.separated(
                       itemCount: state.appointments.length,
                       separatorBuilder: (_, __) {
@@ -157,10 +170,11 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                       itemBuilder: (context, index) {
                         final appointment = state.appointments[index];
 
-                        return GestClubCard(
-                          title: appointment.space.name,
-                          icon: getIcon(type: appointment.space.type),
-                          date: appointment.date,
+                        return GestClubAppointmentCard(
+                          spaceName: appointment.space.name,
+                          userName: appointment.user.name!,
+                          date:
+                              'Data: ${appointment.date.formatFullDateTime()}.',
                         );
                       },
                     ),
