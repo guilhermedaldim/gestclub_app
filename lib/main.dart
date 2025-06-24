@@ -14,6 +14,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await DependencyInjection.initialize();
+  await GestClubAppDependencyInjection.initialize();
 
   runApp(
     AppRoot(
@@ -22,8 +23,14 @@ void main() async {
           BlocProvider<AuthBloc>(
             create: (context) => context.getIt.get<AuthBloc>(),
           ),
+          BlocProvider<PasswordVisibilityCubit>(
+            create: (context) => context.getIt.get<PasswordVisibilityCubit>(),
+          ),
           BlocProvider<EventsBloc>(
             create: (context) => context.getIt.get<EventsBloc>(),
+          ),
+          BlocProvider<AppointmentsBloc>(
+            create: (context) => context.getIt.get<AppointmentsBloc>(),
           ),
         ],
         child: MaterialApp.router(
