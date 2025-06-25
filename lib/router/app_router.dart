@@ -57,12 +57,12 @@ class AppRouter {
                 AppointmentsPage(user: state.extra as UserEntity),
             routes: [
               GoRoute(
-                path: GestClubConstants.pathAppointmentsCalendar,
-                name: GestClubConstants.appointmentsCalendar,
+                path: GestClubConstants.pathAppointmentsBook,
+                name: GestClubConstants.appointmentsBook,
                 builder: (context, state) {
                   final map = state.extra as Map<String, dynamic>;
 
-                  return AppointmentsCalendar(
+                  return AppointmentsBookPage(
                     space: map['space'] as SpaceEntity,
                     user: map['user'] as UserEntity,
                   );

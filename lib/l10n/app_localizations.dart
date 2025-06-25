@@ -177,6 +177,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Sair'**
   String get homeDrawerSair;
+
+  /// No description provided for @appointmentsAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agendamentos'**
+  String get appointmentsAppBarTitle;
+
+  /// No description provided for @appointmentsTabAgendarHorario.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agendar Horário'**
+  String get appointmentsTabAgendarHorario;
+
+  /// No description provided for @appointmentsTabMeusAgendamentos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Meus agendamentos'**
+  String get appointmentsTabMeusAgendamentos;
+
+  /// No description provided for @appointmentsButtonReservar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reservar'**
+  String get appointmentsButtonReservar;
+
+  /// No description provided for @appointmentsCardData.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data: '**
+  String get appointmentsCardData;
+
+  /// No description provided for @appointmentsBookAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha data e horário'**
+  String get appointmentsBookAppBarTitle;
+
+  /// No description provided for @appointmentsBookChip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agendando horário em: '**
+  String get appointmentsBookChip;
+
+  /// No description provided for @appointmentsBookData.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione uma data: '**
+  String get appointmentsBookData;
+
+  /// No description provided for @appointmentsBookHorario.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione um horário: '**
+  String get appointmentsBookHorario;
+
+  /// No description provided for @appointmentsBookAgendadoComSucesso.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agendamento realizado com sucesso para o dia: '**
+  String get appointmentsBookAgendadoComSucesso;
 }
 
 class _AppLocalizationsDelegate
