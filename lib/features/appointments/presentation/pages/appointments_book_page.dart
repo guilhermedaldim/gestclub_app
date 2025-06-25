@@ -5,21 +5,21 @@ import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
 import 'package:go_router/go_router.dart';
 
-class AppointmentsCalendar extends StatefulWidget {
+class AppointmentsBookPage extends StatefulWidget {
   final UserEntity user;
   final SpaceEntity space;
 
-  const AppointmentsCalendar({
+  const AppointmentsBookPage({
     super.key,
     required this.user,
     required this.space,
   });
 
   @override
-  State<AppointmentsCalendar> createState() => _AppointmentsCalendarState();
+  State<AppointmentsBookPage> createState() => _AppointmentsBookPageState();
 }
 
-class _AppointmentsCalendarState extends State<AppointmentsCalendar> {
+class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
   late final AppointmentsBloc _appointmentsBloc;
   late final CalendarCubit _calendarCubit;
 
@@ -28,8 +28,9 @@ class _AppointmentsCalendarState extends State<AppointmentsCalendar> {
   @override
   void initState() {
     super.initState();
+    _calendarCubit = context.getIt.get<CalendarCubit>();
 
-    _initialDate = DateTime.now();
+    _initialDate = _calendarCubit.state;
 
     _appointmentsBloc = context.getIt.get<AppointmentsBloc>()
       ..add(
@@ -38,15 +39,16 @@ class _AppointmentsCalendarState extends State<AppointmentsCalendar> {
           spaceId: widget.space.id,
         ),
       );
-
-    _calendarCubit = context.getIt.get<CalendarCubit>();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Escolha Data e Horário', style: GestClubTypography.body),
+        title: Text(
+          AppLocalizations.of(context)!.appointmentsBookAppBarTitle,
+          style: GestClubTypography.body,
+        ),
         centerTitle: true,
       ),
       body: BlocProvider<CalendarCubit>(
@@ -66,7 +68,7 @@ class _AppointmentsCalendarState extends State<AppointmentsCalendar> {
                           labelPadding: EdgeInsets.zero,
                           labelStyle: GestClubTypography.paragraph,
                           label: Text(
-                            'Agendando horário em: ${widget.space.name}',
+                            '${AppLocalizations.of(context)!.appointmentsBookChip} ${widget.space.name}',
                           ),
                         ),
                       ),
@@ -77,19 +79,20 @@ class _AppointmentsCalendarState extends State<AppointmentsCalendar> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        'Selecione uma data:',
+                        AppLocalizations.of(context)!.appointmentsBookData,
                         style: GestClubTypography.body,
                       ),
                     ),
                     const SizedBox(height: GestClubSizes.sixteen),
                     GestClubCalendar(
                       firstDay: DateTime.now(),
-                      lastDay: DateTime.utc(DateTime.now().year + 2, 12, 31),
-                      initialDate: DateTime.now(),
+                      lastDay: DateTime.utc(DateTime.now().year + 1, 12, 31),
+                      initialDate: _initialDate,
                       selectedDay: currentDate,
                       onSelectionChanged: (DateTime selectedDay) {
                         _calendarCubit.onDaySelected(selectedDay);
                         _initialDate = selectedDay;
+
                         _appointmentsBloc.add(
                           AppointmentsEvent.getAppointmentsByDate(
                             date: selectedDay,
@@ -104,7 +107,7 @@ class _AppointmentsCalendarState extends State<AppointmentsCalendar> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        'Selecione um horário:',
+                        AppLocalizations.of(context)!.appointmentsBookHorario,
                         style: GestClubTypography.body,
                       ),
                     ),
@@ -140,7 +143,7 @@ class _AppointmentsCalendarState extends State<AppointmentsCalendar> {
                             showGestClubSnackBar(
                               context: context,
                               message:
-                                  'Agendamento realizado com sucesso para o dia ${currentDate.formatFullDateTime()}',
+                                  '${AppLocalizations.of(context)!.appointmentsBookAgendadoComSucesso} ${currentDate.formatFullDateTime()}',
                               backgroundColor: GestClubColors.green,
                             );
                           });
@@ -155,64 +158,21 @@ class _AppointmentsCalendarState extends State<AppointmentsCalendar> {
                         }
 
                         if (state is SuccessAppointmentByDataState) {
-                          final appointments = state.appointments;
-
-                          final reservedAppointments = appointments
-                              .where((a) => isSameDay(a.date, _initialDate))
-                              .toList();
-
-                          final reservedHoursMap = {
-                            for (var a in reservedAppointments)
-                              a.date.hour: a.user.name,
-                          };
-
-                          final availableHours = List.generate(
-                            18,
-                            (index) => index + 6,
-                          ); // 6h–21h
-
-                          //TODO regra vai alterar dependendendo do type de space
-
                           return GestClubHours(
-                            availableHours: availableHours,
-                            reservedHoursMap: reservedHoursMap,
-                            onHourSelected: (int hour) async {
-                              final selectedDate = DateTime(
-                                currentDate.year,
-                                currentDate.month,
-                                currentDate.day,
-                                hour,
-                              );
-
-                              currentDate = selectedDate;
+                            space: widget.space,
+                            baseDate: currentDate,
+                            reservedAppointments: state.appointments,
+                            onSlotSelected: (start, end) async {
+                              currentDate = start;
 
                               final confirmed = await showDialog<bool>(
                                 context: context,
                                 builder: (context) {
-                                  return AlertDialog(
-                                    backgroundColor: Theme.of(
-                                      context,
-                                    ).colorScheme.primaryContainer,
-                                    title: const Text(
-                                      'Confirmação de agendamento',
-                                      style: GestClubTypography.headingMedium,
-                                    ),
-                                    content: Text(
-                                      'Tem certeza que deseja reservar ${widget.space.name} para o dia '
-                                      '${selectedDate.formatFullDateTime()}?',
-                                      style: GestClubTypography.body,
-                                    ),
-                                    actions: [
-                                      GestClubElevatedButton.red(
-                                        onPressed: () => context.pop(false),
-                                        text: 'Cancelar',
-                                      ),
-                                      SizedBox(height: GestClubSizes.eight),
-                                      GestClubElevatedButton.green(
-                                        onPressed: () => context.pop(true),
-                                        text: 'Confirmar',
-                                      ),
-                                    ],
+                                  return AppointmentConfirmationDialog(
+                                    spaceName: widget.space.name,
+                                    date: start.formatFullDateTime(),
+                                    onPressedConfirm: () => context.pop(true),
+                                    onPressedCancel: () => context.pop(false),
                                   );
                                 },
                               );
@@ -225,7 +185,7 @@ class _AppointmentsCalendarState extends State<AppointmentsCalendar> {
                                       user: widget.user,
                                       spaceId: widget.space.id,
                                       space: widget.space,
-                                      date: selectedDate,
+                                      date: start,
                                     ),
                                   ),
                                 );

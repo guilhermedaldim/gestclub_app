@@ -46,7 +46,7 @@ class _AppointmentsPageState extends State<AppointmentsPage>
       child: Scaffold(
         appBar: AppBar(
           title: Text(
-            AppLocalizations.of(context)!.homeDrawerAgendamentos,
+            AppLocalizations.of(context)!.appointmentsAppBarTitle,
             style: GestClubTypography.body,
           ),
           leading: IconButton(
@@ -56,9 +56,17 @@ class _AppointmentsPageState extends State<AppointmentsPage>
           centerTitle: true,
           bottom: TabBar(
             controller: _tabController,
-            tabs: const [
-              Tab(text: 'Agendar Horário'),
-              Tab(text: 'Meus agendamentos'),
+            tabs: [
+              Tab(
+                text: AppLocalizations.of(
+                  context,
+                )!.appointmentsTabAgendarHorario,
+              ),
+              Tab(
+                text: AppLocalizations.of(
+                  context,
+                )!.appointmentsTabMeusAgendamentos,
+              ),
             ],
             onTap: (value) {
               switch (value) {
@@ -121,10 +129,12 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                           imageUrl: space.image,
                           button: GestClubElevatedButton(
                             onPressed: () => context.pushNamed(
-                              GestClubConstants.appointmentsCalendar,
+                              GestClubConstants.appointmentsBook,
                               extra: {'space': space, 'user': widget.user},
                             ),
-                            text: 'Reservar',
+                            text: AppLocalizations.of(
+                              context,
+                            )!.appointmentsButtonReservar,
                           ),
                         );
                       },
@@ -174,7 +184,7 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                           spaceName: appointment.space.name,
                           userName: appointment.user.name!,
                           date:
-                              'Data: ${appointment.date.formatFullDateTime()}.',
+                              '${AppLocalizations.of(context)!.appointmentsCardData} ${appointment.date.formatFullDateTime()}.',
                         );
                       },
                     ),
