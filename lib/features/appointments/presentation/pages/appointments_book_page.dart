@@ -89,17 +89,8 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
                       lastDay: DateTime.utc(DateTime.now().year + 1, 12, 31),
                       initialDate: _initialDate,
                       selectedDay: currentDate,
-                      onSelectionChanged: (DateTime selectedDay) {
-                        _calendarCubit.onDaySelected(selectedDay);
-                        _initialDate = selectedDay;
-
-                        _appointmentsBloc.add(
-                          AppointmentsEvent.getAppointmentsByDate(
-                            date: selectedDay,
-                            spaceId: widget.space.id,
-                          ),
-                        );
-                      },
+                      onSelectionChanged: (selectedDay) =>
+                          _onSelectionChanged(selectedDay),
                     ),
                     const SizedBox(height: GestClubSizes.sixteen),
                     Divider(),
@@ -158,39 +149,16 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
                         }
 
                         if (state is SuccessAppointmentByDataState) {
+                          // Monte os slots disponíveis para o dia
+                          final periodSlots = _buildPeriodSlots(
+                            widget.space.availableSlotsForDate(currentDate),
+                            state.appointments,
+                          );
+
                           return GestClubHours(
-                            space: widget.space,
-                            baseDate: currentDate,
-                            reservedAppointments: state.appointments,
-                            onSlotSelected: (start, end) async {
-                              currentDate = start;
-
-                              final confirmed = await showDialog<bool>(
-                                context: context,
-                                builder: (context) {
-                                  return AppointmentConfirmationDialog(
-                                    spaceName: widget.space.name,
-                                    date: start.formatFullDateTime(),
-                                    onPressedConfirm: () => context.pop(true),
-                                    onPressedCancel: () => context.pop(false),
-                                  );
-                                },
-                              );
-
-                              if (confirmed == true) {
-                                _appointmentsBloc.add(
-                                  AppointmentsEvent.createAppointment(
-                                    appointmentEntity: AppointmentEntity(
-                                      id: '',
-                                      user: widget.user,
-                                      spaceId: widget.space.id,
-                                      space: widget.space,
-                                      date: start,
-                                    ),
-                                  ),
-                                );
-                              }
-                            },
+                            periodSlots: periodSlots,
+                            onSlotSelected: (slot) =>
+                                _onSlotSelected(context, slot),
                           );
                         }
 
@@ -205,5 +173,90 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
         ),
       ),
     );
+  }
+
+  void _onSelectionChanged(DateTime selectedDay) {
+    _calendarCubit.onDaySelected(selectedDay);
+    _initialDate = selectedDay;
+
+    _appointmentsBloc.add(
+      AppointmentsEvent.getAppointmentsByDate(
+        date: selectedDay,
+        spaceId: widget.space.id,
+      ),
+    );
+  }
+
+  Map<String, List<Map<String, dynamic>>> _buildPeriodSlots(
+    List<Map<String, Map<String, dynamic>>> slots,
+    List<AppointmentEntity> appointments,
+  ) {
+    final allSlots = slots.map((slotMap) {
+      final label = slotMap.keys.first;
+      final slot = slotMap.values.first;
+      final slotStart = slot['start'] as DateTime;
+      final slotEnd = slot['end'] as DateTime;
+
+      final reservedAppointment = appointments
+          .where((a) => a.date.isAtSameMomentAs(slotStart))
+          .cast<AppointmentEntity?>()
+          .toList()
+          .firstOrNull;
+
+      return {
+        'label': label,
+        'start': slotStart,
+        'end': slotEnd,
+        'isReserved': reservedAppointment != null,
+        'reservedBy': reservedAppointment?.user.name,
+      };
+    }).toList();
+
+    return {
+      'Manhã': allSlots.where((date) {
+        DateTime dateTime = date['start'] as DateTime;
+        return dateTime.hour >= 6 && dateTime.hour < 12;
+      }).toList(),
+      'Tarde': allSlots.where((date) {
+        DateTime dateTime = date['start'] as DateTime;
+        return dateTime.hour >= 12 && dateTime.hour < 18;
+      }).toList(),
+      'Noite': allSlots.where((date) {
+        DateTime dateTime = date['start'] as DateTime;
+        return dateTime.hour >= 18;
+      }).toList(),
+    };
+  }
+
+  Future<void> _onSlotSelected(
+    BuildContext context,
+    Map<String, dynamic> slot,
+  ) async {
+    final DateTime dateSelected = slot['start'];
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AppointmentConfirmationDialog(
+          spaceName: widget.space.name,
+          date: dateSelected.formatFullDateTime(),
+          onPressedConfirm: () => context.pop(true),
+          onPressedCancel: () => context.pop(false),
+        );
+      },
+    );
+
+    if (confirmed == true) {
+      _appointmentsBloc.add(
+        AppointmentsEvent.createAppointment(
+          appointmentEntity: AppointmentEntity(
+            id: '',
+            user: widget.user,
+            spaceId: widget.space.id,
+            space: widget.space,
+            date: dateSelected,
+          ),
+        ),
+      );
+    }
   }
 }

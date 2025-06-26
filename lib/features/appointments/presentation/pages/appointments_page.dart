@@ -68,20 +68,7 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                 )!.appointmentsTabMeusAgendamentos,
               ),
             ],
-            onTap: (value) {
-              switch (value) {
-                case 0:
-                  _spacesBloc.add(SpacesEvent.getSpaces(user: widget.user));
-                  break;
-                case 1:
-                  _appointmentsBloc.add(
-                    AppointmentsEvent.getUserAppointments(
-                      userId: widget.user.id,
-                    ),
-                  );
-                  break;
-              }
-            },
+            onTap: _onTabPressed,
           ),
         ),
         body: TabBarView(
@@ -141,6 +128,7 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                     ),
                   );
                 }
+
                 return const SizedBox.shrink();
               },
             ),
@@ -212,6 +200,19 @@ class _AppointmentsPageState extends State<AppointmentsPage>
         return Icons.sports_soccer;
       case SpaceType.kiosk:
         return Icons.outdoor_grill;
+    }
+  }
+
+  void _onTabPressed(int value) {
+    switch (value) {
+      case 0:
+        _spacesBloc.add(SpacesEvent.getSpaces(user: widget.user));
+        break;
+      case 1:
+        _appointmentsBloc.add(
+          AppointmentsEvent.getUserAppointments(userId: widget.user.id),
+        );
+        break;
     }
   }
 }
