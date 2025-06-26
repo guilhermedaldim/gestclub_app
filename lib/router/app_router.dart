@@ -1,35 +1,23 @@
 import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
-import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
   static final routes = GoRouter(
     initialLocation: GestClubConstants.pathSplash,
     redirect: (context, state) async {
-      final authBloc = GetIt.instance.get<AuthBloc>();
+      final isSplash = state.fullPath == GestClubConstants.pathSplash;
+      final isHome = state.fullPath == GestClubConstants.pathHome;
 
       final authLocalDatabase = context.getIt.get<AuthLocalDatabase>();
       final userId = await authLocalDatabase.getUser();
 
-      bool logged = false;
-
-      if (userId != null) {
-        logged = true;
-        authBloc.add(CurrentUser());
-      } else {
-        logged = false;
-      }
-
-      final isSplash = state.fullPath == GestClubConstants.pathSplash;
-      final isHome = state.fullPath == GestClubConstants.pathHome;
-
-      if (logged && (isSplash || isHome)) {
-        return GestClubConstants.pathHome;
-      }
-
-      if (!logged && isSplash) {
+      if (userId == null) {
         return GestClubConstants.pathLogin;
+      }
+
+      if ((isSplash || isHome)) {
+        return GestClubConstants.pathHome;
       }
 
       return null;

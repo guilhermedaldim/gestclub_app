@@ -21,6 +21,14 @@ class _HomePageState extends State<HomePage> {
     _authBloc = context.getIt.get<AuthBloc>();
     _eventsBloc = context.getIt.get<EventsBloc>()..add(EventsEvent.getEvents());
 
+    // Busca os dados do usuário se estiver logado
+    final authLocalDatabase = context.getIt.get<AuthLocalDatabase>();
+    authLocalDatabase.getUser().then((userId) {
+      if (userId != null) {
+        _authBloc.add(CurrentUser());
+      }
+    });
+
     super.initState();
   }
 
@@ -72,8 +80,7 @@ class _HomePageState extends State<HomePage> {
                           style: GestClubTypography.body,
                         ),
                         onTap: () {
-                          context.pop(); //Fecha o drawer
-
+                          context.pop();
                           context.pushNamed(
                             GestClubConstants.pathAppointments,
                             extra: user as UserEntity,
@@ -83,7 +90,9 @@ class _HomePageState extends State<HomePage> {
                       GestClubListTile(
                         leading: Icon(Icons.leaderboard),
                         title: Text(
-                          AppLocalizations.of(context)!.homeDrawerRanking,
+                          AppLocalizations.of(
+                            context,
+                          )!.homeDrawerClassificacoes,
                           style: GestClubTypography.body,
                         ),
                       ),
