@@ -37,7 +37,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeAppBarTitle => 'GestClub';
 
   @override
-  String get homeDrawerRanking => 'Ranking';
+  String get homeDrawerClassificacoes => 'Classificações';
 
   @override
   String get homeDrawerAgendamentos => 'Agendamentos';
@@ -50,4 +50,35 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get homeDrawerSair => 'Sair';
+
+  @override
+  String get appointmentsAppBarTitle => 'Agendamentos';
+
+  @override
+  String get appointmentsTabAgendarHorario => 'Agendar Horário';
+
+  @override
+  String get appointmentsTabMeusAgendamentos => 'Meus agendamentos';
+
+  @override
+  String get appointmentsButtonReservar => 'Reservar';
+
+  @override
+  String get appointmentsCardData => 'Data: ';
+
+  @override
+  String get appointmentsBookAppBarTitle => 'Escolha data e horário';
+
+  @override
+  String get appointmentsBookChip => 'Agendando horário em: ';
+
+  @override
+  String get appointmentsBookData => 'Selecione uma data: ';
+
+  @override
+  String get appointmentsBookHorario => 'Selecione um horário: ';
+
+  @override
+  String get appointmentsBookAgendadoComSucesso =>
+      'Agendamento realizado com sucesso para o dia: ';
 }

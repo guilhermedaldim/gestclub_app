@@ -39,6 +39,18 @@
                 "--web-experimental-hot-reload",
             ]
         },
-        
+        {
+            "name": "GestClub App Dev Release",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_dev.dart",
+            "args": [
+                "--release",
+                "--flavor",
+                "dev",
+                "--dart-define=FLAVOR=dev",
+                "--dart-define=ENVIRONMENT=dev"
+            ]
+        }
     ]
 }

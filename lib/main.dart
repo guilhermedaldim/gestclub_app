@@ -14,11 +14,25 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await DependencyInjection.initialize();
+  await GestClubAppDependencyInjection.initialize();
 
   runApp(
     AppRoot(
-      builder: (context) => BlocProvider<AuthBloc>(
-        create: (context) => context.getIt.get<AuthBloc>(),
+      builder: (context) => MultiBlocProvider(
+        providers: [
+          BlocProvider<AuthBloc>(
+            create: (context) => context.getIt.get<AuthBloc>(),
+          ),
+          BlocProvider<PasswordVisibilityCubit>(
+            create: (context) => context.getIt.get<PasswordVisibilityCubit>(),
+          ),
+          BlocProvider<EventsBloc>(
+            create: (context) => context.getIt.get<EventsBloc>(),
+          ),
+          BlocProvider<AppointmentsBloc>(
+            create: (context) => context.getIt.get<AppointmentsBloc>(),
+          ),
+        ],
         child: MaterialApp.router(
           title: 'GestClub $flavor',
           theme: GestClubTheme.light,

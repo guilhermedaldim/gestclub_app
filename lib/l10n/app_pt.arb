@@ -8,9 +8,19 @@
   "loginPasswordValidatorInformeSenha": "Informe sua senha",
   "loginEmailForgetPasswordEmailSuccess": "E-mail enviado com sucesso!",
   "homeAppBarTitle": "GestClub",
-  "homeDrawerRanking" : "Ranking",
+  "homeDrawerClassificacoes" : "Classificações",
   "homeDrawerAgendamentos" : "Agendamentos",
   "homeDrawerEventos" : "Eventos",
   "homeDrawerPagamentos" : "Pagamentos",
-  "homeDrawerSair" : "Sair"
+  "homeDrawerSair" : "Sair",
+  "appointmentsAppBarTitle": "Agendamentos",
+  "appointmentsTabAgendarHorario": "Agendar Horário",
+  "appointmentsTabMeusAgendamentos": "Meus agendamentos",
+  "appointmentsButtonReservar": "Reservar",
+  "appointmentsCardData": "Data: ",
+  "appointmentsBookAppBarTitle": "Escolha data e horário",
+  "appointmentsBookChip": "Agendando horário em: ",
+  "appointmentsBookData": "Selecione uma data: ",
+  "appointmentsBookHorario": "Selecione um horário: ",
+  "appointmentsBookAgendadoComSucesso": "Agendamento realizado com sucesso para o dia: "
 }
