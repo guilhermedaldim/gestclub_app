@@ -148,11 +148,11 @@ abstract class AppLocalizations {
   /// **'GestClub'**
   String get homeAppBarTitle;
 
-  /// No description provided for @homeDrawerRanking.
+  /// No description provided for @homeDrawerClassificacoes.
   ///
   /// In pt, this message translates to:
-  /// **'Ranking'**
-  String get homeDrawerRanking;
+  /// **'Classificações'**
+  String get homeDrawerClassificacoes;
 
   /// No description provided for @homeDrawerAgendamentos.
   ///

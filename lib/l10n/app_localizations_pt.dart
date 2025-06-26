@@ -37,7 +37,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeAppBarTitle => 'GestClub';
 
   @override
-  String get homeDrawerRanking => 'Ranking';
+  String get homeDrawerClassificacoes => 'Classificações';
 
   @override
   String get homeDrawerAgendamentos => 'Agendamentos';
