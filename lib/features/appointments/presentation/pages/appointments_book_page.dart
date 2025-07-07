@@ -92,7 +92,6 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
                       onSelectionChanged: (selectedDay) =>
                           _onSelectionChanged(selectedDay),
                     ),
-                    const SizedBox(height: GestClubSizes.sixteen),
                     Divider(),
                     const SizedBox(height: GestClubSizes.eight),
                     Align(
