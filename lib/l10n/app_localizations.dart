@@ -237,6 +237,36 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Agendamento realizado com sucesso para o dia: '**
   String get appointmentsBookAgendadoComSucesso;
+
+  /// No description provided for @classificationsAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classificações'**
+  String get classificationsAppBarTitle;
+
+  /// No description provided for @classificationsTabFutebol.
+  ///
+  /// In pt, this message translates to:
+  /// **'Futebol'**
+  String get classificationsTabFutebol;
+
+  /// No description provided for @classificationsTabTenis.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tenis'**
+  String get classificationsTabTenis;
+
+  /// No description provided for @classificationsLabelAno.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ano'**
+  String get classificationsLabelAno;
+
+  /// No description provided for @classificationsLabelClasse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe'**
+  String get classificationsLabelClasse;
 }
 
 class _AppLocalizationsDelegate

@@ -58,6 +58,11 @@ class AppRouter {
               ),
             ],
           ),
+          GoRoute(
+            path: GestClubConstants.pathClassifications,
+            name: GestClubConstants.classifications,
+            builder: (context, state) => const ClassificationsPage(),
+          ),
         ],
       ),
     ],

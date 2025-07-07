@@ -22,5 +22,10 @@
   "appointmentsBookChip": "Agendando horário em: ",
   "appointmentsBookData": "Selecione uma data: ",
   "appointmentsBookHorario": "Selecione um horário: ",
-  "appointmentsBookAgendadoComSucesso": "Agendamento realizado com sucesso para o dia: "
+  "appointmentsBookAgendadoComSucesso": "Agendamento realizado com sucesso para o dia: ",
+  "classificationsAppBarTitle": "Classificações",
+  "classificationsTabFutebol": "Futebol",
+  "classificationsTabTenis": "Tenis",
+  "classificationsLabelAno": "Ano",
+  "classificationsLabelClasse": "Classe"
 }

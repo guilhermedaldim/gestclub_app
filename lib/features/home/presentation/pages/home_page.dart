@@ -95,6 +95,12 @@ class _HomePageState extends State<HomePage> {
                           )!.homeDrawerClassificacoes,
                           style: GestClubTypography.body,
                         ),
+                        onTap: () {
+                          context.pop();
+                          context.pushNamed(
+                            GestClubConstants.pathClassifications,
+                          );
+                        },
                       ),
                       GestClubListTile(
                         leading: Icon(Icons.event),

@@ -12,5 +12,11 @@ class GestClubAppDependencyInjection {
 
     // Appointment Calendar
     getIt.registerLazySingleton<CalendarCubit>(() => CalendarCubit());
+
+    // Football Year
+    getIt.registerLazySingleton<FootballYearCubit>(() => FootballYearCubit());
+
+    // Tennis Class
+    getIt.registerLazySingleton<TennisClassCubit>(() => TennisClassCubit());
   }
 }
