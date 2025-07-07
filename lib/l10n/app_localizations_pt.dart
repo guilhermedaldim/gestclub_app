@@ -81,4 +81,19 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get appointmentsBookAgendadoComSucesso =>
       'Agendamento realizado com sucesso para o dia: ';
+
+  @override
+  String get classificationsAppBarTitle => 'Classificações';
+
+  @override
+  String get classificationsTabFutebol => 'Futebol';
+
+  @override
+  String get classificationsTabTenis => 'Tenis';
+
+  @override
+  String get classificationsLabelAno => 'Ano';
+
+  @override
+  String get classificationsLabelClasse => 'Classe';
 }
