@@ -103,18 +103,18 @@ class _HomePageState extends State<HomePage> {
                         },
                       ),
                       GestClubListTile(
-                        leading: Icon(Icons.event),
-                        title: Text(
-                          AppLocalizations.of(context)!.homeDrawerEventos,
-                          style: GestClubTypography.body,
-                        ),
-                      ),
-                      GestClubListTile(
                         leading: Icon(Icons.payment),
                         title: Text(
                           AppLocalizations.of(context)!.homeDrawerPagamentos,
                           style: GestClubTypography.body,
                         ),
+                        onTap: () {
+                          context.pop();
+                          context.pushNamed(
+                            GestClubConstants.pathPaymentsHistory,
+                            extra: user as UserEntity,
+                          );
+                        },
                       ),
                     ],
                   ),
