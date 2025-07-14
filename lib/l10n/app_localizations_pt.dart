@@ -96,4 +96,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get classificationsLabelClasse => 'Classe';
+
+  @override
+  String get paymentsHistoricAppBarTitle => 'Histórico de Pagamentos';
+
+  @override
+  String get paymentsAppBarTitle => 'Pagamento';
 }

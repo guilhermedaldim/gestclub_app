@@ -6,6 +6,8 @@ class GestClubConstants {
   static const pathAppointments = 'appointments';
   static const pathAppointmentsBook = 'book';
   static const pathClassifications = 'classifications';
+  static const pathPayments = 'payments';
+  static const pathPaymentsHistory = 'paymentsHistory';
 
   //NAME
   static const splash = 'splash';
@@ -14,4 +16,6 @@ class GestClubConstants {
   static const appointments = 'appointments';
   static const appointmentsBook = 'appointmentsBook';
   static const classifications = 'classifications';
+  static const payments = 'payments';
+  static const paymentsHistory = 'paymentsHistory';
 }
