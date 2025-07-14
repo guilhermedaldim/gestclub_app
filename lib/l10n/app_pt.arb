@@ -27,5 +27,7 @@
   "classificationsTabFutebol": "Futebol",
   "classificationsTabTenis": "Tenis",
   "classificationsLabelAno": "Ano",
-  "classificationsLabelClasse": "Classe"
+  "classificationsLabelClasse": "Classe",
+  "paymentsHistoricAppBarTitle": "Histórico de Pagamentos",
+  "paymentsAppBarTitle": "Pagamento"
 }

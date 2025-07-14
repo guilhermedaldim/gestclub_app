@@ -49,11 +49,10 @@ class AppRouter {
                 name: GestClubConstants.appointmentsBook,
                 builder: (context, state) {
                   final map = state.extra as Map<String, dynamic>;
+                  final space = map['space'] as SpaceEntity;
+                  final user = map['user'] as UserEntity;
 
-                  return AppointmentsBookPage(
-                    space: map['space'] as SpaceEntity,
-                    user: map['user'] as UserEntity,
-                  );
+                  return AppointmentsBookPage(space: space, user: user);
                 },
               ),
             ],
@@ -62,6 +61,19 @@ class AppRouter {
             path: GestClubConstants.pathClassifications,
             name: GestClubConstants.classifications,
             builder: (context, state) => const ClassificationsPage(),
+          ),
+          GoRoute(
+            path: GestClubConstants.pathPaymentsHistory,
+            name: GestClubConstants.paymentsHistory,
+            builder: (context, state) =>
+                PaymentsHistoryPage(user: state.extra as UserEntity),
+          ),
+          GoRoute(
+            path: GestClubConstants.pathPayments,
+            name: GestClubConstants.pathPayments,
+            builder: (context, state) {
+              return PaymentsPage(payment: state.extra as PaymentEntity);
+            },
           ),
         ],
       ),

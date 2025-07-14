@@ -267,6 +267,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Classe'**
   String get classificationsLabelClasse;
+
+  /// No description provided for @paymentsHistoricAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico de Pagamentos'**
+  String get paymentsHistoricAppBarTitle;
+
+  /// No description provided for @paymentsAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento'**
+  String get paymentsAppBarTitle;
 }
 
 class _AppLocalizationsDelegate
