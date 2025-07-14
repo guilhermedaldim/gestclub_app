@@ -105,12 +105,12 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
                     BlocBuilder<AppointmentsBloc, AppointmentsState>(
                       bloc: _appointmentsBloc,
                       builder: (context, state) {
-                        if (state is LoadingAppointmentByDataState ||
+                        if (state is LoadingAppointmentByDateState ||
                             state is LoadingAppointmentCreateState) {
                           return GestClubHoursShimmer();
                         }
 
-                        if (state is ErrorAppointmentByDataState) {
+                        if (state is ErrorAppointmentByDateState) {
                           return Center(
                             child: Text(
                               state.error!,
@@ -147,7 +147,7 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
                           );
                         }
 
-                        if (state is SuccessAppointmentByDataState) {
+                        if (state is SuccessAppointmentByDateState) {
                           // Monte os slots disponíveis para o dia
                           final periodSlots = _buildPeriodSlots(
                             widget.space.availableSlotsForDate(currentDate),
@@ -197,7 +197,7 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
       final slotEnd = slot['end'] as DateTime;
 
       final reservedAppointment = appointments
-          .where((a) => a.date.isAtSameMomentAs(slotStart))
+          .where((a) => a.date?.isAtSameMomentAs(slotStart) ?? false)
           .cast<AppointmentEntity?>()
           .toList()
           .firstOrNull;

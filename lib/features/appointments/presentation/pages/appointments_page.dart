@@ -172,7 +172,7 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                           spaceName: appointment.space.name,
                           userName: appointment.user.name!,
                           date:
-                              '${AppLocalizations.of(context)!.appointmentsCardData} ${appointment.date.formatFullDateTime()}.',
+                              '${AppLocalizations.of(context)!.appointmentsCardData} ${appointment.date?.formatFullDateTime()}.',
                         );
                       },
                     ),
