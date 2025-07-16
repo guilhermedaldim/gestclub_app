@@ -15,11 +15,13 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   late final AuthBloc _authBloc;
   late final EventsBloc _eventsBloc;
+  late final ClubsBloc _clubsBloc;
 
   @override
   void initState() {
     _authBloc = context.getIt.get<AuthBloc>();
-    _eventsBloc = context.getIt.get<EventsBloc>()..add(EventsEvent.getEvents());
+    _eventsBloc = context.getIt.get<EventsBloc>();
+    _clubsBloc = context.getIt.get<ClubsBloc>();
 
     // Busca os dados do usuário se estiver logado
     final authLocalDatabase = context.getIt.get<AuthLocalDatabase>();
@@ -38,6 +40,11 @@ class _HomePageState extends State<HomePage> {
       builder: (context, state) {
         final user = state is SuccessAuthState ? state.user : null;
 
+        if (user != null) {
+          _eventsBloc.add(GetEvents(clubId: user.clubId!));
+          _clubsBloc.add(GetClubByIdEvent(clubId: user.clubId!));
+        }
+
         if (state is LogoutSuccessAuthState) {
           context.go(GestClubConstants.pathLogin);
         }
@@ -50,85 +57,107 @@ class _HomePageState extends State<HomePage> {
             ),
             centerTitle: true,
           ),
-          drawer: Drawer(
-            child: Column(
-              children: [
-                UserAccountsDrawerHeader(
-                  accountName: Text(
-                    user?.name ?? '',
-                    style: GestClubTypography.body,
-                  ),
-                  accountEmail: Text(
-                    user?.category?.translated ?? '',
-                    style: GestClubTypography.paragraph,
-                  ),
-                  currentAccountPicture: GestClubUserAvatar(
-                    text: user?.name?.initials ?? '',
-                  ),
-                  currentAccountPictureSize: Size.square(
-                    GestClubSizes.sixtyFour,
-                  ),
-                ),
-                Expanded(
-                  child: ListView(
-                    padding: EdgeInsets.zero,
-                    children: [
-                      GestClubListTile(
-                        leading: Icon(Icons.schedule),
-                        title: Text(
-                          AppLocalizations.of(context)!.homeDrawerAgendamentos,
-                          style: GestClubTypography.body,
-                        ),
-                        onTap: () {
-                          context.pop();
-                          context.pushNamed(
-                            GestClubConstants.pathAppointments,
-                            extra: user as UserEntity,
-                          );
-                        },
+          drawer: BlocBuilder(
+            bloc: _clubsBloc,
+            builder: (context, state) {
+              final club = state is SuccessClubByIdState ? state.club : null;
+
+              return Drawer(
+                child: Column(
+                  children: [
+                    UserAccountsDrawerHeader(
+                      accountName: Text(
+                        user?.name ?? '',
+                        style: GestClubTypography.body,
                       ),
-                      GestClubListTile(
-                        leading: Icon(Icons.leaderboard),
-                        title: Text(
-                          AppLocalizations.of(
-                            context,
-                          )!.homeDrawerClassificacoes,
-                          style: GestClubTypography.body,
-                        ),
-                        onTap: () {
-                          context.pop();
-                          context.pushNamed(
-                            GestClubConstants.pathClassifications,
-                          );
-                        },
+                      accountEmail: Text(
+                        user?.category?.translated ?? '',
+                        style: GestClubTypography.paragraph,
                       ),
-                      GestClubListTile(
-                        leading: Icon(Icons.payment),
-                        title: Text(
-                          AppLocalizations.of(context)!.homeDrawerPagamentos,
-                          style: GestClubTypography.body,
-                        ),
-                        onTap: () {
-                          context.pop();
-                          context.pushNamed(
-                            GestClubConstants.pathPaymentsHistory,
-                            extra: user as UserEntity,
-                          );
-                        },
+                      currentAccountPicture: GestClubUserAvatar(
+                        text: user?.name?.initials ?? '',
                       ),
-                    ],
-                  ),
+                      currentAccountPictureSize: Size.square(
+                        GestClubSizes.sixtyFour,
+                      ),
+                      otherAccountsPictures: [
+                        if (club?.logoUrl != null) ...[
+                          Image.network(club!.logoUrl!),
+                        ] else ...[
+                          Image.asset(
+                            'assets/images/logo.png',
+                            color: GestClubColors.backgroundLighter,
+                          ),
+                        ],
+                      ],
+                    ),
+                    Expanded(
+                      child: ListView(
+                        padding: EdgeInsets.zero,
+                        children: [
+                          GestClubListTile(
+                            leading: Icon(Icons.schedule),
+                            title: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.homeDrawerAgendamentos,
+                              style: GestClubTypography.body,
+                            ),
+                            onTap: () {
+                              context.pop();
+                              context.pushNamed(
+                                GestClubConstants.pathAppointments,
+                                extra: user as UserEntity,
+                              );
+                            },
+                          ),
+                          GestClubListTile(
+                            leading: Icon(Icons.leaderboard),
+                            title: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.homeDrawerClassificacoes,
+                              style: GestClubTypography.body,
+                            ),
+                            onTap: () {
+                              context.pop();
+                              context.pushNamed(
+                                GestClubConstants.pathClassifications,
+                                extra: user as UserEntity,
+                              );
+                            },
+                          ),
+                          GestClubListTile(
+                            leading: Icon(Icons.payment),
+                            title: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.homeDrawerPagamentos,
+                              style: GestClubTypography.body,
+                            ),
+                            onTap: () {
+                              context.pop();
+                              context.pushNamed(
+                                GestClubConstants.pathPaymentsHistory,
+                                extra: {'user': user, 'club': club},
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                    GestClubListTile(
+                      leading: const Icon(Icons.logout),
+                      title: Text(
+                        AppLocalizations.of(context)!.homeDrawerSair,
+                        style: GestClubTypography.body,
+                      ),
+                      onTap: () => _authBloc.add(const AuthEvent.signOut()),
+                    ),
+                  ],
                 ),
-                GestClubListTile(
-                  leading: const Icon(Icons.logout),
-                  title: Text(
-                    AppLocalizations.of(context)!.homeDrawerSair,
-                    style: GestClubTypography.body,
-                  ),
-                  onTap: () => _authBloc.add(const AuthEvent.signOut()),
-                ),
-              ],
-            ),
+              );
+            },
           ),
           body: BlocBuilder<EventsBloc, EventsState>(
             bloc: _eventsBloc,

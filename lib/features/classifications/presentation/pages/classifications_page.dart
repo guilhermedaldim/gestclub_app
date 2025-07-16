@@ -6,7 +6,9 @@ import 'package:gestclub_design_system/gestclub_design_system.dart';
 import 'package:go_router/go_router.dart';
 
 class ClassificationsPage extends StatefulWidget {
-  const ClassificationsPage({super.key});
+  final UserEntity user;
+
+  const ClassificationsPage({super.key, required this.user});
 
   @override
   State<ClassificationsPage> createState() => _ClassificationsPageState();
@@ -22,6 +24,7 @@ class _ClassificationsPageState extends State<ClassificationsPage>
 
   String selectedYear = DateTime.now().year.toString();
   String selectedClass = 'A';
+  late String clubId;
 
   @override
   void initState() {
@@ -31,11 +34,13 @@ class _ClassificationsPageState extends State<ClassificationsPage>
 
     _tennisClassCubit = context.getIt.get<TennisClassCubit>();
 
+    clubId = widget.user.clubId!;
+
     _classificationsBloc = context.getIt.get<ClassificationsBloc>()
       ..add(GetFootballYearsEvent())
       ..add(GetTennisClassesEvent())
-      ..add(GetFootballClassificationEvent(year: selectedYear))
-      ..add(GetTennisRankingEvent(className: selectedClass));
+      ..add(GetFootballClassificationEvent(year: selectedYear, clubId: clubId))
+      ..add(GetTennisRankingEvent(className: selectedClass, clubId: clubId));
 
     super.initState();
   }
@@ -146,7 +151,10 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                   if (value != null) {
                     _footballYearCubit.changeYear(value);
                     _classificationsBloc.add(
-                      GetFootballClassificationEvent(year: value),
+                      GetFootballClassificationEvent(
+                        year: value,
+                        clubId: clubId,
+                      ),
                     );
                   }
                 },
@@ -232,7 +240,7 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                   if (value != null) {
                     _tennisClassCubit.changeClass(value);
                     _classificationsBloc.add(
-                      GetTennisRankingEvent(className: value),
+                      GetTennisRankingEvent(className: value, clubId: clubId),
                     );
                   }
                 },
@@ -308,12 +316,12 @@ class _ClassificationsPageState extends State<ClassificationsPage>
     switch (value) {
       case 0:
         _classificationsBloc.add(
-          GetFootballClassificationEvent(year: selectedYear),
+          GetFootballClassificationEvent(year: selectedYear, clubId: clubId),
         );
         break;
       case 1:
         _classificationsBloc.add(
-          GetTennisRankingEvent(className: selectedClass),
+          GetTennisRankingEvent(className: selectedClass, clubId: clubId),
         );
         break;
     }
