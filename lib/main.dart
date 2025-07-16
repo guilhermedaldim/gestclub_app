@@ -29,6 +29,9 @@ void main() async {
           BlocProvider<EventsBloc>(
             create: (context) => context.getIt.get<EventsBloc>(),
           ),
+          BlocProvider<ClubsBloc>(
+            create: (context) => context.getIt.get<ClubsBloc>(),
+          ),
           BlocProvider<AppointmentsBloc>(
             create: (context) => context.getIt.get<AppointmentsBloc>(),
           ),

@@ -60,19 +60,29 @@ class AppRouter {
           GoRoute(
             path: GestClubConstants.pathClassifications,
             name: GestClubConstants.classifications,
-            builder: (context, state) => const ClassificationsPage(),
+            builder: (context, state) =>
+                ClassificationsPage(user: state.extra as UserEntity),
           ),
           GoRoute(
             path: GestClubConstants.pathPaymentsHistory,
             name: GestClubConstants.paymentsHistory,
-            builder: (context, state) =>
-                PaymentsHistoryPage(user: state.extra as UserEntity),
+            builder: (context, state) {
+              final map = state.extra as Map<String, dynamic>;
+              final user = map['user'] as UserEntity;
+              final club = map['club'] as ClubEntity;
+
+              return PaymentsHistoryPage(user: user, club: club);
+            },
           ),
           GoRoute(
             path: GestClubConstants.pathPayments,
             name: GestClubConstants.pathPayments,
             builder: (context, state) {
-              return PaymentsPage(payment: state.extra as PaymentEntity);
+              final map = state.extra as Map<String, dynamic>;
+              final payment = map['payment'] as PaymentEntity;
+              final club = map['club'] as ClubEntity;
+
+              return PaymentsPage(payment: payment, club: club);
             },
           ),
         ],
