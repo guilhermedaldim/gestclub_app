@@ -10,11 +10,18 @@ class GestClubAppDependencyInjection {
       () => PasswordVisibilityCubit(),
     );
 
+    // Confirm Password Visibility
+    getIt.registerLazySingleton<ConfirmPasswordVisibilityCubit>(
+      () => ConfirmPasswordVisibilityCubit(),
+    );
+
     // Appointment Calendar
     getIt.registerLazySingleton<CalendarCubit>(() => CalendarCubit());
 
     // Football Year
-    getIt.registerLazySingleton<FootballYearCubit>(() => FootballYearCubit());
+    getIt.registerLazySingleton<BeachTennisClassCubit>(
+      () => BeachTennisClassCubit(),
+    );
 
     // Tennis Class
     getIt.registerLazySingleton<TennisClassCubit>(() => TennisClassCubit());

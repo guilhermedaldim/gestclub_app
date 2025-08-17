@@ -1,21 +1,34 @@
 class GestClubConstants {
+  //DATABASE
+  static const projectUrl = 'https://wvyvqkcbssrjclxscuio.supabase.co';
+  static const projectKey =
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2eXZxa2Nic3NyamNseHNjdWlvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMzODI3NjMsImV4cCI6MjA2ODk1ODc2M30.N6MWwfL-WMA7uR0BxyCEiXg6Ddp5lGBdsNX-yXzdTxE';
+
   //PATHS
   static const pathSplash = '/splash';
   static const pathLogin = '/login';
+  static const pathResetPassword = '/reset-password';
   static const pathHome = '/home';
   static const pathAppointments = 'appointments';
   static const pathAppointmentsBook = 'book';
   static const pathClassifications = 'classifications';
   static const pathPayments = 'payments';
   static const pathPaymentsHistory = 'paymentsHistory';
+  static const pathAdmin = 'admin';
+  static const pathAdminCreateUser = 'adminCreateUser';
+  static const pathAdminEditUser = 'adminEditUser';
 
   //NAME
   static const splash = 'splash';
   static const login = 'login';
+  static const resetPassword = 'resetPassword';
   static const home = 'home';
   static const appointments = 'appointments';
   static const appointmentsBook = 'appointmentsBook';
   static const classifications = 'classifications';
   static const payments = 'payments';
   static const paymentsHistory = 'paymentsHistory';
+  static const admin = 'admin';
+  static const adminCreateUser = 'adminCreateUser';
+  static const adminEditUser = 'adminEditUser';
 }

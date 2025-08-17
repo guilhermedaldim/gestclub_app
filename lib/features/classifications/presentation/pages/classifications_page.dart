@@ -16,31 +16,29 @@ class ClassificationsPage extends StatefulWidget {
 
 class _ClassificationsPageState extends State<ClassificationsPage>
     with SingleTickerProviderStateMixin {
-  late FootballYearCubit _footballYearCubit;
+  late BeachTennisClassCubit _beachTennisCubit;
   late TennisClassCubit _tennisClassCubit;
   late ClassificationsBloc _classificationsBloc;
 
   late TabController _tabController;
 
-  String selectedYear = DateTime.now().year.toString();
-  String selectedClass = 'A';
+  String selectedBeachTennisClass = 'Masculino A';
+  String selectedTennisClass = 'A';
   late String clubId;
 
   @override
   void initState() {
     _tabController = TabController(length: 2, vsync: this);
 
-    _footballYearCubit = context.getIt.get<FootballYearCubit>();
-
     _tennisClassCubit = context.getIt.get<TennisClassCubit>();
 
-    clubId = widget.user.clubId!;
+    _beachTennisCubit = context.getIt.get<BeachTennisClassCubit>();
+
+    clubId = widget.user.clubId ?? '';
 
     _classificationsBloc = context.getIt.get<ClassificationsBloc>()
-      ..add(GetFootballYearsEvent())
-      ..add(GetTennisClassesEvent())
-      ..add(GetFootballClassificationEvent(year: selectedYear, clubId: clubId))
-      ..add(GetTennisRankingEvent(className: selectedClass, clubId: clubId));
+      ..add(GetTennisClassesEvent(sport: 'tenis'))
+      ..add(GetBeachTennisClassesEvent(sport: 'beachTennis'));
 
     super.initState();
   }
@@ -55,11 +53,11 @@ class _ClassificationsPageState extends State<ClassificationsPage>
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<FootballYearCubit>(
-          create: (context) => context.getIt.get<FootballYearCubit>(),
-        ),
         BlocProvider<TennisClassCubit>(
           create: (context) => context.getIt.get<TennisClassCubit>(),
+        ),
+        BlocProvider<BeachTennisClassCubit>(
+          create: (context) => context.getIt.get<BeachTennisClassCubit>(),
         ),
         BlocProvider<ClassificationsBloc>(
           create: (context) => context.getIt.get<ClassificationsBloc>(),
@@ -70,19 +68,20 @@ class _ClassificationsPageState extends State<ClassificationsPage>
           BlocListener<ClassificationsBloc, ClassificationsState>(
             bloc: _classificationsBloc,
             listener: (context, state) {
-              if (state is SuccessFootballYearsState) {
-                _footballYearCubit.setAvailableYears(
-                  state.years.map((y) => y.toString()).toList(),
-                );
-              }
-              if (state is ErrorFootballYearsState) {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  showGestClubSnackBar(
-                    context: context,
-                    message: state.error!,
-                    backgroundColor: GestClubColors.red,
+              if (state is SuccessBeachTennisClassesState) {
+                _beachTennisCubit.setAvailableClasses(state.classes);
+                if (state.classes.isNotEmpty) {
+                  selectedBeachTennisClass = state.classes.first;
+                  _classificationsBloc.add(
+                    GetBeachTennisClassificationEvent(
+                      className: selectedBeachTennisClass,
+                      clubId: clubId,
+                    ),
                   );
-                });
+                }
+              }
+              if (state is ErrorBeachTennisClassesState) {
+                _beachTennisCubit.setAvailableClasses([state.error!]);
               }
             },
           ),
@@ -91,15 +90,18 @@ class _ClassificationsPageState extends State<ClassificationsPage>
             listener: (context, state) {
               if (state is SuccessTennisClassesState) {
                 _tennisClassCubit.setAvailableClasses(state.classes);
+                if (state.classes.isNotEmpty) {
+                  selectedTennisClass = state.classes.first;
+                  _classificationsBloc.add(
+                    GetTennisRankingEvent(
+                      className: selectedTennisClass,
+                      clubId: clubId,
+                    ),
+                  );
+                }
               }
               if (state is ErrorTennisClassesState) {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  showGestClubSnackBar(
-                    context: context,
-                    message: state.error!,
-                    backgroundColor: GestClubColors.red,
-                  );
-                });
+                _tennisClassCubit.setAvailableClasses([state.error!]);
               }
             },
           ),
@@ -119,10 +121,12 @@ class _ClassificationsPageState extends State<ClassificationsPage>
               controller: _tabController,
               tabs: [
                 Tab(
-                  text: AppLocalizations.of(context)!.classificationsTabFutebol,
+                  text: AppLocalizations.of(context)!.classificationsTabTenis,
                 ),
                 Tab(
-                  text: AppLocalizations.of(context)!.classificationsTabTenis,
+                  text: AppLocalizations.of(
+                    context,
+                  )!.classificationsTabBeachTennis,
                 ),
               ],
               onTap: _onTabPressed,
@@ -130,35 +134,37 @@ class _ClassificationsPageState extends State<ClassificationsPage>
           ),
           body: TabBarView(
             controller: _tabController,
-            children: [_buildFootballTab, _buildTennisTab],
+            children: [_buildTennisTab, _buildBeachTennisTab],
           ),
         ),
       ),
     );
   }
 
-  Widget get _buildFootballTab {
+  Widget get _buildBeachTennisTab {
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.all(GestClubSizes.sixteen),
-          child: BlocBuilder<FootballYearCubit, FootballYearState>(
-            bloc: _footballYearCubit,
+          child: BlocBuilder<BeachTennisClassCubit, BeachTennisClassState>(
+            bloc: _beachTennisCubit,
             builder: (context, state) {
               return DropdownButtonFormField<String>(
-                value: state.selectedYear,
+                value: state.selectedClass,
                 onChanged: (value) {
                   if (value != null) {
-                    _footballYearCubit.changeYear(value);
+                    _beachTennisCubit.changeClass(value);
+                    selectedBeachTennisClass =
+                        _beachTennisCubit.state.selectedClass;
                     _classificationsBloc.add(
-                      GetFootballClassificationEvent(
-                        year: value,
+                      GetBeachTennisClassificationEvent(
+                        className: value,
                         clubId: clubId,
                       ),
                     );
                   }
                 },
-                items: state.availableYears.map((year) {
+                items: state.availableClasses.map((year) {
                   return DropdownMenuItem(
                     value: year,
                     child: Text(year, style: GestClubTypography.paragraph),
@@ -178,7 +184,7 @@ class _ClassificationsPageState extends State<ClassificationsPage>
           child: BlocBuilder<ClassificationsBloc, ClassificationsState>(
             bloc: _classificationsBloc,
             builder: (context, state) {
-              if (state is LoadingFootballClassificationState) {
+              if (state is LoadingBeachTennisClassificationState) {
                 return Column(
                   children: [
                     const GestClubClassificationHeaderShimmer(),
@@ -195,26 +201,26 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                 );
               }
 
-              if (state is ErrorFootballClassificationState) {
+              if (state is ErrorBeachTennisClassificationState) {
                 return Center(
                   child: Text(state.error!, style: GestClubTypography.body),
                 );
               }
 
-              if (state is SuccessFootballClassificationState) {
-                final teams = state.teams;
+              if (state is SuccessBeachTennisClassificationState) {
+                final players = state.players;
                 return _buildRankingTable(
                   context: context,
-                  items: teams
+                  items: players
                       .map(
-                        (team) => {
-                          'rank': team.rank,
-                          'name': team.name,
-                          'points': team.points,
+                        (player) => {
+                          'rank': player.rank!,
+                          'name': player.name,
+                          'points': player.points!,
                         },
                       )
                       .toList(),
-                  showMedal: false,
+                  isRanking: true,
                 );
               }
 
@@ -239,6 +245,7 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                 onChanged: (value) {
                   if (value != null) {
                     _tennisClassCubit.changeClass(value);
+                    selectedTennisClass = _beachTennisCubit.state.selectedClass;
                     _classificationsBloc.add(
                       GetTennisRankingEvent(className: value, clubId: clubId),
                     );
@@ -315,13 +322,18 @@ class _ClassificationsPageState extends State<ClassificationsPage>
   void _onTabPressed(int value) {
     switch (value) {
       case 0:
+        selectedTennisClass = _tennisClassCubit.state.selectedClass;
         _classificationsBloc.add(
-          GetFootballClassificationEvent(year: selectedYear, clubId: clubId),
+          GetTennisRankingEvent(className: selectedTennisClass, clubId: clubId),
         );
         break;
       case 1:
+        selectedBeachTennisClass = _beachTennisCubit.state.selectedClass;
         _classificationsBloc.add(
-          GetTennisRankingEvent(className: selectedClass, clubId: clubId),
+          GetBeachTennisClassificationEvent(
+            className: selectedBeachTennisClass,
+            clubId: clubId,
+          ),
         );
         break;
     }

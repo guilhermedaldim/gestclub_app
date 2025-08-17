@@ -34,6 +34,24 @@ class AppLocalizationsPt extends AppLocalizations {
       'E-mail enviado com sucesso!';
 
   @override
+  String get resetPassowordAppBarTitle => 'Redefinir Senha';
+
+  @override
+  String get resetPassowordSuccessMessage => 'Senha alterada com sucesso.';
+
+  @override
+  String get resetPassowordNewPasswordInput => 'Nova senha';
+
+  @override
+  String get resetPassowordConfirmNewPasswordInput => 'Confirmar nova senha';
+
+  @override
+  String get resetPassowordButton => 'Alterar senha';
+
+  @override
+  String get resetPassowordErrorMessage => 'As senhas não coincidem';
+
+  @override
   String get homeAppBarTitle => 'GestClub';
 
   @override
@@ -86,7 +104,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get classificationsAppBarTitle => 'Classificações';
 
   @override
-  String get classificationsTabFutebol => 'Futebol';
+  String get classificationsTabBeachTennis => 'Beach Tenis';
 
   @override
   String get classificationsTabTenis => 'Tenis';
