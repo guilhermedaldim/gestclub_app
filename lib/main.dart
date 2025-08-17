@@ -1,20 +1,23 @@
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:gestclub_app/firebase_options.dart';
 import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
   const String flavor = String.fromEnvironment('FLAVOR');
   //FeatureFlags featureFlags = FeatureFlags.fromFlavor(AppFlavor.flavorType);
 
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await Supabase.initialize(
+    url: GestClubConstants.projectUrl,
+    anonKey: GestClubConstants.projectKey,
+  );
   await DependencyInjection.initialize();
   await GestClubAppDependencyInjection.initialize();
+  GestClubAppDeepLinkService().listenAuthChanges();
 
   runApp(
     AppRoot(

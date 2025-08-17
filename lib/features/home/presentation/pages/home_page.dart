@@ -45,7 +45,7 @@ class _HomePageState extends State<HomePage> {
           _clubsBloc.add(GetClubByIdEvent(clubId: user.clubId!));
         }
 
-        if (state is LogoutSuccessAuthState) {
+        if (state is SuccessLogoutState) {
           context.go(GestClubConstants.pathLogin);
         }
 
@@ -139,10 +139,25 @@ class _HomePageState extends State<HomePage> {
                               context.pop();
                               context.pushNamed(
                                 GestClubConstants.pathPaymentsHistory,
-                                extra: {'user': user, 'club': club},
+                                extra: {'user': user ?? '', 'club': club ?? ''},
                               );
                             },
                           ),
+                          if (user?.category == CategoryType.admin)
+                            GestClubListTile(
+                              leading: Icon(Icons.admin_panel_settings),
+                              title: Text(
+                                'Adminstração',
+                                style: GestClubTypography.body,
+                              ),
+                              onTap: () {
+                                context.pop();
+                                context.pushNamed(
+                                  GestClubConstants.pathAdmin,
+                                  extra: user,
+                                );
+                              },
+                            ),
                         ],
                       ),
                     ),
@@ -199,9 +214,7 @@ class _HomePageState extends State<HomePage> {
                               ? Icons.event
                               : Icons.article,
                           imageUrl: event.image,
-                          date: TimestampSerializer()
-                              .fromJson(event.date)
-                              .formatDate(),
+                          date: event.date?.formatDate(),
                         );
                       }).toList(),
                     ),

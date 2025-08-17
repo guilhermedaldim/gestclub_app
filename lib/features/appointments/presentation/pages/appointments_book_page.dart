@@ -250,6 +250,7 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
           appointmentEntity: AppointmentEntity(
             id: '',
             user: widget.user,
+            userId: widget.user.id,
             spaceId: widget.space.id,
             space: widget.space,
             date: dateSelected,

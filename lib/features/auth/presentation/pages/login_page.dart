@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gestclub_app/core/extension/gestclub_app_validators.dart';
 import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
@@ -48,7 +49,7 @@ class _LoginPageState extends State<LoginPage> {
             emailInput: GestClubInput(
               controller: emailController,
               label: AppLocalizations.of(context)!.loginEmailInput,
-              validator: emailValidator,
+              validator: GestclubAppValidators.emailValidator,
             ),
             passwordInput: BlocBuilder<PasswordVisibilityCubit, bool>(
               builder: (context, isVisible) {
@@ -56,7 +57,7 @@ class _LoginPageState extends State<LoginPage> {
                   controller: passwordController,
                   label: AppLocalizations.of(context)!.loginPasswordInput,
                   obscure: isVisible,
-                  validator: passwordValidator,
+                  validator: GestclubAppValidators.nameValidator,
                   suffixIcon: Padding(
                     padding: EdgeInsets.only(right: GestClubSizes.eight),
                     child: IconButton(
@@ -85,7 +86,8 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void handleAuthState(AuthState state) {
-    if (state is LoadingAuthState) {
+    if (state is LoadingAuthState ||
+        state is LoadingSendEmailResetPassowordState) {
       isLoading = true;
     }
 
@@ -105,7 +107,8 @@ class _LoginPageState extends State<LoginPage> {
       context.go(GestClubConstants.pathHome);
     }
 
-    if (state is ForgotPasswordSuccessAuthState) {
+    if (state is SuccessSendEmailResetPassowordState) {
+      isLoading = false;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showGestClubSnackBar(
           context: context,
@@ -116,31 +119,21 @@ class _LoginPageState extends State<LoginPage> {
         );
       });
     }
-  }
 
-  String? emailValidator(String? value) {
-    if (value == null || value.isEmpty) {
-      return AppLocalizations.of(context)!.loginEmailValidatorInformeEmail;
+    if (state is ErrorSendEmailResetPassowordState) {
+      isLoading = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showGestClubSnackBar(
+          context: context,
+          message: state.error!,
+          backgroundColor: GestClubColors.red,
+        );
+      });
     }
-
-    final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-    if (!emailRegex.hasMatch(value)) {
-      return AppLocalizations.of(context)!.loginEmailValidatorEmailInvalido;
-    }
-
-    return null;
-  }
-
-  String? passwordValidator(String? value) {
-    if (value == null || value.isEmpty) {
-      return AppLocalizations.of(context)!.loginPasswordValidatorInformeSenha;
-    }
-
-    return null;
   }
 
   void forgotPassword() {
-    final error = emailValidator(emailController.text);
+    final error = GestclubAppValidators.emailValidator(emailController.text);
 
     if (error != null) {
       showGestClubSnackBar(
@@ -151,6 +144,7 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
 
+    primaryFocus?.unfocus();
     _authBloc.add(ForgotPasswordRequested(email: emailController.text));
   }
 
@@ -158,6 +152,7 @@ class _LoginPageState extends State<LoginPage> {
     final isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) return;
 
+    primaryFocus?.unfocus();
     _authBloc.add(
       SignIn(email: emailController.text, password: passwordController.text),
     );

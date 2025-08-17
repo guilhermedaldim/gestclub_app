@@ -142,6 +142,42 @@ abstract class AppLocalizations {
   /// **'E-mail enviado com sucesso!'**
   String get loginEmailForgetPasswordEmailSuccess;
 
+  /// No description provided for @resetPassowordAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Redefinir Senha'**
+  String get resetPassowordAppBarTitle;
+
+  /// No description provided for @resetPassowordSuccessMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha alterada com sucesso.'**
+  String get resetPassowordSuccessMessage;
+
+  /// No description provided for @resetPassowordNewPasswordInput.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova senha'**
+  String get resetPassowordNewPasswordInput;
+
+  /// No description provided for @resetPassowordConfirmNewPasswordInput.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar nova senha'**
+  String get resetPassowordConfirmNewPasswordInput;
+
+  /// No description provided for @resetPassowordButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alterar senha'**
+  String get resetPassowordButton;
+
+  /// No description provided for @resetPassowordErrorMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'As senhas não coincidem'**
+  String get resetPassowordErrorMessage;
+
   /// No description provided for @homeAppBarTitle.
   ///
   /// In pt, this message translates to:
@@ -244,11 +280,11 @@ abstract class AppLocalizations {
   /// **'Classificações'**
   String get classificationsAppBarTitle;
 
-  /// No description provided for @classificationsTabFutebol.
+  /// No description provided for @classificationsTabBeachTennis.
   ///
   /// In pt, this message translates to:
-  /// **'Futebol'**
-  String get classificationsTabFutebol;
+  /// **'Beach Tenis'**
+  String get classificationsTabBeachTennis;
 
   /// No description provided for @classificationsTabTenis.
   ///

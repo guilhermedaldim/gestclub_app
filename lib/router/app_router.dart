@@ -8,6 +8,12 @@ class AppRouter {
     redirect: (context, state) async {
       final isSplash = state.fullPath == GestClubConstants.pathSplash;
       final isHome = state.fullPath == GestClubConstants.pathHome;
+      final isResetPassword =
+          state.fullPath == GestClubConstants.pathResetPassword;
+
+      if (isResetPassword) {
+        return GestClubConstants.pathResetPassword;
+      }
 
       final authLocalDatabase = context.getIt.get<AuthLocalDatabase>();
       final userId = await authLocalDatabase.getUser();
@@ -16,7 +22,7 @@ class AppRouter {
         return GestClubConstants.pathLogin;
       }
 
-      if ((isSplash || isHome)) {
+      if (isSplash || isHome) {
         return GestClubConstants.pathHome;
       }
 
@@ -32,6 +38,11 @@ class AppRouter {
         path: GestClubConstants.pathLogin,
         name: GestClubConstants.login,
         builder: (context, state) => const LoginPage(),
+      ),
+      GoRoute(
+        path: GestClubConstants.pathResetPassword,
+        name: GestClubConstants.resetPassword,
+        builder: (context, state) => const ResetPasswordPage(),
       ),
       GoRoute(
         path: GestClubConstants.pathHome,
@@ -76,7 +87,7 @@ class AppRouter {
           ),
           GoRoute(
             path: GestClubConstants.pathPayments,
-            name: GestClubConstants.pathPayments,
+            name: GestClubConstants.payments,
             builder: (context, state) {
               final map = state.extra as Map<String, dynamic>;
               final payment = map['payment'] as PaymentEntity;
@@ -84,6 +95,29 @@ class AppRouter {
 
               return PaymentsPage(payment: payment, club: club);
             },
+          ),
+          GoRoute(
+            path: GestClubConstants.pathAdmin,
+            name: GestClubConstants.admin,
+            builder: (context, state) {
+              return AdminPage(user: state.extra as UserEntity);
+            },
+            routes: [
+              GoRoute(
+                path: GestClubConstants.pathAdminCreateUser,
+                name: GestClubConstants.adminCreateUser,
+                builder: (context, state) {
+                  return CreateUserPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditUser,
+                name: GestClubConstants.adminEditUser,
+                builder: (context, state) {
+                  return EditUserPage(user: state.extra as UserEntity);
+                },
+              ),
+            ],
           ),
         ],
       ),
