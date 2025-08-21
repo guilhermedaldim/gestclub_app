@@ -93,7 +93,9 @@ class _EditUserPageState extends State<EditUserPage> {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             showGestClubSnackBar(
               context: context,
-              message: 'Usuário atualizado com sucesso!',
+              message: AppLocalizations.of(
+                context,
+              )!.adminEditarUsuarioUpdateSuccess,
               backgroundColor: GestClubColors.green,
             );
           });
@@ -107,7 +109,9 @@ class _EditUserPageState extends State<EditUserPage> {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             showGestClubSnackBar(
               context: context,
-              message: 'Usuário excluído com sucesso!',
+              message: AppLocalizations.of(
+                context,
+              )!.adminEditarUsuarioDeleteSuccess,
               backgroundColor: GestClubColors.green,
             );
           });
@@ -117,7 +121,10 @@ class _EditUserPageState extends State<EditUserPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('Editar Usuário', style: GestClubTypography.body),
+          title: Text(
+            AppLocalizations.of(context)!.adminEditarUsuarioAppBarTitle,
+            style: GestClubTypography.body,
+          ),
           centerTitle: true,
           actionsPadding: EdgeInsets.only(right: GestClubSizes.eight),
           actions: [
@@ -129,12 +136,16 @@ class _EditUserPageState extends State<EditUserPage> {
                     backgroundColor: Theme.of(
                       context,
                     ).colorScheme.primaryContainer,
-                    title: const Text(
-                      'Confirma exclusão?',
+                    title: Text(
+                      AppLocalizations.of(
+                        context,
+                      )!.adminEditarUsuarioDeleteTitle,
                       style: GestClubTypography.headingMedium,
                     ),
-                    content: const Text(
-                      'Deseja realmente excluir este usuário?',
+                    content: Text(
+                      AppLocalizations.of(
+                        context,
+                      )!.adminEditarUsuarioDeleteText,
                       style: GestClubTypography.body,
                     ),
                     actionsPadding: EdgeInsets.all(GestClubSizes.sixteen),
@@ -142,11 +153,15 @@ class _EditUserPageState extends State<EditUserPage> {
                     actions: [
                       GestClubElevatedButton(
                         onPressed: () => Navigator.pop(context, false),
-                        text: 'Cancelar',
+                        text: AppLocalizations.of(
+                          context,
+                        )!.adminEditarUsuarioDeleteCancel,
                       ),
                       GestClubElevatedButton.red(
                         onPressed: () => Navigator.pop(context, true),
-                        text: 'Excluir',
+                        text: AppLocalizations.of(
+                          context,
+                        )!.adminEditarUsuarioDeleteConfirm,
                       ),
                     ],
                   ),
@@ -157,7 +172,9 @@ class _EditUserPageState extends State<EditUserPage> {
                 }
               },
               icon: Icon(Icons.delete),
-              tooltip: 'Exlcuir usuário',
+              tooltip: AppLocalizations.of(
+                context,
+              )!.adminEditarUsuarioDeleteButtonTooltip,
             ),
           ],
         ),
@@ -169,13 +186,17 @@ class _EditUserPageState extends State<EditUserPage> {
               children: [
                 GestClubInput(
                   controller: nameController,
-                  label: 'Nome',
+                  label: AppLocalizations.of(
+                    context,
+                  )!.adminEditarUsuarioInputNome,
                   validator: GestclubAppValidators.nameValidator,
                 ),
                 SizedBox(height: GestClubSizes.sixteen),
                 GestClubInput(
                   controller: emailController,
-                  label: 'Email',
+                  label: AppLocalizations.of(
+                    context,
+                  )!.adminEditarUsuarioInputEmail,
                   validator: GestclubAppValidators.emailValidator,
                 ),
                 SizedBox(height: GestClubSizes.sixteen),
@@ -197,8 +218,11 @@ class _EditUserPageState extends State<EditUserPage> {
                           _categoryCubit.select(value);
                         }
                       },
-                      decoration: const InputDecoration(
-                        labelText: 'Categoria',
+                      decoration: InputDecoration(
+                        labelText: AppLocalizations.of(
+                          context,
+                        )!.adminEditarUsuarioSelectCategoria,
+                        labelStyle: GestClubTypography.body,
                         border: OutlineInputBorder(),
                       ),
                     );
@@ -218,7 +242,7 @@ class _EditUserPageState extends State<EditUserPage> {
                   state is LoadingDeleteUserState;
 
               return GestClubElevatedButton(
-                text: 'Salvar Alterações',
+                text: AppLocalizations.of(context)!.adminEditarUsuarioButton,
                 isLoading: isLoading,
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {

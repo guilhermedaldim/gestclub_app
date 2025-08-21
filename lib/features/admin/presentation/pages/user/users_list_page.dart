@@ -32,7 +32,10 @@ class _UsersListPageState extends State<UsersListPage> {
       create: (context) => context.getIt.get<UsersBloc>(),
       child: Scaffold(
         appBar: AppBar(
-          title: Text('Selecionar usuário', style: GestClubTypography.body),
+          title: Text(
+            AppLocalizations.of(context)!.adminListUsuarioAppBarTitle,
+            style: GestClubTypography.body,
+          ),
           centerTitle: true,
         ),
         body: BlocBuilder<UsersBloc, UsersState>(
@@ -47,18 +50,9 @@ class _UsersListPageState extends State<UsersListPage> {
                   child: Column(
                     spacing: GestClubSizes.eight,
                     children: const [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.0),
-                        child: GestClubListTileShimmer(showLeading: true),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.0),
-                        child: GestClubListTileShimmer(showLeading: true),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.0),
-                        child: GestClubListTileShimmer(showLeading: true),
-                      ),
+                      GestClubListTileShimmer(showLeading: true),
+                      GestClubListTileShimmer(showLeading: true),
+                      GestClubListTileShimmer(showLeading: true),
                     ],
                   ),
                 ),
@@ -82,32 +76,26 @@ class _UsersListPageState extends State<UsersListPage> {
                 },
                 itemBuilder: (context, index) {
                   final user = state.users[index];
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: GestClubSizes.sixteen,
+                  return GestClubListTile(
+                    title: Text(
+                      user?.name ?? '',
+                      style: GestClubTypography.paragraph,
                     ),
-                    child: GestClubListTile(
-                      contentPadding: EdgeInsets.symmetric(horizontal: 16.0),
-                      title: Text(
-                        user?.name ?? '',
-                        style: GestClubTypography.paragraph,
-                      ),
-                      leading: GestClubUserAvatar(
-                        text: user?.name?.initials ?? '',
-                      ),
-                      onTap: () {
-                        context
-                            .pushNamed(
-                              GestClubConstants.adminEditUser,
-                              extra: user,
-                            )
-                            .then((_) {
-                              _usersBloc.add(
-                                GetUsers(clubId: widget.user.clubId!),
-                              );
-                            });
-                      },
+                    leading: GestClubUserAvatar(
+                      text: user?.name?.initials ?? '',
                     ),
+                    onTap: () {
+                      context
+                          .pushNamed(
+                            GestClubConstants.adminEditUser,
+                            extra: user,
+                          )
+                          .then((_) {
+                            _usersBloc.add(
+                              GetUsers(clubId: widget.user.clubId!),
+                            );
+                          });
+                    },
                   );
                 },
               );

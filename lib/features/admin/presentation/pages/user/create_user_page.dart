@@ -58,7 +58,9 @@ class _CreateUserPageState extends State<CreateUserPage> {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             showGestClubSnackBar(
               context: context,
-              message: 'Usuário criado com sucesso!',
+              message: AppLocalizations.of(
+                context,
+              )!.adminCadastrarUsuarioSuccess,
               backgroundColor: GestClubColors.green,
             );
           });
@@ -73,7 +75,10 @@ class _CreateUserPageState extends State<CreateUserPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('Cadastrar Usuário', style: GestClubTypography.body),
+          title: Text(
+            AppLocalizations.of(context)!.adminCadastrarUsuarioAppBarTitle,
+            style: GestClubTypography.body,
+          ),
           centerTitle: true,
         ),
         body: Padding(
@@ -84,19 +89,25 @@ class _CreateUserPageState extends State<CreateUserPage> {
               children: [
                 GestClubInput(
                   controller: nameController,
-                  label: 'Nome',
+                  label: AppLocalizations.of(
+                    context,
+                  )!.adminCadastrarUsuarioInputNome,
                   validator: GestclubAppValidators.nameValidator,
                 ),
                 SizedBox(height: GestClubSizes.sixteen),
                 GestClubInput(
                   controller: emailController,
-                  label: 'Email',
+                  label: AppLocalizations.of(
+                    context,
+                  )!.adminCadastrarUsuarioInputEmail,
                   validator: GestclubAppValidators.emailValidator,
                 ),
                 SizedBox(height: GestClubSizes.sixteen),
                 GestClubInput(
                   controller: passwordController,
-                  label: 'Senha',
+                  label: AppLocalizations.of(
+                    context,
+                  )!.adminCadastrarUsuarioInputSenha,
                   obscure: true,
                   validator: GestclubAppValidators.passwordValidator,
                 ),
@@ -119,8 +130,11 @@ class _CreateUserPageState extends State<CreateUserPage> {
                           _categoryCubit.select(value);
                         }
                       },
-                      decoration: const InputDecoration(
-                        labelText: 'Categoria',
+                      decoration: InputDecoration(
+                        labelText: AppLocalizations.of(
+                          context,
+                        )!.adminCadastrarUsuarioSelectCategoria,
+                        labelStyle: GestClubTypography.body,
                         border: OutlineInputBorder(),
                       ),
                     );
@@ -138,7 +152,7 @@ class _CreateUserPageState extends State<CreateUserPage> {
               isLoading = state is LoadingCreateState;
 
               return GestClubElevatedButton(
-                text: 'Cadastrar Usuário',
+                text: AppLocalizations.of(context)!.adminCadastrarUsuarioButton,
                 isLoading: isLoading,
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {

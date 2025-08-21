@@ -54,7 +54,6 @@ class _HomePageState extends State<HomePage> {
           _clubsBloc.add(GetClubByIdEvent(clubId: user.clubId!));
         }
       },
-      //TODO testar CRUD user
       child: BlocBuilder<AuthBloc, AuthState>(
         bloc: _authBloc,
         builder: (context, state) {

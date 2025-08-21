@@ -315,6 +315,222 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Pagamento'**
   String get paymentsAppBarTitle;
+
+  /// No description provided for @adminAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Painel Administrativo'**
+  String get adminAppBarTitle;
+
+  /// No description provided for @adminGerenciarUsuarioTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar Usuário'**
+  String get adminGerenciarUsuarioTitle;
+
+  /// No description provided for @adminCadastrarUsuarioTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Usuário'**
+  String get adminCadastrarUsuarioTitle;
+
+  /// No description provided for @adminEditarUsuarioTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Usuário'**
+  String get adminEditarUsuarioTitle;
+
+  /// No description provided for @adminGerenciarClubeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar Clube'**
+  String get adminGerenciarClubeTitle;
+
+  /// No description provided for @adminCadastrarClubeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Clube'**
+  String get adminCadastrarClubeTitle;
+
+  /// No description provided for @adminEditarClubeTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Clube'**
+  String get adminEditarClubeTitle;
+
+  /// No description provided for @adminGerenciarEventoTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar Eventos'**
+  String get adminGerenciarEventoTitle;
+
+  /// No description provided for @adminCadastrarEventoTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Evento'**
+  String get adminCadastrarEventoTitle;
+
+  /// No description provided for @adminEditarEventoTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Evento'**
+  String get adminEditarEventoTitle;
+
+  /// No description provided for @adminGerenciarEspacoTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar Espaços'**
+  String get adminGerenciarEspacoTitle;
+
+  /// No description provided for @adminCadastrarEspacoTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Espaço'**
+  String get adminCadastrarEspacoTitle;
+
+  /// No description provided for @adminEditarEspacoTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Espaço'**
+  String get adminEditarEspacoTitle;
+
+  /// No description provided for @adminGerenciarEsporteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar Esportes'**
+  String get adminGerenciarEsporteTitle;
+
+  /// No description provided for @adminCadastrarEsporteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Esporte'**
+  String get adminCadastrarEsporteTitle;
+
+  /// No description provided for @adminEditarEsporteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Esporte'**
+  String get adminEditarEsporteTitle;
+
+  /// No description provided for @adminCadastrarUsuarioAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Usuário'**
+  String get adminCadastrarUsuarioAppBarTitle;
+
+  /// No description provided for @adminCadastrarUsuarioInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome'**
+  String get adminCadastrarUsuarioInputNome;
+
+  /// No description provided for @adminCadastrarUsuarioInputEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email'**
+  String get adminCadastrarUsuarioInputEmail;
+
+  /// No description provided for @adminCadastrarUsuarioInputSenha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha'**
+  String get adminCadastrarUsuarioInputSenha;
+
+  /// No description provided for @adminCadastrarUsuarioSelectCategoria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria'**
+  String get adminCadastrarUsuarioSelectCategoria;
+
+  /// No description provided for @adminCadastrarUsuarioButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Usuário'**
+  String get adminCadastrarUsuarioButton;
+
+  /// No description provided for @adminCadastrarUsuarioSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário criado com sucesso!'**
+  String get adminCadastrarUsuarioSuccess;
+
+  /// No description provided for @adminEditarUsuarioAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Usuário'**
+  String get adminEditarUsuarioAppBarTitle;
+
+  /// No description provided for @adminEditarUsuarioDeleteButtonTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir usuário'**
+  String get adminEditarUsuarioDeleteButtonTooltip;
+
+  /// No description provided for @adminEditarUsuarioInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome'**
+  String get adminEditarUsuarioInputNome;
+
+  /// No description provided for @adminEditarUsuarioInputEmail.
+  ///
+  /// In pt, this message translates to:
+  /// **'Email'**
+  String get adminEditarUsuarioInputEmail;
+
+  /// No description provided for @adminEditarUsuarioSelectCategoria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria'**
+  String get adminEditarUsuarioSelectCategoria;
+
+  /// No description provided for @adminEditarUsuarioButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Alterações'**
+  String get adminEditarUsuarioButton;
+
+  /// No description provided for @adminEditarUsuarioUpdateSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário atualizado com sucesso!'**
+  String get adminEditarUsuarioUpdateSuccess;
+
+  /// No description provided for @adminEditarUsuarioDeleteSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário excluído com sucesso!'**
+  String get adminEditarUsuarioDeleteSuccess;
+
+  /// No description provided for @adminEditarUsuarioDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar exlusão?'**
+  String get adminEditarUsuarioDeleteTitle;
+
+  /// No description provided for @adminEditarUsuarioDeleteText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deseja realmente excluir este usuário?'**
+  String get adminEditarUsuarioDeleteText;
+
+  /// No description provided for @adminEditarUsuarioDeleteCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get adminEditarUsuarioDeleteCancel;
+
+  /// No description provided for @adminEditarUsuarioDeleteConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get adminEditarUsuarioDeleteConfirm;
+
+  /// No description provided for @adminListUsuarioAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar usuário'**
+  String get adminListUsuarioAppBarTitle;
 }
 
 class _AppLocalizationsDelegate

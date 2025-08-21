@@ -120,4 +120,114 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paymentsAppBarTitle => 'Pagamento';
+
+  @override
+  String get adminAppBarTitle => 'Painel Administrativo';
+
+  @override
+  String get adminGerenciarUsuarioTitle => 'Gerenciar Usuário';
+
+  @override
+  String get adminCadastrarUsuarioTitle => 'Cadastrar Usuário';
+
+  @override
+  String get adminEditarUsuarioTitle => 'Editar Usuário';
+
+  @override
+  String get adminGerenciarClubeTitle => 'Gerenciar Clube';
+
+  @override
+  String get adminCadastrarClubeTitle => 'Cadastrar Clube';
+
+  @override
+  String get adminEditarClubeTitle => 'Editar Clube';
+
+  @override
+  String get adminGerenciarEventoTitle => 'Gerenciar Eventos';
+
+  @override
+  String get adminCadastrarEventoTitle => 'Cadastrar Evento';
+
+  @override
+  String get adminEditarEventoTitle => 'Editar Evento';
+
+  @override
+  String get adminGerenciarEspacoTitle => 'Gerenciar Espaços';
+
+  @override
+  String get adminCadastrarEspacoTitle => 'Cadastrar Espaço';
+
+  @override
+  String get adminEditarEspacoTitle => 'Editar Espaço';
+
+  @override
+  String get adminGerenciarEsporteTitle => 'Gerenciar Esportes';
+
+  @override
+  String get adminCadastrarEsporteTitle => 'Cadastrar Esporte';
+
+  @override
+  String get adminEditarEsporteTitle => 'Editar Esporte';
+
+  @override
+  String get adminCadastrarUsuarioAppBarTitle => 'Cadastrar Usuário';
+
+  @override
+  String get adminCadastrarUsuarioInputNome => 'Nome';
+
+  @override
+  String get adminCadastrarUsuarioInputEmail => 'Email';
+
+  @override
+  String get adminCadastrarUsuarioInputSenha => 'Senha';
+
+  @override
+  String get adminCadastrarUsuarioSelectCategoria => 'Categoria';
+
+  @override
+  String get adminCadastrarUsuarioButton => 'Cadastrar Usuário';
+
+  @override
+  String get adminCadastrarUsuarioSuccess => 'Usuário criado com sucesso!';
+
+  @override
+  String get adminEditarUsuarioAppBarTitle => 'Editar Usuário';
+
+  @override
+  String get adminEditarUsuarioDeleteButtonTooltip => 'Excluir usuário';
+
+  @override
+  String get adminEditarUsuarioInputNome => 'Nome';
+
+  @override
+  String get adminEditarUsuarioInputEmail => 'Email';
+
+  @override
+  String get adminEditarUsuarioSelectCategoria => 'Categoria';
+
+  @override
+  String get adminEditarUsuarioButton => 'Salvar Alterações';
+
+  @override
+  String get adminEditarUsuarioUpdateSuccess =>
+      'Usuário atualizado com sucesso!';
+
+  @override
+  String get adminEditarUsuarioDeleteSuccess => 'Usuário excluído com sucesso!';
+
+  @override
+  String get adminEditarUsuarioDeleteTitle => 'Confirmar exlusão?';
+
+  @override
+  String get adminEditarUsuarioDeleteText =>
+      'Deseja realmente excluir este usuário?';
+
+  @override
+  String get adminEditarUsuarioDeleteCancel => 'Cancelar';
+
+  @override
+  String get adminEditarUsuarioDeleteConfirm => 'Excluir';
+
+  @override
+  String get adminListUsuarioAppBarTitle => 'Selecionar usuário';
 }

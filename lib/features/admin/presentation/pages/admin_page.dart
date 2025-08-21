@@ -13,8 +13,8 @@ class AdminPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Painel Administrativo',
+        title: Text(
+          AppLocalizations.of(context)!.adminAppBarTitle,
           style: GestClubTypography.body,
         ),
         centerTitle: true,
@@ -23,12 +23,12 @@ class AdminPage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: GestClubSizes.sixteen),
         children: [
           _buildExpansionTile(
-            title: 'Gerenciar Usuário',
+            title: AppLocalizations.of(context)!.adminGerenciarUsuarioTitle,
             leadingIcon: Icons.person,
             children: [
               _buildListTile(
                 icon: Icons.add,
-                title: 'Cadastrar usuário',
+                title: AppLocalizations.of(context)!.adminCadastrarUsuarioTitle,
                 onTap: () {
                   context.pushNamed(
                     GestClubConstants.pathAdminCreateUser,
@@ -38,7 +38,7 @@ class AdminPage extends StatelessWidget {
               ),
               _buildListTile(
                 icon: Icons.edit,
-                title: 'Editar usuário',
+                title: AppLocalizations.of(context)!.adminEditarUsuarioTitle,
                 onTap: () {
                   context.pushNamed(
                     GestClubConstants.pathAdminListUsers,
@@ -50,68 +50,68 @@ class AdminPage extends StatelessWidget {
           ),
           Divider(),
           _buildExpansionTile(
-            title: 'Gerenciar Clube',
+            title: AppLocalizations.of(context)!.adminGerenciarClubeTitle,
             leadingIcon: Icons.apartment,
             children: [
               _buildListTile(
                 icon: Icons.add,
-                title: 'Cadastrar clube',
+                title: AppLocalizations.of(context)!.adminCadastrarClubeTitle,
                 onTap: () {},
               ),
               _buildListTile(
                 icon: Icons.edit,
-                title: 'Editar clube',
+                title: AppLocalizations.of(context)!.adminEditarClubeTitle,
                 onTap: () {},
               ),
             ],
           ),
           Divider(),
           _buildExpansionTile(
-            title: 'Gerenciar Eventos',
+            title: AppLocalizations.of(context)!.adminGerenciarEventoTitle,
             leadingIcon: Icons.event,
             children: [
               _buildListTile(
                 icon: Icons.add,
-                title: 'Cadastrar evento',
+                title: AppLocalizations.of(context)!.adminCadastrarEventoTitle,
                 onTap: () {},
               ),
               _buildListTile(
                 icon: Icons.edit,
-                title: 'Editar evento',
+                title: AppLocalizations.of(context)!.adminEditarEventoTitle,
                 onTap: () {},
               ),
             ],
           ),
           Divider(),
           _buildExpansionTile(
-            title: 'Gerenciar Espaços',
+            title: AppLocalizations.of(context)!.adminGerenciarEspacoTitle,
             leadingIcon: Icons.place,
             children: [
               _buildListTile(
                 icon: Icons.add,
-                title: 'Cadastrar espaço',
+                title: AppLocalizations.of(context)!.adminCadastrarEspacoTitle,
                 onTap: () {},
               ),
               _buildListTile(
                 icon: Icons.edit,
-                title: 'Editar espaço',
+                title: AppLocalizations.of(context)!.adminEditarEspacoTitle,
                 onTap: () {},
               ),
             ],
           ),
           Divider(),
           _buildExpansionTile(
-            title: 'Gerenciar Esportes',
+            title: AppLocalizations.of(context)!.adminGerenciarEsporteTitle,
             leadingIcon: Icons.sports_tennis,
             children: [
               _buildListTile(
                 icon: Icons.add,
-                title: 'Cadastrar esporte',
+                title: AppLocalizations.of(context)!.adminCadastrarEsporteTitle,
                 onTap: () {},
               ),
               _buildListTile(
                 icon: Icons.edit,
-                title: 'Editar esporte',
+                title: AppLocalizations.of(context)!.adminEditarEsporteTitle,
                 onTap: () {},
               ),
             ],
