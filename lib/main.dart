@@ -38,6 +38,9 @@ void main() async {
           BlocProvider<AppointmentsBloc>(
             create: (context) => context.getIt.get<AppointmentsBloc>(),
           ),
+          BlocProvider<CategoryCubit>(
+            create: (context) => context.getIt.get<CategoryCubit>(),
+          ),
         ],
         child: MaterialApp.router(
           title: 'GestClub $flavor',

@@ -111,6 +111,13 @@ class AppRouter {
                 },
               ),
               GoRoute(
+                path: GestClubConstants.pathAdminListUsers,
+                name: GestClubConstants.adminListUsers,
+                builder: (context, state) {
+                  return UsersListPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
                 path: GestClubConstants.pathAdminEditUser,
                 name: GestClubConstants.adminEditUser,
                 builder: (context, state) {

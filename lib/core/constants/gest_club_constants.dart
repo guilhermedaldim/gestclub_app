@@ -16,6 +16,7 @@ class GestClubConstants {
   static const pathPaymentsHistory = 'paymentsHistory';
   static const pathAdmin = 'admin';
   static const pathAdminCreateUser = 'adminCreateUser';
+  static const pathAdminListUsers = 'adminListUsers';
   static const pathAdminEditUser = 'adminEditUser';
 
   //NAME
@@ -30,5 +31,6 @@ class GestClubConstants {
   static const paymentsHistory = 'paymentsHistory';
   static const admin = 'admin';
   static const adminCreateUser = 'adminCreateUser';
+  static const adminListUsers = 'adminListUsers';
   static const adminEditUser = 'adminEditUser';
 }
