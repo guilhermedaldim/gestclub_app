@@ -189,7 +189,7 @@ class _EditUserPageState extends State<EditUserPage> {
                   label: AppLocalizations.of(
                     context,
                   )!.adminEditarUsuarioInputNome,
-                  validator: GestclubAppValidators.nameValidator,
+                  validator: GestClubAppValidators.nameValidator,
                 ),
                 SizedBox(height: GestClubSizes.sixteen),
                 GestClubInput(
@@ -197,7 +197,7 @@ class _EditUserPageState extends State<EditUserPage> {
                   label: AppLocalizations.of(
                     context,
                   )!.adminEditarUsuarioInputEmail,
-                  validator: GestclubAppValidators.emailValidator,
+                  validator: GestClubAppValidators.emailValidator,
                 ),
                 SizedBox(height: GestClubSizes.sixteen),
                 BlocBuilder<CategoryCubit, CategoryType?>(

@@ -92,7 +92,7 @@ class _CreateUserPageState extends State<CreateUserPage> {
                   label: AppLocalizations.of(
                     context,
                   )!.adminCadastrarUsuarioInputNome,
-                  validator: GestclubAppValidators.nameValidator,
+                  validator: GestClubAppValidators.nameValidator,
                 ),
                 SizedBox(height: GestClubSizes.sixteen),
                 GestClubInput(
@@ -100,7 +100,7 @@ class _CreateUserPageState extends State<CreateUserPage> {
                   label: AppLocalizations.of(
                     context,
                   )!.adminCadastrarUsuarioInputEmail,
-                  validator: GestclubAppValidators.emailValidator,
+                  validator: GestClubAppValidators.emailValidator,
                 ),
                 SizedBox(height: GestClubSizes.sixteen),
                 GestClubInput(
@@ -109,7 +109,7 @@ class _CreateUserPageState extends State<CreateUserPage> {
                     context,
                   )!.adminCadastrarUsuarioInputSenha,
                   obscure: true,
-                  validator: GestclubAppValidators.passwordValidator,
+                  validator: GestClubAppValidators.passwordValidator,
                 ),
                 SizedBox(height: GestClubSizes.sixteen),
                 BlocBuilder<CategoryCubit, CategoryType?>(
