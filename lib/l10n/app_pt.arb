@@ -19,6 +19,7 @@
   "homeDrawerEventos" : "Eventos",
   "homeDrawerPagamentos" : "Pagamentos",
   "homeDrawerSair" : "Sair",
+  "homeOpenLinkEventError": "Não foi possível abrir o link do evento.",
   "appointmentsAppBarTitle": "Agendamentos",
   "appointmentsTabAgendarHorario": "Agendar Horário",
   "appointmentsTabMeusAgendamentos": "Meus agendamentos",

@@ -214,6 +214,12 @@ abstract class AppLocalizations {
   /// **'Sair'**
   String get homeDrawerSair;
 
+  /// No description provided for @homeOpenLinkEventError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir o link do evento.'**
+  String get homeOpenLinkEventError;
+
   /// No description provided for @appointmentsAppBarTitle.
   ///
   /// In pt, this message translates to:

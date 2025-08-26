@@ -4,6 +4,7 @@ import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -227,9 +228,11 @@ class _HomePageState extends State<HomePage> {
                   return Padding(
                     padding: const EdgeInsets.all(GestClubSizes.sixteen),
                     child: SingleChildScrollView(
-                      child: Column(
+                      child: Wrap(
                         spacing: GestClubSizes.eight,
-                        children: events.map((event) {
+                        runSpacing: GestClubSizes.eight,
+                        runAlignment: WrapAlignment.center,
+                        children: events.map((EventsEntity event) {
                           return GestClubCard(
                             title: event.title,
                             description: event.description,
@@ -238,6 +241,7 @@ class _HomePageState extends State<HomePage> {
                                 : Icons.article,
                             imageUrl: event.image,
                             date: event.date?.formatDate(),
+                            onPressed: () => openLink(event.url),
                           );
                         }).toList(),
                       ),
@@ -252,5 +256,22 @@ class _HomePageState extends State<HomePage> {
         },
       ),
     );
+  }
+
+  Future<void> openLink(String? url) async {
+    if (url == null || url.isEmpty) return;
+
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        showGestClubSnackBar(
+          context: context,
+          message: AppLocalizations.of(context)!.homeOpenLinkEventError,
+          backgroundColor: GestClubColors.red,
+        );
+      });
+    }
   }
 }

@@ -70,6 +70,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeDrawerSair => 'Sair';
 
   @override
+  String get homeOpenLinkEventError =>
+      'Não foi possível abrir o link do evento.';
+
+  @override
   String get appointmentsAppBarTitle => 'Agendamentos';
 
   @override
