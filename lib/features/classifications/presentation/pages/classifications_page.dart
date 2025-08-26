@@ -68,26 +68,6 @@ class _ClassificationsPageState extends State<ClassificationsPage>
           BlocListener<ClassificationsBloc, ClassificationsState>(
             bloc: _classificationsBloc,
             listener: (context, state) {
-              if (state is SuccessBeachTennisClassesState) {
-                _beachTennisCubit.setAvailableClasses(state.classes);
-                if (state.classes.isNotEmpty) {
-                  selectedBeachTennisClass = state.classes.first;
-                  _classificationsBloc.add(
-                    GetBeachTennisClassificationEvent(
-                      className: selectedBeachTennisClass,
-                      clubId: clubId,
-                    ),
-                  );
-                }
-              }
-              if (state is ErrorBeachTennisClassesState) {
-                _beachTennisCubit.setAvailableClasses([state.error!]);
-              }
-            },
-          ),
-          BlocListener<ClassificationsBloc, ClassificationsState>(
-            bloc: _classificationsBloc,
-            listener: (context, state) {
               if (state is SuccessTennisClassesState) {
                 _tennisClassCubit.setAvailableClasses(state.classes);
                 if (state.classes.isNotEmpty) {
@@ -100,8 +80,26 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                   );
                 }
               }
+
               if (state is ErrorTennisClassesState) {
                 _tennisClassCubit.setAvailableClasses([state.error!]);
+              }
+
+              if (state is SuccessBeachTennisClassesState) {
+                _beachTennisCubit.setAvailableClasses(state.classes);
+                if (state.classes.isNotEmpty) {
+                  selectedBeachTennisClass = state.classes.first;
+                  _classificationsBloc.add(
+                    GetBeachTennisClassificationEvent(
+                      className: selectedBeachTennisClass,
+                      clubId: clubId,
+                    ),
+                  );
+                }
+              }
+
+              if (state is ErrorBeachTennisClassesState) {
+                _beachTennisCubit.setAvailableClasses([state.error!]);
               }
             },
           ),
