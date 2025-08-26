@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 
 class PaymentsHistoryPage extends StatefulWidget {
   final UserEntity user;
-  final ClubEntity club;
+  final ClubEntity? club;
 
   const PaymentsHistoryPage({
     super.key,

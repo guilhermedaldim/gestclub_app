@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:gestclub_app/lib.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -7,7 +8,9 @@ class GestClubAppDeepLinkService {
       final AuthChangeEvent event = data.event;
 
       if (event == AuthChangeEvent.passwordRecovery) {
-        AppRouter.routes.go(GestClubConstants.pathResetPassword);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          AppRouter.routes.go(GestClubConstants.pathResetPassword);
+        });
       }
     });
   }

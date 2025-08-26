@@ -352,11 +352,29 @@ abstract class AppLocalizations {
   /// **'Cadastrar Clube'**
   String get adminCadastrarClubeTitle;
 
+  /// No description provided for @adminCadastrarClubeUserWithClub.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você já pertence a um clube cadastrado.'**
+  String get adminCadastrarClubeUserWithClub;
+
+  /// No description provided for @adminCadastrarClubeClubAdded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você já possui um clube cadastrado.'**
+  String get adminCadastrarClubeClubAdded;
+
   /// No description provided for @adminEditarClubeTitle.
   ///
   /// In pt, this message translates to:
   /// **'Editar Clube'**
   String get adminEditarClubeTitle;
+
+  /// No description provided for @adminEditarClubeUserWithoutClub.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ainda não pertence a um clube.'**
+  String get adminEditarClubeUserWithoutClub;
 
   /// No description provided for @adminGerenciarEventoTitle.
   ///
@@ -531,6 +549,186 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Selecionar usuário'**
   String get adminListUsuarioAppBarTitle;
+
+  /// No description provided for @adminCadastrarClubeAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Clube'**
+  String get adminCadastrarClubeAppBarTitle;
+
+  /// No description provided for @adminCadastrarClubeInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do Clube'**
+  String get adminCadastrarClubeInputNome;
+
+  /// No description provided for @adminCadastrarClubeInputNomeValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o nome do clube'**
+  String get adminCadastrarClubeInputNomeValidator;
+
+  /// No description provided for @adminCadastrarClubeInputCidade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cidade'**
+  String get adminCadastrarClubeInputCidade;
+
+  /// No description provided for @adminCadastrarClubeInputCidadeValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe a cidade de sede do clube.'**
+  String get adminCadastrarClubeInputCidadeValidator;
+
+  /// No description provided for @adminCadastrarClubeInputChavePix.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave Pix'**
+  String get adminCadastrarClubeInputChavePix;
+
+  /// No description provided for @adminCadastrarClubeInputChavePixValidatorEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe a chave PIX'**
+  String get adminCadastrarClubeInputChavePixValidatorEmpty;
+
+  /// No description provided for @adminCadastrarClubeInputChavePixValidatorInvalida.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave PIX inválida'**
+  String get adminCadastrarClubeInputChavePixValidatorInvalida;
+
+  /// No description provided for @adminCadastrarClubeInpuNomePix.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do Pix'**
+  String get adminCadastrarClubeInpuNomePix;
+
+  /// No description provided for @adminCadastrarClubeInputNomePixValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o nome da conta do Pix'**
+  String get adminCadastrarClubeInputNomePixValidator;
+
+  /// No description provided for @adminCadastrarClubeTextLogoSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Logo selecionada:'**
+  String get adminCadastrarClubeTextLogoSelecionada;
+
+  /// No description provided for @adminCadastrarClubeTextNenhumaLogoSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma logo selecionada.'**
+  String get adminCadastrarClubeTextNenhumaLogoSelecionada;
+
+  /// No description provided for @adminCadastrarClubeAdicionarLogoTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar Logo'**
+  String get adminCadastrarClubeAdicionarLogoTooltip;
+
+  /// No description provided for @adminCadastrarClubeButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Clube'**
+  String get adminCadastrarClubeButton;
+
+  /// No description provided for @adminCadastrarClubeSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clube cadastrado com sucesso!'**
+  String get adminCadastrarClubeSuccess;
+
+  /// No description provided for @adminEditarClubeAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Clube'**
+  String get adminEditarClubeAppBarTitle;
+
+  /// No description provided for @adminEditarClubeInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do Clube'**
+  String get adminEditarClubeInputNome;
+
+  /// No description provided for @adminEditarClubeInputCidade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cidade'**
+  String get adminEditarClubeInputCidade;
+
+  /// No description provided for @adminEditarClubeInputPixKey.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave Pix'**
+  String get adminEditarClubeInputPixKey;
+
+  /// No description provided for @adminEditarClubeInputPixName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do Pix'**
+  String get adminEditarClubeInputPixName;
+
+  /// No description provided for @adminEditarClubeTextLogoSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Logo atual:'**
+  String get adminEditarClubeTextLogoSelecionada;
+
+  /// No description provided for @adminEditarClubeTextNenhumaLogoSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma logo selecionada.'**
+  String get adminEditarClubeTextNenhumaLogoSelecionada;
+
+  /// No description provided for @adminEditarClubeButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Alterações'**
+  String get adminEditarClubeButton;
+
+  /// No description provided for @adminEditarClubeDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar exlusão?'**
+  String get adminEditarClubeDeleteTitle;
+
+  /// No description provided for @adminEditarClubeDeleteText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deseja realmente excluir este clube?'**
+  String get adminEditarClubeDeleteText;
+
+  /// No description provided for @adminEditarClubeDeleteCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get adminEditarClubeDeleteCancel;
+
+  /// No description provided for @adminEditarClubeDeleteConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get adminEditarClubeDeleteConfirm;
+
+  /// No description provided for @adminEditarClubeDeleteButtonTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir clube'**
+  String get adminEditarClubeDeleteButtonTooltip;
+
+  /// No description provided for @adminEditarClubeUpdateSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clube atualizado com sucesso!'**
+  String get adminEditarClubeUpdateSuccess;
+
+  /// No description provided for @adminEditarClubeDeleteSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clube excluído com sucesso!'**
+  String get adminEditarClubeDeleteSuccess;
 }
 
 class _AppLocalizationsDelegate

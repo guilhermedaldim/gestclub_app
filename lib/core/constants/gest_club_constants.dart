@@ -18,6 +18,8 @@ class GestClubConstants {
   static const pathAdminCreateUser = 'adminCreateUser';
   static const pathAdminListUsers = 'adminListUsers';
   static const pathAdminEditUser = 'adminEditUser';
+  static const pathAdminCreateClub = 'adminCreateClub';
+  static const pathAdminEditClub = 'adminEditClub';
 
   //NAME
   static const splash = 'splash';
@@ -33,4 +35,6 @@ class GestClubConstants {
   static const adminCreateUser = 'adminCreateUser';
   static const adminListUsers = 'adminListUsers';
   static const adminEditUser = 'adminEditUser';
+  static const adminCreateClub = 'adminCreateClub';
+  static const adminEditClub = 'adminEditClub';
 }

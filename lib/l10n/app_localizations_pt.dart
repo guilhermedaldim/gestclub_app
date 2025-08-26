@@ -140,7 +140,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get adminCadastrarClubeTitle => 'Cadastrar Clube';
 
   @override
+  String get adminCadastrarClubeUserWithClub =>
+      'Você já pertence a um clube cadastrado.';
+
+  @override
+  String get adminCadastrarClubeClubAdded =>
+      'Você já possui um clube cadastrado.';
+
+  @override
   String get adminEditarClubeTitle => 'Editar Clube';
+
+  @override
+  String get adminEditarClubeUserWithoutClub =>
+      'Você ainda não pertence a um clube.';
 
   @override
   String get adminGerenciarEventoTitle => 'Gerenciar Eventos';
@@ -230,4 +242,101 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adminListUsuarioAppBarTitle => 'Selecionar usuário';
+
+  @override
+  String get adminCadastrarClubeAppBarTitle => 'Cadastrar Clube';
+
+  @override
+  String get adminCadastrarClubeInputNome => 'Nome do Clube';
+
+  @override
+  String get adminCadastrarClubeInputNomeValidator => 'Informe o nome do clube';
+
+  @override
+  String get adminCadastrarClubeInputCidade => 'Cidade';
+
+  @override
+  String get adminCadastrarClubeInputCidadeValidator =>
+      'Informe a cidade de sede do clube.';
+
+  @override
+  String get adminCadastrarClubeInputChavePix => 'Chave Pix';
+
+  @override
+  String get adminCadastrarClubeInputChavePixValidatorEmpty =>
+      'Informe a chave PIX';
+
+  @override
+  String get adminCadastrarClubeInputChavePixValidatorInvalida =>
+      'Chave PIX inválida';
+
+  @override
+  String get adminCadastrarClubeInpuNomePix => 'Nome do Pix';
+
+  @override
+  String get adminCadastrarClubeInputNomePixValidator =>
+      'Informe o nome da conta do Pix';
+
+  @override
+  String get adminCadastrarClubeTextLogoSelecionada => 'Logo selecionada:';
+
+  @override
+  String get adminCadastrarClubeTextNenhumaLogoSelecionada =>
+      'Nenhuma logo selecionada.';
+
+  @override
+  String get adminCadastrarClubeAdicionarLogoTooltip => 'Adicionar Logo';
+
+  @override
+  String get adminCadastrarClubeButton => 'Cadastrar Clube';
+
+  @override
+  String get adminCadastrarClubeSuccess => 'Clube cadastrado com sucesso!';
+
+  @override
+  String get adminEditarClubeAppBarTitle => 'Editar Clube';
+
+  @override
+  String get adminEditarClubeInputNome => 'Nome do Clube';
+
+  @override
+  String get adminEditarClubeInputCidade => 'Cidade';
+
+  @override
+  String get adminEditarClubeInputPixKey => 'Chave Pix';
+
+  @override
+  String get adminEditarClubeInputPixName => 'Nome do Pix';
+
+  @override
+  String get adminEditarClubeTextLogoSelecionada => 'Logo atual:';
+
+  @override
+  String get adminEditarClubeTextNenhumaLogoSelecionada =>
+      'Nenhuma logo selecionada.';
+
+  @override
+  String get adminEditarClubeButton => 'Salvar Alterações';
+
+  @override
+  String get adminEditarClubeDeleteTitle => 'Confirmar exlusão?';
+
+  @override
+  String get adminEditarClubeDeleteText =>
+      'Deseja realmente excluir este clube?';
+
+  @override
+  String get adminEditarClubeDeleteCancel => 'Cancelar';
+
+  @override
+  String get adminEditarClubeDeleteConfirm => 'Excluir';
+
+  @override
+  String get adminEditarClubeDeleteButtonTooltip => 'Excluir clube';
+
+  @override
+  String get adminEditarClubeUpdateSuccess => 'Clube atualizado com sucesso!';
+
+  @override
+  String get adminEditarClubeDeleteSuccess => 'Clube excluído com sucesso!';
 }

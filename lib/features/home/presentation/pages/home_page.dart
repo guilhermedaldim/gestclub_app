@@ -40,8 +40,7 @@ class _HomePageState extends State<HomePage> {
       listenWhen: (prev, curr) =>
           curr is SuccessAuthState ||
           curr is SuccessUpdateState ||
-          curr is SuccessUpdateUserState ||
-          curr is SuccessCreateState,
+          curr is SuccessUpdateUserState,
       listener: (context, state) {
         final user = state is SuccessAuthState
             ? state.user
@@ -49,9 +48,9 @@ class _HomePageState extends State<HomePage> {
             ? state.user
             : null;
 
-        if (user != null && user.clubId != null) {
-          _eventsBloc.add(GetEvents(clubId: user.clubId!));
-          _clubsBloc.add(GetClubByIdEvent(clubId: user.clubId!));
+        if (user != null) {
+          _eventsBloc.add(GetEvents(clubId: user.clubId ?? ''));
+          _clubsBloc.add(GetClubByIdEvent(clubId: user.clubId ?? ''));
         }
       },
       child: BlocBuilder<AuthBloc, AuthState>(
@@ -175,7 +174,10 @@ class _HomePageState extends State<HomePage> {
                                   context.pop();
                                   context.pushNamed(
                                     GestClubConstants.pathAdmin,
-                                    extra: user,
+                                    extra: {
+                                      'user': user ?? '',
+                                      'club': club ?? '',
+                                    },
                                   );
                                 },
                               ),

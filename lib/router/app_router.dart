@@ -80,7 +80,9 @@ class AppRouter {
             builder: (context, state) {
               final map = state.extra as Map<String, dynamic>;
               final user = map['user'] as UserEntity;
-              final club = map['club'] as ClubEntity;
+              final club = map['club'] is ClubEntity
+                  ? map['club'] as ClubEntity
+                  : null;
 
               return PaymentsHistoryPage(user: user, club: club);
             },
@@ -100,7 +102,13 @@ class AppRouter {
             path: GestClubConstants.pathAdmin,
             name: GestClubConstants.admin,
             builder: (context, state) {
-              return AdminPage(user: state.extra as UserEntity);
+              final map = state.extra as Map<String, dynamic>;
+              final user = map['user'] as UserEntity;
+              final club = map['club'] is ClubEntity
+                  ? map['club'] as ClubEntity
+                  : null;
+
+              return AdminPage(user: user, club: club);
             },
             routes: [
               GoRoute(
@@ -122,6 +130,20 @@ class AppRouter {
                 name: GestClubConstants.adminEditUser,
                 builder: (context, state) {
                   return EditUserPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminCreateClub,
+                name: GestClubConstants.adminCreateClub,
+                builder: (context, state) {
+                  return CreateClubPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditClub,
+                name: GestClubConstants.adminEditClub,
+                builder: (context, state) {
+                  return EditClubPage(club: state.extra as ClubEntity);
                 },
               ),
             ],
