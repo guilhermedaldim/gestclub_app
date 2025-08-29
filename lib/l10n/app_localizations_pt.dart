@@ -186,6 +186,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get adminEditarEsporteTitle => 'Editar Esporte';
 
   @override
+  String get adminGerenciarPagamentosTitle => 'Gerenciar Pagamentos';
+
+  @override
+  String get adminCadastrarPagamentosTitle => 'Cadastrar Pagamento';
+
+  @override
+  String get adminEditarPagamentosTitle => 'Editar Pagamento';
+
+  @override
   String get adminCadastrarUsuarioAppBarTitle => 'Cadastrar Usuário';
 
   @override

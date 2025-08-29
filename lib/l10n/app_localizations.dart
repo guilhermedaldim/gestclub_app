@@ -436,6 +436,24 @@ abstract class AppLocalizations {
   /// **'Editar Esporte'**
   String get adminEditarEsporteTitle;
 
+  /// No description provided for @adminGerenciarPagamentosTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar Pagamentos'**
+  String get adminGerenciarPagamentosTitle;
+
+  /// No description provided for @adminCadastrarPagamentosTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Pagamento'**
+  String get adminCadastrarPagamentosTitle;
+
+  /// No description provided for @adminEditarPagamentosTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Pagamento'**
+  String get adminEditarPagamentosTitle;
+
   /// No description provided for @adminCadastrarUsuarioAppBarTitle.
   ///
   /// In pt, this message translates to:

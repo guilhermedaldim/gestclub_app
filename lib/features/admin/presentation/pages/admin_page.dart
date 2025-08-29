@@ -194,6 +194,29 @@ class _AdminPageState extends State<AdminPage> {
                   ),
                 ],
               ),
+              Divider(),
+              _buildExpansionTile(
+                title: AppLocalizations.of(
+                  context,
+                )!.adminGerenciarPagamentosTitle,
+                leadingIcon: Icons.credit_card,
+                children: [
+                  _buildListTile(
+                    icon: Icons.add,
+                    title: AppLocalizations.of(
+                      context,
+                    )!.adminCadastrarPagamentosTitle,
+                    onTap: () {},
+                  ),
+                  _buildListTile(
+                    icon: Icons.edit,
+                    title: AppLocalizations.of(
+                      context,
+                    )!.adminEditarPagamentosTitle,
+                    onTap: () {},
+                  ),
+                ],
+              ),
               //TODO cadastrar esportes, classes e jogadores
             ],
           ),
