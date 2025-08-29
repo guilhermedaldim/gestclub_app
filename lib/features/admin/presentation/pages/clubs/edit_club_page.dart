@@ -1,8 +1,8 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gestclub_app/lib.dart';
+import 'package:gestclub_app/core/core.dart';
+import 'package:gestclub_app/features/admin/admin.dart';
+import 'package:gestclub_app/l10n/app_localizations.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
 import 'package:go_router/go_router.dart';
@@ -10,7 +10,7 @@ import 'package:go_router/go_router.dart';
 class EditClubPage extends StatefulWidget {
   final ClubEntity? club;
 
-  const EditClubPage({super.key, required this.club});
+  const EditClubPage({super.key, this.club});
 
   @override
   State<EditClubPage> createState() => _EditClubPageState();
@@ -38,7 +38,7 @@ class _EditClubPageState extends State<EditClubPage> {
     cityController = TextEditingController(text: widget.club?.city);
     pixKeyController = TextEditingController(text: widget.club?.pixKey);
     pixNameController = TextEditingController(text: widget.club?.pixName);
-    _clubLogoCubit.setLogoUrl(widget.club?.logoUrl);
+    _clubLogoCubit.setLogoUrl(widget.club!.logoUrl?.trim());
   }
 
   @override
@@ -185,7 +185,12 @@ class _EditClubPageState extends State<EditClubPage> {
                     );
 
                     if (confirm == true) {
-                      _clubsBloc.add(DeleteClubEvent(clubId: widget.club!.id!));
+                      _clubsBloc.add(
+                        DeleteClubEvent(
+                          clubId: widget.club!.id!,
+                          logoUrl: logoUrl ?? '',
+                        ),
+                      );
                     }
                   },
                   icon: const Icon(Icons.delete),
@@ -202,6 +207,7 @@ class _EditClubPageState extends State<EditClubPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    SizedBox(height: GestClubSizes.four),
                     GestClubInput(
                       controller: nameController,
                       label: AppLocalizations.of(
@@ -231,7 +237,7 @@ class _EditClubPageState extends State<EditClubPage> {
                     ),
                     SizedBox(height: GestClubSizes.sixteen),
                     Padding(
-                      padding: const EdgeInsets.only(left: GestClubSizes.eight),
+                      padding: const EdgeInsets.only(left: GestClubSizes.four),
                       child: Text(
                         AppLocalizations.of(
                           context,
@@ -243,28 +249,18 @@ class _EditClubPageState extends State<EditClubPage> {
                     Center(
                       child: GestureDetector(
                         onTap: () async => _clubLogoCubit.pickLogo(),
-                        child: logoUrl == null
-                            ? Text(
-                                AppLocalizations.of(
+                        child: logoUrl == null || logoUrl.trim().isEmpty
+                            ? gestClubAppNoImagePreview(
+                                context,
+                                text: AppLocalizations.of(
                                   context,
                                 )!.adminEditarClubeTextNenhumaLogoSelecionada,
-                                style: GestClubTypography.body,
                               )
                             : ClipRRect(
                                 borderRadius: BorderRadius.circular(
                                   GestClubSizes.sixteen,
                                 ),
-                                child: File(logoUrl).existsSync()
-                                    ? Image.file(
-                                        File(logoUrl),
-                                        height: 150,
-                                        fit: BoxFit.contain,
-                                      )
-                                    : Image.network(
-                                        logoUrl,
-                                        height: 150,
-                                        fit: BoxFit.contain,
-                                      ),
+                                child: gestClubAppImagePreview(logoUrl),
                               ),
                       ),
                     ),
@@ -287,7 +283,7 @@ class _EditClubPageState extends State<EditClubPage> {
                     onPressed: () async {
                       final finalLogoUrl = await _clubLogoCubit.uploadLogo(
                         context: context,
-                        clubName: nameController.text.trim(),
+                        clubId: widget.club?.id,
                       );
 
                       _clubsBloc.add(

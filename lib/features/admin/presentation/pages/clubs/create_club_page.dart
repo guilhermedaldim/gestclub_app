@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gestclub_app/core/extension/gestclub_app_validators.dart';
@@ -106,121 +104,107 @@ class _CreateClubPageState extends State<CreateClubPage> {
               padding: const EdgeInsets.all(GestClubSizes.sixteen),
               child: Form(
                 key: _formKey,
-                child: ListView(
-                  children: [
-                    GestClubInput(
-                      controller: nameController,
-                      label: AppLocalizations.of(
-                        context,
-                      )!.adminCadastrarClubeInputNome,
-                      validator: (value) =>
-                          GestClubAppValidators.genericValidator(
-                            value,
-                            AppLocalizations.of(
-                              context,
-                            )!.adminCadastrarClubeInputNomeValidator,
-                          ),
-                    ),
-                    SizedBox(height: GestClubSizes.sixteen),
-                    GestClubInput(
-                      controller: cityController,
-                      label: AppLocalizations.of(
-                        context,
-                      )!.adminCadastrarClubeInputCidade,
-                      validator: (value) =>
-                          GestClubAppValidators.genericValidator(
-                            value,
-                            AppLocalizations.of(
-                              context,
-                            )!.adminCadastrarClubeInputCidadeValidator,
-                          ),
-                    ),
-                    SizedBox(height: GestClubSizes.sixteen),
-                    GestClubInput(
-                      controller: pixKeyController,
-                      label: AppLocalizations.of(
-                        context,
-                      )!.adminCadastrarClubeInputChavePix,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return AppLocalizations.of(
-                            context,
-                          )!.adminCadastrarClubeInputChavePixValidatorEmpty;
-                        }
-
-                        if (!PixQrCodeServiceImpl.isValidPixKey(value)) {
-                          return AppLocalizations.of(
-                            context,
-                          )!.adminCadastrarClubeInputChavePixValidatorInvalida;
-                        }
-
-                        return null;
-                      },
-                    ),
-                    SizedBox(height: GestClubSizes.sixteen),
-                    GestClubInput(
-                      controller: pixNameController,
-                      label: AppLocalizations.of(
-                        context,
-                      )!.adminCadastrarClubeInpuNomePix,
-                      validator: (value) =>
-                          GestClubAppValidators.genericValidator(
-                            value,
-                            AppLocalizations.of(
-                              context,
-                            )!.adminCadastrarClubeInputNomePixValidator,
-                          ),
-                    ),
-                    SizedBox(height: GestClubSizes.sixteen),
-                    Padding(
-                      padding: const EdgeInsets.only(left: GestClubSizes.eight),
-                      child: Text(
-                        AppLocalizations.of(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      SizedBox(height: GestClubSizes.four),
+                      GestClubInput(
+                        controller: nameController,
+                        label: AppLocalizations.of(
                           context,
-                        )!.adminCadastrarClubeTextLogoSelecionada,
-                        style: GestClubTypography.body,
-                      ),
-                    ),
-                    SizedBox(height: GestClubSizes.sixteen),
-                    Center(
-                      child: logoUrl == null
-                          ? Text(
+                        )!.adminCadastrarClubeInputNome,
+                        validator: (value) =>
+                            GestClubAppValidators.genericValidator(
+                              value,
                               AppLocalizations.of(
                                 context,
-                              )!.adminCadastrarClubeTextNenhumaLogoSelecionada,
-                              style: GestClubTypography.body,
-                            )
-                          : ClipRRect(
-                              borderRadius: BorderRadius.circular(
-                                GestClubSizes.sixteen,
-                              ),
-                              child: File(logoUrl).existsSync()
-                                  ? Image.file(
-                                      File(logoUrl),
-                                      height: 150,
-                                      fit: BoxFit.contain,
-                                    )
-                                  : Image.network(
-                                      logoUrl,
-                                      height: 150,
-                                      fit: BoxFit.contain,
-                                    ),
+                              )!.adminCadastrarClubeInputNomeValidator,
                             ),
-                    ),
-                  ],
+                      ),
+                      SizedBox(height: GestClubSizes.sixteen),
+                      GestClubInput(
+                        controller: cityController,
+                        label: AppLocalizations.of(
+                          context,
+                        )!.adminCadastrarClubeInputCidade,
+                        validator: (value) =>
+                            GestClubAppValidators.genericValidator(
+                              value,
+                              AppLocalizations.of(
+                                context,
+                              )!.adminCadastrarClubeInputCidadeValidator,
+                            ),
+                      ),
+                      SizedBox(height: GestClubSizes.sixteen),
+                      GestClubInput(
+                        controller: pixKeyController,
+                        label: AppLocalizations.of(
+                          context,
+                        )!.adminCadastrarClubeInputChavePix,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return AppLocalizations.of(
+                              context,
+                            )!.adminCadastrarClubeInputChavePixValidatorEmpty;
+                          }
+
+                          if (!PixQrCodeServiceImpl.isValidPixKey(value)) {
+                            return AppLocalizations.of(
+                              context,
+                            )!.adminCadastrarClubeInputChavePixValidatorInvalida;
+                          }
+
+                          return null;
+                        },
+                      ),
+                      SizedBox(height: GestClubSizes.sixteen),
+                      GestClubInput(
+                        controller: pixNameController,
+                        label: AppLocalizations.of(
+                          context,
+                        )!.adminCadastrarClubeInpuNomePix,
+                        validator: (value) =>
+                            GestClubAppValidators.genericValidator(
+                              value,
+                              AppLocalizations.of(
+                                context,
+                              )!.adminCadastrarClubeInputNomePixValidator,
+                            ),
+                      ),
+                      SizedBox(height: GestClubSizes.sixteen),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          left: GestClubSizes.four,
+                        ),
+                        child: Text(
+                          AppLocalizations.of(
+                            context,
+                          )!.adminCadastrarClubeTextLogoSelecionada,
+                          style: GestClubTypography.body,
+                        ),
+                      ),
+                      SizedBox(height: GestClubSizes.sixteen),
+                      Center(
+                        child: InkWell(
+                          onTap: () async => await _clubLogoCubit.pickLogo(),
+                          child: logoUrl == null
+                              ? gestClubAppNoImagePreview(
+                                  context,
+                                  text: AppLocalizations.of(
+                                    context,
+                                  )!.adminCadastrarClubeTextNenhumaLogoSelecionada,
+                                )
+                              : ClipRRect(
+                                  borderRadius: BorderRadius.circular(
+                                    GestClubSizes.sixteen,
+                                  ),
+                                  child: gestClubAppImagePreview(logoUrl),
+                                ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ),
-            floatingActionButton: FloatingActionButton(
-              onPressed: () async => await _clubLogoCubit.pickLogo(),
-              tooltip: AppLocalizations.of(
-                context,
-              )!.adminCadastrarClubeAdicionarLogoTooltip,
-              child: Icon(
-                Icons.add,
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? GestClubColors.textLighter
-                    : null,
               ),
             ),
             bottomNavigationBar: Padding(
@@ -239,7 +223,6 @@ class _CreateClubPageState extends State<CreateClubPage> {
                       if (_formKey.currentState!.validate()) {
                         final finalLogoUrl = await _clubLogoCubit.uploadLogo(
                           context: context,
-                          clubName: nameController.text.trim(),
                         );
 
                         _clubsBloc.add(
