@@ -146,6 +146,31 @@ class AppRouter {
                   return EditClubPage(club: state.extra as ClubEntity);
                 },
               ),
+              GoRoute(
+                path: GestClubConstants.pathAdminCreateEvent,
+                name: GestClubConstants.adminCreateEvent,
+                builder: (context, state) {
+                  return CreateEventPage(club: state.extra as ClubEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminListEvents,
+                name: GestClubConstants.adminListEvents,
+                builder: (context, state) {
+                  return EventsListPage(club: state.extra as ClubEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditEvent,
+                name: GestClubConstants.adminEditEvent,
+                builder: (context, state) {
+                  final map = state.extra as Map<String, dynamic>;
+                  final event = map['event'] as EventsEntity;
+                  final club = map['club'] as ClubEntity;
+
+                  return EditEventPage(event: event, club: club);
+                },
+              ),
             ],
           ),
         ],

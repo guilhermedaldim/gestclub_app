@@ -208,8 +208,8 @@ class _HomePageState extends State<HomePage> {
                       child: Column(
                         spacing: GestClubSizes.eight,
                         children: const [
-                          GestClubCardShimmer(),
-                          GestClubCardShimmer(),
+                          GestClubCardShimmer(isEvent: true),
+                          GestClubCardShimmer(isEvent: true),
                         ],
                       ),
                     ),
@@ -241,6 +241,7 @@ class _HomePageState extends State<HomePage> {
                                 : Icons.article,
                             imageUrl: event.image,
                             date: event.date?.formatDate(),
+                            isEvent: true,
                             onPressed: () => openLink(event.url),
                           );
                         }).toList(),
@@ -262,9 +263,10 @@ class _HomePageState extends State<HomePage> {
     if (url == null || url.isEmpty) return;
 
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
+
+    try {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } else {
+    } catch (e) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showGestClubSnackBar(
           context: context,

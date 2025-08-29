@@ -26,10 +26,19 @@ class GestClubAppDependencyInjection {
     // Tennis Class
     getIt.registerLazySingleton<TennisClassCubit>(() => TennisClassCubit());
 
-    // Category User Cubit
-    getIt.registerLazySingleton<CategoryCubit>(() => CategoryCubit());
+    // User Category Cubit
+    getIt.registerLazySingleton<UserCategoryCubit>(() => UserCategoryCubit());
 
     // Club Logo Cubit
     getIt.registerLazySingleton<ClubLogoCubit>(() => ClubLogoCubit());
+
+    // Event Date Cubit
+    getIt.registerLazySingleton<EventDateCubit>(() => EventDateCubit());
+
+    // Event Image Cubit
+    getIt.registerLazySingleton<EventImageCubit>(() => EventImageCubit());
+
+    // Event Type Cubit
+    getIt.registerLazySingleton<EventTypeCubit>(() => EventTypeCubit());
   }
 }

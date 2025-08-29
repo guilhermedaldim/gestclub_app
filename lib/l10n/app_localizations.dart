@@ -625,7 +625,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminCadastrarClubeTextNenhumaLogoSelecionada.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhuma logo selecionada.'**
+  /// **'Nenhuma logo selecionada'**
   String get adminCadastrarClubeTextNenhumaLogoSelecionada;
 
   /// No description provided for @adminCadastrarClubeAdicionarLogoTooltip.
@@ -685,8 +685,14 @@ abstract class AppLocalizations {
   /// No description provided for @adminEditarClubeTextNenhumaLogoSelecionada.
   ///
   /// In pt, this message translates to:
-  /// **'Nenhuma logo selecionada.'**
+  /// **'Nenhuma logo selecionada'**
   String get adminEditarClubeTextNenhumaLogoSelecionada;
+
+  /// No description provided for @adminEditarEventoTextWebNaoSuportado.
+  ///
+  /// In pt, this message translates to:
+  /// **'\'Upload direto de arquivo não suportado no Web.'**
+  String get adminEditarEventoTextWebNaoSuportado;
 
   /// No description provided for @adminEditarClubeButton.
   ///
@@ -735,6 +741,198 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Clube excluído com sucesso!'**
   String get adminEditarClubeDeleteSuccess;
+
+  /// No description provided for @adminCadastrarEventoAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Evento'**
+  String get adminCadastrarEventoAppBarTitle;
+
+  /// No description provided for @adminCadastrarEventoInputTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Título do Evento'**
+  String get adminCadastrarEventoInputTitulo;
+
+  /// No description provided for @adminCadastrarEventoInputTituloValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o título do evento'**
+  String get adminCadastrarEventoInputTituloValidator;
+
+  /// No description provided for @adminCadastrarEventoInputDescricao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição do Evento'**
+  String get adminCadastrarEventoInputDescricao;
+
+  /// No description provided for @adminCadastrarEventoInputDescricaoValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe a descrição do evento'**
+  String get adminCadastrarEventoInputDescricaoValidator;
+
+  /// No description provided for @adminCadastrarEventoInputTipo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo do Evento'**
+  String get adminCadastrarEventoInputTipo;
+
+  /// No description provided for @adminCadastrarEventoInputUrl.
+  ///
+  /// In pt, this message translates to:
+  /// **'URL do Evento'**
+  String get adminCadastrarEventoInputUrl;
+
+  /// No description provided for @adminCadastrarEventoInputDataLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data do Evento'**
+  String get adminCadastrarEventoInputDataLabel;
+
+  /// No description provided for @adminCadastrarEventoTextImagemSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagem selecionada:'**
+  String get adminCadastrarEventoTextImagemSelecionada;
+
+  /// No description provided for @adminCadastrarEventoTextNenhumaImagemSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma imagem selecionada'**
+  String get adminCadastrarEventoTextNenhumaImagemSelecionada;
+
+  /// No description provided for @adminCadastrarEventoAdicionarImagemTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar Imagem'**
+  String get adminCadastrarEventoAdicionarImagemTooltip;
+
+  /// No description provided for @adminCadastrarEventoButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Evento'**
+  String get adminCadastrarEventoButton;
+
+  /// No description provided for @adminCadastrarEventoSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Evento cadastrado com sucesso!'**
+  String get adminCadastrarEventoSuccess;
+
+  /// No description provided for @adminEditarEventoAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Evento'**
+  String get adminEditarEventoAppBarTitle;
+
+  /// No description provided for @adminEditarEventoInputTitulo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Título do Evento'**
+  String get adminEditarEventoInputTitulo;
+
+  /// No description provided for @adminEditarEventoInputTituloValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o título do evento'**
+  String get adminEditarEventoInputTituloValidator;
+
+  /// No description provided for @adminEditarEventoInputDescricao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição do Evento'**
+  String get adminEditarEventoInputDescricao;
+
+  /// No description provided for @adminEditarEventoInputDescricaoValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe a descrição do evento'**
+  String get adminEditarEventoInputDescricaoValidator;
+
+  /// No description provided for @adminEditarEventoInputTipo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo do Evento'**
+  String get adminEditarEventoInputTipo;
+
+  /// No description provided for @adminEditarEventoInputUrl.
+  ///
+  /// In pt, this message translates to:
+  /// **'URL do Evento'**
+  String get adminEditarEventoInputUrl;
+
+  /// No description provided for @adminEditarEventoInputDataLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data do Evento'**
+  String get adminEditarEventoInputDataLabel;
+
+  /// No description provided for @adminEditarEventoTextImagemSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagem atual:'**
+  String get adminEditarEventoTextImagemSelecionada;
+
+  /// No description provided for @adminEditarEventoTextNenhumaImagemSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma imagem selecionada'**
+  String get adminEditarEventoTextNenhumaImagemSelecionada;
+
+  /// No description provided for @adminEditarEventoAdicionarImagemTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar Imagem'**
+  String get adminEditarEventoAdicionarImagemTooltip;
+
+  /// No description provided for @adminEditarEventoButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Alterações'**
+  String get adminEditarEventoButton;
+
+  /// No description provided for @adminEditarEventoDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar exclusão?'**
+  String get adminEditarEventoDeleteTitle;
+
+  /// No description provided for @adminEditarEventoDeleteText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deseja realmente excluir este evento?'**
+  String get adminEditarEventoDeleteText;
+
+  /// No description provided for @adminEditarEventoDeleteCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get adminEditarEventoDeleteCancel;
+
+  /// No description provided for @adminEditarEventoDeleteConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir'**
+  String get adminEditarEventoDeleteConfirm;
+
+  /// No description provided for @adminEditarEventoDeleteButtonTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir evento'**
+  String get adminEditarEventoDeleteButtonTooltip;
+
+  /// No description provided for @adminEditarEventoUpdateSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Evento atualizado com sucesso!'**
+  String get adminEditarEventoUpdateSuccess;
+
+  /// No description provided for @adminEditarEventoDeleteSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Evento excluído com sucesso!'**
+  String get adminEditarEventoDeleteSuccess;
 }
 
 class _AppLocalizationsDelegate

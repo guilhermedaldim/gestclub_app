@@ -286,7 +286,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adminCadastrarClubeTextNenhumaLogoSelecionada =>
-      'Nenhuma logo selecionada.';
+      'Nenhuma logo selecionada';
 
   @override
   String get adminCadastrarClubeAdicionarLogoTooltip => 'Adicionar Logo';
@@ -317,7 +317,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adminEditarClubeTextNenhumaLogoSelecionada =>
-      'Nenhuma logo selecionada.';
+      'Nenhuma logo selecionada';
+
+  @override
+  String get adminEditarEventoTextWebNaoSuportado =>
+      '\'Upload direto de arquivo não suportado no Web.';
 
   @override
   String get adminEditarClubeButton => 'Salvar Alterações';
@@ -343,4 +347,107 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adminEditarClubeDeleteSuccess => 'Clube excluído com sucesso!';
+
+  @override
+  String get adminCadastrarEventoAppBarTitle => 'Cadastrar Evento';
+
+  @override
+  String get adminCadastrarEventoInputTitulo => 'Título do Evento';
+
+  @override
+  String get adminCadastrarEventoInputTituloValidator =>
+      'Informe o título do evento';
+
+  @override
+  String get adminCadastrarEventoInputDescricao => 'Descrição do Evento';
+
+  @override
+  String get adminCadastrarEventoInputDescricaoValidator =>
+      'Informe a descrição do evento';
+
+  @override
+  String get adminCadastrarEventoInputTipo => 'Tipo do Evento';
+
+  @override
+  String get adminCadastrarEventoInputUrl => 'URL do Evento';
+
+  @override
+  String get adminCadastrarEventoInputDataLabel => 'Data do Evento';
+
+  @override
+  String get adminCadastrarEventoTextImagemSelecionada => 'Imagem selecionada:';
+
+  @override
+  String get adminCadastrarEventoTextNenhumaImagemSelecionada =>
+      'Nenhuma imagem selecionada';
+
+  @override
+  String get adminCadastrarEventoAdicionarImagemTooltip => 'Adicionar Imagem';
+
+  @override
+  String get adminCadastrarEventoButton => 'Cadastrar Evento';
+
+  @override
+  String get adminCadastrarEventoSuccess => 'Evento cadastrado com sucesso!';
+
+  @override
+  String get adminEditarEventoAppBarTitle => 'Editar Evento';
+
+  @override
+  String get adminEditarEventoInputTitulo => 'Título do Evento';
+
+  @override
+  String get adminEditarEventoInputTituloValidator =>
+      'Informe o título do evento';
+
+  @override
+  String get adminEditarEventoInputDescricao => 'Descrição do Evento';
+
+  @override
+  String get adminEditarEventoInputDescricaoValidator =>
+      'Informe a descrição do evento';
+
+  @override
+  String get adminEditarEventoInputTipo => 'Tipo do Evento';
+
+  @override
+  String get adminEditarEventoInputUrl => 'URL do Evento';
+
+  @override
+  String get adminEditarEventoInputDataLabel => 'Data do Evento';
+
+  @override
+  String get adminEditarEventoTextImagemSelecionada => 'Imagem atual:';
+
+  @override
+  String get adminEditarEventoTextNenhumaImagemSelecionada =>
+      'Nenhuma imagem selecionada';
+
+  @override
+  String get adminEditarEventoAdicionarImagemTooltip => 'Adicionar Imagem';
+
+  @override
+  String get adminEditarEventoButton => 'Salvar Alterações';
+
+  @override
+  String get adminEditarEventoDeleteTitle => 'Confirmar exclusão?';
+
+  @override
+  String get adminEditarEventoDeleteText =>
+      'Deseja realmente excluir este evento?';
+
+  @override
+  String get adminEditarEventoDeleteCancel => 'Cancelar';
+
+  @override
+  String get adminEditarEventoDeleteConfirm => 'Excluir';
+
+  @override
+  String get adminEditarEventoDeleteButtonTooltip => 'Excluir evento';
+
+  @override
+  String get adminEditarEventoUpdateSuccess => 'Evento atualizado com sucesso!';
+
+  @override
+  String get adminEditarEventoDeleteSuccess => 'Evento excluído com sucesso!';
 }

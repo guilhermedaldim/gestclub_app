@@ -135,12 +135,22 @@ class _AdminPageState extends State<AdminPage> {
                     title: AppLocalizations.of(
                       context,
                     )!.adminCadastrarEventoTitle,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(
+                        GestClubConstants.pathAdminCreateEvent,
+                        extra: _club,
+                      );
+                    },
                   ),
                   _buildListTile(
                     icon: Icons.edit,
                     title: AppLocalizations.of(context)!.adminEditarEventoTitle,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(
+                        GestClubConstants.pathAdminListEvents,
+                        extra: _club,
+                      );
+                    },
                   ),
                 ],
               ),
