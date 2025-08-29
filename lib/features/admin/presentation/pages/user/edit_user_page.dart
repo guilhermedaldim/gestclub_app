@@ -17,7 +17,7 @@ class EditUserPage extends StatefulWidget {
 
 class _EditUserPageState extends State<EditUserPage> {
   late UsersBloc _usersBloc;
-  late CategoryCubit _categoryCubit;
+  late UserCategoryCubit _categoryCubit;
 
   final _formKey = GlobalKey<FormState>();
   late TextEditingController nameController;
@@ -29,7 +29,7 @@ class _EditUserPageState extends State<EditUserPage> {
   void initState() {
     super.initState();
     _usersBloc = context.getIt.get<UsersBloc>();
-    _categoryCubit = context.getIt.get<CategoryCubit>();
+    _categoryCubit = context.getIt.get<UserCategoryCubit>();
 
     // Preenche os controllers com os dados do usuário recebido
     nameController = TextEditingController(text: widget.user.name);
@@ -184,6 +184,7 @@ class _EditUserPageState extends State<EditUserPage> {
             key: _formKey,
             child: Column(
               children: [
+                SizedBox(height: GestClubSizes.four),
                 GestClubInput(
                   controller: nameController,
                   label: AppLocalizations.of(
@@ -200,7 +201,7 @@ class _EditUserPageState extends State<EditUserPage> {
                   validator: GestClubAppValidators.emailValidator,
                 ),
                 SizedBox(height: GestClubSizes.sixteen),
-                BlocBuilder<CategoryCubit, CategoryType?>(
+                BlocBuilder<UserCategoryCubit, CategoryType?>(
                   builder: (context, selectedCategory) {
                     return DropdownButtonFormField<CategoryType>(
                       value: selectedCategory,

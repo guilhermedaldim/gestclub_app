@@ -38,8 +38,8 @@ void main() async {
           BlocProvider<AppointmentsBloc>(
             create: (context) => context.getIt.get<AppointmentsBloc>(),
           ),
-          BlocProvider<CategoryCubit>(
-            create: (context) => context.getIt.get<CategoryCubit>(),
+          BlocProvider<UserCategoryCubit>(
+            create: (context) => context.getIt.get<UserCategoryCubit>(),
           ),
         ],
         child: MaterialApp.router(

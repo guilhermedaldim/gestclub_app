@@ -17,7 +17,7 @@ class CreateUserPage extends StatefulWidget {
 
 class _CreateUserPageState extends State<CreateUserPage> {
   late UsersBloc _usersBloc;
-  late CategoryCubit _categoryCubit;
+  late UserCategoryCubit _categoryCubit;
 
   final _formKey = GlobalKey<FormState>();
   final TextEditingController nameController = TextEditingController();
@@ -29,7 +29,7 @@ class _CreateUserPageState extends State<CreateUserPage> {
   @override
   initState() {
     _usersBloc = context.getIt.get<UsersBloc>();
-    _categoryCubit = context.getIt.get<CategoryCubit>();
+    _categoryCubit = context.getIt.get<UserCategoryCubit>();
     super.initState();
   }
 
@@ -85,62 +85,65 @@ class _CreateUserPageState extends State<CreateUserPage> {
           padding: const EdgeInsets.all(GestClubSizes.sixteen),
           child: Form(
             key: _formKey,
-            child: Column(
-              children: [
-                GestClubInput(
-                  controller: nameController,
-                  label: AppLocalizations.of(
-                    context,
-                  )!.adminCadastrarUsuarioInputNome,
-                  validator: GestClubAppValidators.nameValidator,
-                ),
-                SizedBox(height: GestClubSizes.sixteen),
-                GestClubInput(
-                  controller: emailController,
-                  label: AppLocalizations.of(
-                    context,
-                  )!.adminCadastrarUsuarioInputEmail,
-                  validator: GestClubAppValidators.emailValidator,
-                ),
-                SizedBox(height: GestClubSizes.sixteen),
-                GestClubInput(
-                  controller: passwordController,
-                  label: AppLocalizations.of(
-                    context,
-                  )!.adminCadastrarUsuarioInputSenha,
-                  obscure: true,
-                  validator: GestClubAppValidators.passwordValidator,
-                ),
-                SizedBox(height: GestClubSizes.sixteen),
-                BlocBuilder<CategoryCubit, CategoryType?>(
-                  builder: (context, selectedCategory) {
-                    return DropdownButtonFormField<CategoryType>(
-                      value: selectedCategory,
-                      items: CategoryType.values.map((category) {
-                        return DropdownMenuItem<CategoryType>(
-                          value: category,
-                          child: Text(
-                            category.text,
-                            style: GestClubTypography.body,
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        if (value != null) {
-                          _categoryCubit.select(value);
-                        }
-                      },
-                      decoration: InputDecoration(
-                        labelText: AppLocalizations.of(
-                          context,
-                        )!.adminCadastrarUsuarioSelectCategoria,
-                        labelStyle: GestClubTypography.body,
-                        border: OutlineInputBorder(),
-                      ),
-                    );
-                  },
-                ),
-              ],
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  SizedBox(height: GestClubSizes.four),
+                  GestClubInput(
+                    controller: nameController,
+                    label: AppLocalizations.of(
+                      context,
+                    )!.adminCadastrarUsuarioInputNome,
+                    validator: GestClubAppValidators.nameValidator,
+                  ),
+                  SizedBox(height: GestClubSizes.sixteen),
+                  GestClubInput(
+                    controller: emailController,
+                    label: AppLocalizations.of(
+                      context,
+                    )!.adminCadastrarUsuarioInputEmail,
+                    validator: GestClubAppValidators.emailValidator,
+                  ),
+                  SizedBox(height: GestClubSizes.sixteen),
+                  GestClubInput(
+                    controller: passwordController,
+                    label: AppLocalizations.of(
+                      context,
+                    )!.adminCadastrarUsuarioInputSenha,
+                    obscure: true,
+                    validator: GestClubAppValidators.passwordValidator,
+                  ),
+                  SizedBox(height: GestClubSizes.sixteen),
+                  BlocBuilder<UserCategoryCubit, CategoryType?>(
+                    builder: (context, selectedCategory) {
+                      return DropdownButtonFormField<CategoryType>(
+                        value: selectedCategory,
+                        items: CategoryType.values.map((category) {
+                          return DropdownMenuItem<CategoryType>(
+                            value: category,
+                            child: Text(
+                              category.text,
+                              style: GestClubTypography.body,
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (value) {
+                          if (value != null) {
+                            _categoryCubit.select(value);
+                          }
+                        },
+                        decoration: InputDecoration(
+                          labelText: AppLocalizations.of(
+                            context,
+                          )!.adminCadastrarUsuarioSelectCategoria,
+                          labelStyle: GestClubTypography.body,
+                          border: OutlineInputBorder(),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),
