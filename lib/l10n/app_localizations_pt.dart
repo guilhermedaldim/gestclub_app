@@ -459,4 +459,79 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adminEditarEventoDeleteSuccess => 'Evento excluído com sucesso!';
+
+  @override
+  String get adminCadastrarEspacoAppBarTitle => 'Cadastrar Espaço';
+
+  @override
+  String get adminCadastrarEspacoInputNome => 'Nome do Espaço';
+
+  @override
+  String get adminCadastrarEspacoInputNomeValidator =>
+      'Informe o nome do espaço';
+
+  @override
+  String get adminCadastrarEspacoInputDescricao => 'Descrição';
+
+  @override
+  String get adminCadastrarEspacoSelectTipo => 'Tipo do espaço';
+
+  @override
+  String get adminCadastrarEspacoLabelHorario =>
+      'Selecione o intervalo de horários que podem ser selecionados pelos usuários:';
+
+  @override
+  String get adminCadastrarEspacoInputHorarioInicio => 'Início do horário';
+
+  @override
+  String get adminCadastrarEspacoInputHorarioFim => 'Fim do horário';
+
+  @override
+  String get adminCadastrarEspacoLabelPeriodos =>
+      'Selecione os períodos disponíveis:';
+
+  @override
+  String get adminCadastrarEspacoLabelCategorias =>
+      'Categoria de usuários que podem reservar esse espaço:';
+
+  @override
+  String get adminCadastrarEspacoLabelImagem => 'Imagem do espaço';
+
+  @override
+  String get adminCadastrarEspacoTextNenhumaImagemSelecionada =>
+      'Nenhuma imagem selecionada';
+
+  @override
+  String get adminCadastrarEspacoButton => 'Cadastrar Espaço';
+
+  @override
+  String get adminCadastrarEspacoSuccess => 'Espaço cadastrado com sucesso!';
+
+  @override
+  String get adminEditarEspacoAppBarTitle => 'Editar Espaço';
+
+  @override
+  String get adminEditarEspacoButton => 'Atualizar Espaço';
+
+  @override
+  String get adminEditarEspacoDeleteTitle => 'Excluir Espaço';
+
+  @override
+  String get adminEditarEspacoDeleteText =>
+      'Tem certeza que deseja excluir este espaço?';
+
+  @override
+  String get adminEditarEspacoDeleteCancel => 'Cancelar';
+
+  @override
+  String get adminEditarEspacoDeleteConfirm => 'Confirmar';
+
+  @override
+  String get adminEditarEspacoDeleteButtonTooltip => 'Excluir espaço';
+
+  @override
+  String get adminEditarEspacoUpdateSuccess => 'Espaço atualizado com sucesso!';
+
+  @override
+  String get adminEditarEspacoDeleteSuccess => 'Espaço excluído com sucesso!';
 }

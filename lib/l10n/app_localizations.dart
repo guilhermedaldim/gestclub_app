@@ -951,6 +951,144 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Evento excluído com sucesso!'**
   String get adminEditarEventoDeleteSuccess;
+
+  /// No description provided for @adminCadastrarEspacoAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Espaço'**
+  String get adminCadastrarEspacoAppBarTitle;
+
+  /// No description provided for @adminCadastrarEspacoInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do Espaço'**
+  String get adminCadastrarEspacoInputNome;
+
+  /// No description provided for @adminCadastrarEspacoInputNomeValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o nome do espaço'**
+  String get adminCadastrarEspacoInputNomeValidator;
+
+  /// No description provided for @adminCadastrarEspacoInputDescricao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição'**
+  String get adminCadastrarEspacoInputDescricao;
+
+  /// No description provided for @adminCadastrarEspacoSelectTipo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipo do espaço'**
+  String get adminCadastrarEspacoSelectTipo;
+
+  /// No description provided for @adminCadastrarEspacoLabelHorario.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione o intervalo de horários que podem ser selecionados pelos usuários:'**
+  String get adminCadastrarEspacoLabelHorario;
+
+  /// No description provided for @adminCadastrarEspacoInputHorarioInicio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Início do horário'**
+  String get adminCadastrarEspacoInputHorarioInicio;
+
+  /// No description provided for @adminCadastrarEspacoInputHorarioFim.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fim do horário'**
+  String get adminCadastrarEspacoInputHorarioFim;
+
+  /// No description provided for @adminCadastrarEspacoLabelPeriodos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione os períodos disponíveis:'**
+  String get adminCadastrarEspacoLabelPeriodos;
+
+  /// No description provided for @adminCadastrarEspacoLabelCategorias.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria de usuários que podem reservar esse espaço:'**
+  String get adminCadastrarEspacoLabelCategorias;
+
+  /// No description provided for @adminCadastrarEspacoLabelImagem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagem do espaço'**
+  String get adminCadastrarEspacoLabelImagem;
+
+  /// No description provided for @adminCadastrarEspacoTextNenhumaImagemSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma imagem selecionada'**
+  String get adminCadastrarEspacoTextNenhumaImagemSelecionada;
+
+  /// No description provided for @adminCadastrarEspacoButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Espaço'**
+  String get adminCadastrarEspacoButton;
+
+  /// No description provided for @adminCadastrarEspacoSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço cadastrado com sucesso!'**
+  String get adminCadastrarEspacoSuccess;
+
+  /// No description provided for @adminEditarEspacoAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Espaço'**
+  String get adminEditarEspacoAppBarTitle;
+
+  /// No description provided for @adminEditarEspacoButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizar Espaço'**
+  String get adminEditarEspacoButton;
+
+  /// No description provided for @adminEditarEspacoDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir Espaço'**
+  String get adminEditarEspacoDeleteTitle;
+
+  /// No description provided for @adminEditarEspacoDeleteText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir este espaço?'**
+  String get adminEditarEspacoDeleteText;
+
+  /// No description provided for @adminEditarEspacoDeleteCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get adminEditarEspacoDeleteCancel;
+
+  /// No description provided for @adminEditarEspacoDeleteConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar'**
+  String get adminEditarEspacoDeleteConfirm;
+
+  /// No description provided for @adminEditarEspacoDeleteButtonTooltip.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir espaço'**
+  String get adminEditarEspacoDeleteButtonTooltip;
+
+  /// No description provided for @adminEditarEspacoUpdateSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço atualizado com sucesso!'**
+  String get adminEditarEspacoUpdateSuccess;
+
+  /// No description provided for @adminEditarEspacoDeleteSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço excluído com sucesso!'**
+  String get adminEditarEspacoDeleteSuccess;
 }
 
 class _AppLocalizationsDelegate

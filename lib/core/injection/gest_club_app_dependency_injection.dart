@@ -40,5 +40,19 @@ class GestClubAppDependencyInjection {
 
     // Event Type Cubit
     getIt.registerLazySingleton<EventTypeCubit>(() => EventTypeCubit());
+
+    // Space Image Cubit
+    getIt.registerLazySingleton<SpaceImageCubit>(() => SpaceImageCubit());
+
+    // Space Type Cubit
+    getIt.registerLazySingleton<SpaceTypeCubit>(() => SpaceTypeCubit());
+
+    //Space Allowed Category Type Cubit
+    getIt.registerLazySingleton<SpaceAllowedCategoryTypeCubit>(
+      () => SpaceAllowedCategoryTypeCubit(),
+    );
+
+    //Space Period Cubit
+    getIt.registerLazySingleton<SpacePeriodCubit>(() => SpacePeriodCubit());
   }
 }

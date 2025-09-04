@@ -23,6 +23,9 @@ class GestClubConstants {
   static const pathAdminCreateEvent = 'adminCreateEvent';
   static const pathAdminListEvents = 'adminListEvents';
   static const pathAdminEditEvent = 'adminEditEvent';
+  static const pathAdminCreateSpace = 'adminCreateSpace';
+  static const pathAdminListSpaces = 'adminListSpaces';
+  static const pathAdminEditSpace = 'adminEditSpace';
 
   //NAME
   static const splash = 'splash';
@@ -43,4 +46,7 @@ class GestClubConstants {
   static const adminCreateEvent = 'adminCreateEvent';
   static const adminListEvents = 'adminListEvents';
   static const adminEditEvent = 'adminEditEvent';
+  static const adminCreateSpace = 'adminCreateSpace';
+  static const adminListSpaces = 'adminListSpaces';
+  static const adminEditSpace = 'adminEditSpace';
 }

@@ -164,12 +164,22 @@ class _AdminPageState extends State<AdminPage> {
                     title: AppLocalizations.of(
                       context,
                     )!.adminCadastrarEspacoTitle,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(
+                        GestClubConstants.pathAdminCreateSpace,
+                        extra: _user,
+                      );
+                    },
                   ),
                   _buildListTile(
                     icon: Icons.edit,
                     title: AppLocalizations.of(context)!.adminEditarEspacoTitle,
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(
+                        GestClubConstants.pathAdminListSpaces,
+                        extra: _user,
+                      );
+                    },
                   ),
                 ],
               ),

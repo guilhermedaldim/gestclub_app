@@ -171,6 +171,36 @@ class AppRouter {
                   return EditEventPage(event: event, club: club);
                 },
               ),
+              GoRoute(
+                path: GestClubConstants.pathAdminCreateSpace,
+                name: GestClubConstants.adminCreateSpace,
+                builder: (context, state) {
+                  return CreateSpacePage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminListSpaces,
+                name: GestClubConstants.adminListSpaces,
+                builder: (context, state) {
+                  return SpacesListPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditSpace,
+                name: GestClubConstants.adminEditSpace,
+                builder: (context, state) {
+                  final map = state.extra as Map<String, dynamic>;
+                  final user = map['user'] as UserEntity;
+                  final space = map['space'] as SpaceEntity;
+                  final clubId = map['clubId'] as String;
+
+                  return EditSpacePage(
+                    user: user,
+                    space: space,
+                    clubId: clubId,
+                  );
+                },
+              ),
             ],
           ),
         ],
