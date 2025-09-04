@@ -56,13 +56,21 @@ class EventImageCubit extends Cubit<String?> {
     final storageResponse;
 
     if ((eventId != null)) {
-      storageResponse = await storageService.updateEventImage(
-        eventId: eventId,
-        newImage: File(current),
+      storageResponse = await storageService.updateFile(
+        id: eventId,
+        newFile: File(current),
+        bucket: 'events-image',
+        folder: 'events',
+        table: 'events',
+        column: 'image',
+        failureBuilder: (error) => EventFailure(message: error),
       );
     } else {
-      storageResponse = await storageService.uploadEventImage(
+      storageResponse = await storageService.uploadFile(
         file: File(current),
+        bucket: 'events-image',
+        folder: 'events',
+        failureBuilder: (error) => EventFailure(message: error),
       );
     }
 

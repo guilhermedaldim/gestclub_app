@@ -59,12 +59,22 @@ class ClubLogoCubit extends Cubit<String?> {
     final uploadedUrl;
 
     if ((clubId != null)) {
-      uploadedUrl = await storageService.updateClubLogo(
-        clubId: clubId,
-        newLogo: File(current),
+      uploadedUrl = await storageService.updateFile(
+        id: clubId,
+        newFile: File(current),
+        bucket: 'club-logos',
+        folder: 'clubs',
+        table: 'clubs',
+        column: 'logo_url',
+        failureBuilder: (error) => ClubsFailure(message: error),
       );
     } else {
-      uploadedUrl = await storageService.uploadClubLogo(file: File(current));
+      uploadedUrl = await storageService.uploadFile(
+        file: File(current),
+        bucket: 'club-logos',
+        folder: 'clubs',
+        failureBuilder: (error) => ClubsFailure(message: error),
+      );
     }
 
     return uploadedUrl.fold(
