@@ -185,22 +185,34 @@ class _AdminPageState extends State<AdminPage> {
               ),
               Divider(),
               _buildExpansionTile(
-                title: AppLocalizations.of(context)!.adminGerenciarEsporteTitle,
-                leadingIcon: Icons.sports_tennis,
+                title: AppLocalizations.of(
+                  context,
+                )!.adminGerenciarClassificacoesTitle,
+                leadingIcon: Icons.leaderboard,
                 children: [
                   _buildListTile(
                     icon: Icons.add,
                     title: AppLocalizations.of(
                       context,
-                    )!.adminCadastrarEsporteTitle,
-                    onTap: () {},
+                    )!.adminCadastrarClassificacoesTitle,
+                    onTap: () {
+                      context.pushNamed(
+                        GestClubConstants.pathAdminCreateClassification,
+                        extra: _user,
+                      );
+                    },
                   ),
                   _buildListTile(
                     icon: Icons.edit,
                     title: AppLocalizations.of(
                       context,
-                    )!.adminEditarEsporteTitle,
-                    onTap: () {},
+                    )!.adminEditarClassificacoesTitle,
+                    onTap: () {
+                      context.pushNamed(
+                        GestClubConstants.pathAdminEditClassification,
+                        extra: _user,
+                      );
+                    },
                   ),
                 ],
               ),
@@ -227,7 +239,6 @@ class _AdminPageState extends State<AdminPage> {
                   ),
                 ],
               ),
-              //TODO cadastrar esportes, classes e jogadores
             ],
           ),
         ),

@@ -310,6 +310,12 @@ abstract class AppLocalizations {
   /// **'Classe'**
   String get classificationsLabelClasse;
 
+  /// No description provided for @classificationsEmptyMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum jogador encontrado.'**
+  String get classificationsEmptyMessage;
+
   /// No description provided for @paymentsHistoricAppBarTitle.
   ///
   /// In pt, this message translates to:
@@ -418,23 +424,23 @@ abstract class AppLocalizations {
   /// **'Editar Espaço'**
   String get adminEditarEspacoTitle;
 
-  /// No description provided for @adminGerenciarEsporteTitle.
+  /// No description provided for @adminGerenciarClassificacoesTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Gerenciar Esportes'**
-  String get adminGerenciarEsporteTitle;
+  /// **'Gerenciar Esportes, Classes e Jogadores'**
+  String get adminGerenciarClassificacoesTitle;
 
-  /// No description provided for @adminCadastrarEsporteTitle.
+  /// No description provided for @adminCadastrarClassificacoesTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Cadastrar Esporte'**
-  String get adminCadastrarEsporteTitle;
+  /// **'Cadastrar Esportes, Classes e Jogadores'**
+  String get adminCadastrarClassificacoesTitle;
 
-  /// No description provided for @adminEditarEsporteTitle.
+  /// No description provided for @adminEditarClassificacoesTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Editar Esporte'**
-  String get adminEditarEsporteTitle;
+  /// **'Editar Esportes, Classes e Jogadores'**
+  String get adminEditarClassificacoesTitle;
 
   /// No description provided for @adminGerenciarPagamentosTitle.
   ///
@@ -1089,6 +1095,276 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Espaço excluído com sucesso!'**
   String get adminEditarEspacoDeleteSuccess;
+
+  /// No description provided for @adminCadastrarClassificacaoAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Esportes, Classes e Jogadores'**
+  String get adminCadastrarClassificacaoAppBarTitle;
+
+  /// No description provided for @adminCadastrarEsporteInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esporte'**
+  String get adminCadastrarEsporteInputNome;
+
+  /// No description provided for @adminCadastrarEsporteInputNomeValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Necessário selecionar um esporte'**
+  String get adminCadastrarEsporteInputNomeValidator;
+
+  /// No description provided for @adminCadastrarClasseInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe'**
+  String get adminCadastrarClasseInputNome;
+
+  /// No description provided for @adminCadastrarClasseInputNomeValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione ou crie uma classe'**
+  String get adminCadastrarClasseInputNomeValidator;
+
+  /// No description provided for @adminCadastrarClasseModalTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar classe'**
+  String get adminCadastrarClasseModalTitle;
+
+  /// No description provided for @adminCadastrarClasseModalInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da Classe'**
+  String get adminCadastrarClasseModalInputNome;
+
+  /// No description provided for @adminCadastrarClasseModalInputNomeValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o nome da classe'**
+  String get adminCadastrarClasseModalInputNomeValidator;
+
+  /// No description provided for @adminCadastrarClasseButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar classe'**
+  String get adminCadastrarClasseButton;
+
+  /// No description provided for @adminCadastrarClasseSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe cadastrada com sucesso!'**
+  String get adminCadastrarClasseSuccess;
+
+  /// No description provided for @adminCadastrarJogadorInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do jogador'**
+  String get adminCadastrarJogadorInputNome;
+
+  /// No description provided for @adminCadastrarJogadorInputNomeValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do jogador é obrigatório.'**
+  String get adminCadastrarJogadorInputNomeValidator;
+
+  /// No description provided for @adminCadastrarJogadorInputPontos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pontos do jogador'**
+  String get adminCadastrarJogadorInputPontos;
+
+  /// No description provided for @adminCadastrarJogadorInputRank.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ranking do jogador'**
+  String get adminCadastrarJogadorInputRank;
+
+  /// No description provided for @adminCadastrarJogadorButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Jogador'**
+  String get adminCadastrarJogadorButton;
+
+  /// No description provided for @adminCadastrarJogadorSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jogador cadastrado com sucesso!'**
+  String get adminCadastrarJogadorSuccess;
+
+  /// No description provided for @adminEditarClassificacoesAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Esportes, Classes e Jogadores'**
+  String get adminEditarClassificacoesAppBarTitle;
+
+  /// No description provided for @adminEditarClassificacoesSportsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esportes'**
+  String get adminEditarClassificacoesSportsTitle;
+
+  /// No description provided for @adminEditarClassificacoesSportsUpdateSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esporte atualizado com sucesso!'**
+  String get adminEditarClassificacoesSportsUpdateSuccess;
+
+  /// No description provided for @adminEditarClassificacoesSportsDeleteSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esporte excluído com sucesso!'**
+  String get adminEditarClassificacoesSportsDeleteSuccess;
+
+  /// No description provided for @adminEditarClassificacoesSportsDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir esporte'**
+  String get adminEditarClassificacoesSportsDeleteTitle;
+
+  /// No description provided for @adminEditarClassificacoesSportsDeleteText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir esse esporte?'**
+  String get adminEditarClassificacoesSportsDeleteText;
+
+  /// No description provided for @adminEditarClassificacoesSportsEditTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Esporte'**
+  String get adminEditarClassificacoesSportsEditTitle;
+
+  /// No description provided for @adminEditarClassificacoesSportsInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do esporte'**
+  String get adminEditarClassificacoesSportsInputNome;
+
+  /// No description provided for @adminEditarClassificacoesClassesTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classes'**
+  String get adminEditarClassificacoesClassesTitle;
+
+  /// No description provided for @adminEditarClassificacoesClassesUpdateSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe atualizada com sucesso!'**
+  String get adminEditarClassificacoesClassesUpdateSuccess;
+
+  /// No description provided for @adminEditarClassificacoesClassesDeleteSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Classe excluída com sucesso!'**
+  String get adminEditarClassificacoesClassesDeleteSuccess;
+
+  /// No description provided for @adminEditarClassificacoesClassesDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir classe'**
+  String get adminEditarClassificacoesClassesDeleteTitle;
+
+  /// No description provided for @adminEditarClassificacoesClassesDeleteText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir essa classe?'**
+  String get adminEditarClassificacoesClassesDeleteText;
+
+  /// No description provided for @adminEditarClassificacoesClassesEditTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Classe'**
+  String get adminEditarClassificacoesClassesEditTitle;
+
+  /// No description provided for @adminEditarClassificacoesClassesInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da classe'**
+  String get adminEditarClassificacoesClassesInputNome;
+
+  /// No description provided for @adminEditarClassificacoesClassesEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma classe cadastrada para este esporte'**
+  String get adminEditarClassificacoesClassesEmpty;
+
+  /// No description provided for @adminEditarClassificacoesPlayersTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jogadores'**
+  String get adminEditarClassificacoesPlayersTitle;
+
+  /// No description provided for @adminEditarClassificacoesPlayersUpdateSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jogador atualizado com sucesso!'**
+  String get adminEditarClassificacoesPlayersUpdateSuccess;
+
+  /// No description provided for @adminEditarClassificacoesPlayersDeleteSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jogador excluído com sucesso!'**
+  String get adminEditarClassificacoesPlayersDeleteSuccess;
+
+  /// No description provided for @adminEditarClassificacoesPlayersDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir jogador'**
+  String get adminEditarClassificacoesPlayersDeleteTitle;
+
+  /// No description provided for @adminEditarClassificacoesPlayersDeleteText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir esse jogador?'**
+  String get adminEditarClassificacoesPlayersDeleteText;
+
+  /// No description provided for @adminEditarClassificacoesPlayersEditTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Jogador'**
+  String get adminEditarClassificacoesPlayersEditTitle;
+
+  /// No description provided for @adminEditarClassificacoesPlayersInputNome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do jogador'**
+  String get adminEditarClassificacoesPlayersInputNome;
+
+  /// No description provided for @adminEditarClassificacoesPlayersInputPontos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pontos'**
+  String get adminEditarClassificacoesPlayersInputPontos;
+
+  /// No description provided for @adminEditarClassificacoesPlayersInputRank.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rank'**
+  String get adminEditarClassificacoesPlayersInputRank;
+
+  /// No description provided for @adminEditarClassificacoesPlayersEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum jogador nesta classe'**
+  String get adminEditarClassificacoesPlayersEmpty;
+
+  /// No description provided for @adminEditarClassificacoesButtonCancelar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get adminEditarClassificacoesButtonCancelar;
+
+  /// No description provided for @adminEditarClassificacoesButtonConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar'**
+  String get adminEditarClassificacoesButtonConfirm;
+
+  /// No description provided for @adminEditarClassificacoesButtonSalvar.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get adminEditarClassificacoesButtonSalvar;
 }
 
 class _AppLocalizationsDelegate

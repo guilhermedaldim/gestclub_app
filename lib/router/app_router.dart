@@ -201,6 +201,24 @@ class AppRouter {
                   );
                 },
               ),
+              GoRoute(
+                path: GestClubConstants.pathAdminCreateClassification,
+                name: GestClubConstants.adminCreateClassification,
+                builder: (context, state) {
+                  return CreateClassificationPage(
+                    user: state.extra as UserEntity,
+                  );
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditClassification,
+                name: GestClubConstants.adminEditClassification,
+                builder: (context, state) {
+                  return EditClassificationPage(
+                    user: state.extra as UserEntity,
+                  );
+                },
+              ),
             ],
           ),
         ],

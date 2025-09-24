@@ -60,7 +60,7 @@ class _ClassificationsPageState extends State<ClassificationsPage>
           BlocListener<ClassificationsBloc, ClassificationsState>(
             bloc: _classificationsBloc,
             listener: (context, state) {
-              if (state is SuccessSportsByCLubIdState) {
+              if (state is SuccessSportsByClubIdState) {
                 _sportsCubit.setSports(state.sports);
 
                 if (_sportsCubit.state.isNotEmpty) {

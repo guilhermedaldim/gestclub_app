@@ -54,5 +54,14 @@ class GestClubAppDependencyInjection {
 
     //Space Period Cubit
     getIt.registerLazySingleton<SpacePeriodCubit>(() => SpacePeriodCubit());
+
+    //Classifications Sports Cubit
+    getIt.registerLazySingleton<SportsCubit>(() => SportsCubit());
+
+    //Classifications Sport Cubit
+    getIt.registerLazySingleton<SportCubit>(() => SportCubit());
+
+    //Classifications Class Cubit
+    getIt.registerLazySingleton<ClassCubit>(() => ClassCubit());
   }
 }

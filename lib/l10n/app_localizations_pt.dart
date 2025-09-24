@@ -120,6 +120,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get classificationsLabelClasse => 'Classe';
 
   @override
+  String get classificationsEmptyMessage => 'Nenhum jogador encontrado.';
+
+  @override
   String get paymentsHistoricAppBarTitle => 'Histórico de Pagamentos';
 
   @override
@@ -177,13 +180,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get adminEditarEspacoTitle => 'Editar Espaço';
 
   @override
-  String get adminGerenciarEsporteTitle => 'Gerenciar Esportes';
+  String get adminGerenciarClassificacoesTitle =>
+      'Gerenciar Esportes, Classes e Jogadores';
 
   @override
-  String get adminCadastrarEsporteTitle => 'Cadastrar Esporte';
+  String get adminCadastrarClassificacoesTitle =>
+      'Cadastrar Esportes, Classes e Jogadores';
 
   @override
-  String get adminEditarEsporteTitle => 'Editar Esporte';
+  String get adminEditarClassificacoesTitle =>
+      'Editar Esportes, Classes e Jogadores';
 
   @override
   String get adminGerenciarPagamentosTitle => 'Gerenciar Pagamentos';
@@ -534,4 +540,156 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adminEditarEspacoDeleteSuccess => 'Espaço excluído com sucesso!';
+
+  @override
+  String get adminCadastrarClassificacaoAppBarTitle =>
+      'Cadastrar Esportes, Classes e Jogadores';
+
+  @override
+  String get adminCadastrarEsporteInputNome => 'Esporte';
+
+  @override
+  String get adminCadastrarEsporteInputNomeValidator =>
+      'Necessário selecionar um esporte';
+
+  @override
+  String get adminCadastrarClasseInputNome => 'Classe';
+
+  @override
+  String get adminCadastrarClasseInputNomeValidator =>
+      'Selecione ou crie uma classe';
+
+  @override
+  String get adminCadastrarClasseModalTitle => 'Cadastrar classe';
+
+  @override
+  String get adminCadastrarClasseModalInputNome => 'Nome da Classe';
+
+  @override
+  String get adminCadastrarClasseModalInputNomeValidator =>
+      'Informe o nome da classe';
+
+  @override
+  String get adminCadastrarClasseButton => 'Cadastrar classe';
+
+  @override
+  String get adminCadastrarClasseSuccess => 'Classe cadastrada com sucesso!';
+
+  @override
+  String get adminCadastrarJogadorInputNome => 'Nome do jogador';
+
+  @override
+  String get adminCadastrarJogadorInputNomeValidator =>
+      'Nome do jogador é obrigatório.';
+
+  @override
+  String get adminCadastrarJogadorInputPontos => 'Pontos do jogador';
+
+  @override
+  String get adminCadastrarJogadorInputRank => 'Ranking do jogador';
+
+  @override
+  String get adminCadastrarJogadorButton => 'Cadastrar Jogador';
+
+  @override
+  String get adminCadastrarJogadorSuccess => 'Jogador cadastrado com sucesso!';
+
+  @override
+  String get adminEditarClassificacoesAppBarTitle =>
+      'Editar Esportes, Classes e Jogadores';
+
+  @override
+  String get adminEditarClassificacoesSportsTitle => 'Esportes';
+
+  @override
+  String get adminEditarClassificacoesSportsUpdateSuccess =>
+      'Esporte atualizado com sucesso!';
+
+  @override
+  String get adminEditarClassificacoesSportsDeleteSuccess =>
+      'Esporte excluído com sucesso!';
+
+  @override
+  String get adminEditarClassificacoesSportsDeleteTitle => 'Excluir esporte';
+
+  @override
+  String get adminEditarClassificacoesSportsDeleteText =>
+      'Tem certeza que deseja excluir esse esporte?';
+
+  @override
+  String get adminEditarClassificacoesSportsEditTitle => 'Editar Esporte';
+
+  @override
+  String get adminEditarClassificacoesSportsInputNome => 'Nome do esporte';
+
+  @override
+  String get adminEditarClassificacoesClassesTitle => 'Classes';
+
+  @override
+  String get adminEditarClassificacoesClassesUpdateSuccess =>
+      'Classe atualizada com sucesso!';
+
+  @override
+  String get adminEditarClassificacoesClassesDeleteSuccess =>
+      'Classe excluída com sucesso!';
+
+  @override
+  String get adminEditarClassificacoesClassesDeleteTitle => 'Excluir classe';
+
+  @override
+  String get adminEditarClassificacoesClassesDeleteText =>
+      'Tem certeza que deseja excluir essa classe?';
+
+  @override
+  String get adminEditarClassificacoesClassesEditTitle => 'Editar Classe';
+
+  @override
+  String get adminEditarClassificacoesClassesInputNome => 'Nome da classe';
+
+  @override
+  String get adminEditarClassificacoesClassesEmpty =>
+      'Nenhuma classe cadastrada para este esporte';
+
+  @override
+  String get adminEditarClassificacoesPlayersTitle => 'Jogadores';
+
+  @override
+  String get adminEditarClassificacoesPlayersUpdateSuccess =>
+      'Jogador atualizado com sucesso!';
+
+  @override
+  String get adminEditarClassificacoesPlayersDeleteSuccess =>
+      'Jogador excluído com sucesso!';
+
+  @override
+  String get adminEditarClassificacoesPlayersDeleteTitle => 'Excluir jogador';
+
+  @override
+  String get adminEditarClassificacoesPlayersDeleteText =>
+      'Tem certeza que deseja excluir esse jogador?';
+
+  @override
+  String get adminEditarClassificacoesPlayersEditTitle => 'Editar Jogador';
+
+  @override
+  String get adminEditarClassificacoesPlayersInputNome => 'Nome do jogador';
+
+  @override
+  String get adminEditarClassificacoesPlayersInputPontos => 'Pontos';
+
+  @override
+  String get adminEditarClassificacoesPlayersInputRank => 'Rank';
+
+  @override
+  String get adminEditarClassificacoesPlayersEmpty =>
+      'Nenhum jogador nesta classe';
+
+  @override
+  String get adminEditarClassificacoesButtonCancelar => 'Cancelar';
+
+  @override
+  String get adminEditarClassificacoesButtonConfirm => 'Confirmar';
+
+  @override
+  String get adminEditarClassificacoesButtonSalvar => 'Salvar';
 }
