@@ -303,7 +303,12 @@ class _EditSpacePageState extends State<EditSpacePage> {
               items: SpaceType.values.map((type) {
                 return DropdownMenuItem(
                   value: type,
-                  child: Text(type.text, style: GestClubTypography.body),
+                  child: Text(
+                    type.text,
+                    style: GestClubTypography.body.copyWith(
+                      fontWeight: GestClubFontWeights.normal,
+                    ),
+                  ),
                 );
               }).toList(),
               onChanged: (type) {

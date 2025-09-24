@@ -210,7 +210,9 @@ class _EditUserPageState extends State<EditUserPage> {
                           value: category,
                           child: Text(
                             category.text,
-                            style: GestClubTypography.body,
+                            style: GestClubTypography.body.copyWith(
+                              fontWeight: GestClubFontWeights.normal,
+                            ),
                           ),
                         );
                       }).toList(),
