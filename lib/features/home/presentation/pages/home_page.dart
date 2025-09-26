@@ -18,6 +18,8 @@ class _HomePageState extends State<HomePage> {
   late final EventsBloc _eventsBloc;
   late final ClubsBloc _clubsBloc;
 
+  ClubEntity? _club;
+
   @override
   void initState() {
     _authBloc = context.getIt.get<AuthBloc>();
@@ -78,7 +80,7 @@ class _HomePageState extends State<HomePage> {
             drawer: BlocBuilder<ClubsBloc, ClubsState>(
               bloc: _clubsBloc,
               builder: (context, state) {
-                final club = state is SuccessClubByIdState ? state.club : null;
+                _club = state is SuccessClubByIdState ? state.club : _club;
 
                 return Drawer(
                   child: Column(
@@ -99,8 +101,8 @@ class _HomePageState extends State<HomePage> {
                           GestClubSizes.sixtyFour,
                         ),
                         otherAccountsPictures: [
-                          if (club?.logoUrl != null) ...[
-                            Image.network(club!.logoUrl!),
+                          if (_club?.logoUrl != null) ...[
+                            Image.network(_club!.logoUrl!),
                           ] else ...[
                             Image.asset(
                               'assets/images/logo.png',
@@ -159,7 +161,7 @@ class _HomePageState extends State<HomePage> {
                                   GestClubConstants.pathPaymentsHistory,
                                   extra: {
                                     'user': user ?? '',
-                                    'club': club ?? '',
+                                    'club': _club ?? '',
                                   },
                                 );
                               },
@@ -177,7 +179,7 @@ class _HomePageState extends State<HomePage> {
                                     GestClubConstants.pathAdmin,
                                     extra: {
                                       'user': user ?? '',
-                                      'club': club ?? '',
+                                      'club': _club ?? '',
                                     },
                                   );
                                 },
