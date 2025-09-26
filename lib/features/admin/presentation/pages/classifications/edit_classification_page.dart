@@ -29,6 +29,10 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
     super.initState();
     _classificationsBloc = context.getIt.get<ClassificationsBloc>()
       ..add(GetSportsByClubIdEvent(clubId: widget.user.clubId ?? ''));
+
+    _sportCubit.clear();
+    _classCubit.clear();
+
     _sportCubit = context.getIt.get<SportCubit>();
     _classCubit = context.getIt.get<ClassCubit>();
   }
