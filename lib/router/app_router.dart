@@ -219,6 +219,27 @@ class AppRouter {
                   );
                 },
               ),
+              GoRoute(
+                path: GestClubConstants.pathAdminCreatePayment,
+                name: GestClubConstants.adminCreatePayment,
+                builder: (context, state) {
+                  return CreatePaymentPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditPayment,
+                name: GestClubConstants.adminEditPayment,
+                builder: (context, state) {
+                  return EditPaymentPage(payment: state.extra as PaymentEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminListPayments,
+                name: GestClubConstants.adminListPayments,
+                builder: (context, state) {
+                  return PaymentsListPage(user: state.extra as UserEntity);
+                },
+              ),
             ],
           ),
         ],

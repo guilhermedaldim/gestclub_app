@@ -692,4 +692,100 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adminEditarClassificacoesButtonSalvar => 'Salvar';
+
+  @override
+  String get adminCadastrarPagamentoAppBarTitle => 'Cadastrar Pagamento';
+
+  @override
+  String get adminCadastrarPagamentoSuccess =>
+      'Pagamento cadastrado com sucesso!';
+
+  @override
+  String get adminCadastrarPagamentoSelectUsuario => 'Selecione o usuário';
+
+  @override
+  String get adminCadastrarPagamentoValidatorUsuario => 'Selecione um usuário';
+
+  @override
+  String get adminCadastrarPagamentoInputValor => 'Valor';
+
+  @override
+  String get adminCadastrarPagamentoValidatorValor => 'Informe o valor';
+
+  @override
+  String get adminCadastrarPagamentoInputDescricao => 'Descrição';
+
+  @override
+  String get adminCadastrarPagamentoValidatorDescricao => 'Informe a descrição';
+
+  @override
+  String get adminCadastrarPagamentoSelectStatus => 'Status';
+
+  @override
+  String get adminCadastrarPagamentoInputDataPagamento => 'Data do pagamento';
+
+  @override
+  String get adminCadastrarPagamentoButton => 'Cadastrar Pagamento';
+
+  @override
+  String get adminListarPagamentosAppBarTitle => 'Pagamentos';
+
+  @override
+  String get adminListarPagamentosSelectUsuario => 'Selecione o usuário';
+
+  @override
+  String get adminListarPagamentosSelectUsuarioHint =>
+      'Escolha um usuário para ver os pagamentos.';
+
+  @override
+  String get adminListarPagamentosError => 'Erro ao carregar pagamentos';
+
+  @override
+  String get adminListarPagamentosEmpty => 'Nenhum pagamento encontrado';
+
+  @override
+  String get adminEditarPagamentoAppBarTitle => 'Editar Pagamento';
+
+  @override
+  String get adminEditarPagamentoInputValor => 'Valor';
+
+  @override
+  String get adminEditarPagamentoInputValorValidator => 'Informe o valor';
+
+  @override
+  String get adminEditarPagamentoInputDescricao => 'Descrição';
+
+  @override
+  String get adminEditarPagamentoInputDescricaoValidator =>
+      'Informe a descrição';
+
+  @override
+  String get adminEditarPagamentoButton => 'Salvar Alterações';
+
+  @override
+  String get adminEditarPagamentoDeleteTitle => 'Excluir Pagamento';
+
+  @override
+  String get adminEditarPagamentoDeleteText =>
+      'Tem certeza que deseja excluir este pagamento?';
+
+  @override
+  String get adminEditarPagamentoDeleteCancel => 'Cancelar';
+
+  @override
+  String get adminEditarPagamentoDeleteConfirm => 'Confirmar';
+
+  @override
+  String get adminEditarPagamentoUpdateSuccess =>
+      'Pagamento atualizado com sucesso!';
+
+  @override
+  String get adminEditarPagamentoDeleteSuccess =>
+      'Pagamento excluído com sucesso!';
+
+  @override
+  String get adminEditarPagamentoSelectStatus => 'Selecionar status';
+
+  @override
+  String get adminEditarPagamentoInputDataPagamento => 'Data do pagamento';
 }

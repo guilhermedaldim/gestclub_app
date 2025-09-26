@@ -63,5 +63,14 @@ class GestClubAppDependencyInjection {
 
     //Classifications Class Cubit
     getIt.registerLazySingleton<ClassCubit>(() => ClassCubit());
+
+    //Payments Status Cubit
+    getIt.registerLazySingleton<PaymentStatusCubit>(() => PaymentStatusCubit());
+
+    //Payments Date Cubit
+    getIt.registerLazySingleton<PaymentDateCubit>(() => PaymentDateCubit());
+
+    //Payments User Cubit
+    getIt.registerLazySingleton<PaymentUserCubit>(() => PaymentUserCubit());
   }
 }

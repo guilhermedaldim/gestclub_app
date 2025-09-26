@@ -1365,6 +1365,186 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Salvar'**
   String get adminEditarClassificacoesButtonSalvar;
+
+  /// No description provided for @adminCadastrarPagamentoAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Pagamento'**
+  String get adminCadastrarPagamentoAppBarTitle;
+
+  /// No description provided for @adminCadastrarPagamentoSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento cadastrado com sucesso!'**
+  String get adminCadastrarPagamentoSuccess;
+
+  /// No description provided for @adminCadastrarPagamentoSelectUsuario.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione o usuário'**
+  String get adminCadastrarPagamentoSelectUsuario;
+
+  /// No description provided for @adminCadastrarPagamentoValidatorUsuario.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione um usuário'**
+  String get adminCadastrarPagamentoValidatorUsuario;
+
+  /// No description provided for @adminCadastrarPagamentoInputValor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor'**
+  String get adminCadastrarPagamentoInputValor;
+
+  /// No description provided for @adminCadastrarPagamentoValidatorValor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o valor'**
+  String get adminCadastrarPagamentoValidatorValor;
+
+  /// No description provided for @adminCadastrarPagamentoInputDescricao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição'**
+  String get adminCadastrarPagamentoInputDescricao;
+
+  /// No description provided for @adminCadastrarPagamentoValidatorDescricao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe a descrição'**
+  String get adminCadastrarPagamentoValidatorDescricao;
+
+  /// No description provided for @adminCadastrarPagamentoSelectStatus.
+  ///
+  /// In pt, this message translates to:
+  /// **'Status'**
+  String get adminCadastrarPagamentoSelectStatus;
+
+  /// No description provided for @adminCadastrarPagamentoInputDataPagamento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data do pagamento'**
+  String get adminCadastrarPagamentoInputDataPagamento;
+
+  /// No description provided for @adminCadastrarPagamentoButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Pagamento'**
+  String get adminCadastrarPagamentoButton;
+
+  /// No description provided for @adminListarPagamentosAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamentos'**
+  String get adminListarPagamentosAppBarTitle;
+
+  /// No description provided for @adminListarPagamentosSelectUsuario.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione o usuário'**
+  String get adminListarPagamentosSelectUsuario;
+
+  /// No description provided for @adminListarPagamentosSelectUsuarioHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha um usuário para ver os pagamentos.'**
+  String get adminListarPagamentosSelectUsuarioHint;
+
+  /// No description provided for @adminListarPagamentosError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar pagamentos'**
+  String get adminListarPagamentosError;
+
+  /// No description provided for @adminListarPagamentosEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum pagamento encontrado'**
+  String get adminListarPagamentosEmpty;
+
+  /// No description provided for @adminEditarPagamentoAppBarTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Pagamento'**
+  String get adminEditarPagamentoAppBarTitle;
+
+  /// No description provided for @adminEditarPagamentoInputValor.
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor'**
+  String get adminEditarPagamentoInputValor;
+
+  /// No description provided for @adminEditarPagamentoInputValorValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o valor'**
+  String get adminEditarPagamentoInputValorValidator;
+
+  /// No description provided for @adminEditarPagamentoInputDescricao.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição'**
+  String get adminEditarPagamentoInputDescricao;
+
+  /// No description provided for @adminEditarPagamentoInputDescricaoValidator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe a descrição'**
+  String get adminEditarPagamentoInputDescricaoValidator;
+
+  /// No description provided for @adminEditarPagamentoButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Alterações'**
+  String get adminEditarPagamentoButton;
+
+  /// No description provided for @adminEditarPagamentoDeleteTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir Pagamento'**
+  String get adminEditarPagamentoDeleteTitle;
+
+  /// No description provided for @adminEditarPagamentoDeleteText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir este pagamento?'**
+  String get adminEditarPagamentoDeleteText;
+
+  /// No description provided for @adminEditarPagamentoDeleteCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get adminEditarPagamentoDeleteCancel;
+
+  /// No description provided for @adminEditarPagamentoDeleteConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar'**
+  String get adminEditarPagamentoDeleteConfirm;
+
+  /// No description provided for @adminEditarPagamentoUpdateSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento atualizado com sucesso!'**
+  String get adminEditarPagamentoUpdateSuccess;
+
+  /// No description provided for @adminEditarPagamentoDeleteSuccess.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pagamento excluído com sucesso!'**
+  String get adminEditarPagamentoDeleteSuccess;
+
+  /// No description provided for @adminEditarPagamentoSelectStatus.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar status'**
+  String get adminEditarPagamentoSelectStatus;
+
+  /// No description provided for @adminEditarPagamentoInputDataPagamento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data do pagamento'**
+  String get adminEditarPagamentoInputDataPagamento;
 }
 
 class _AppLocalizationsDelegate
