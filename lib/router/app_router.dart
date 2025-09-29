@@ -80,7 +80,9 @@ class AppRouter {
             builder: (context, state) {
               final map = state.extra as Map<String, dynamic>;
               final user = map['user'] as UserEntity;
-              final club = map['club'] as ClubEntity;
+              final club = map['club'] is ClubEntity
+                  ? map['club'] as ClubEntity
+                  : null;
 
               return PaymentsHistoryPage(user: user, club: club);
             },
@@ -100,7 +102,13 @@ class AppRouter {
             path: GestClubConstants.pathAdmin,
             name: GestClubConstants.admin,
             builder: (context, state) {
-              return AdminPage(user: state.extra as UserEntity);
+              final map = state.extra as Map<String, dynamic>;
+              final user = map['user'] as UserEntity;
+              final club = map['club'] is ClubEntity
+                  ? map['club'] as ClubEntity
+                  : null;
+
+              return AdminPage(user: user, club: club);
             },
             routes: [
               GoRoute(
@@ -111,10 +119,125 @@ class AppRouter {
                 },
               ),
               GoRoute(
+                path: GestClubConstants.pathAdminListUsers,
+                name: GestClubConstants.adminListUsers,
+                builder: (context, state) {
+                  return UsersListPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
                 path: GestClubConstants.pathAdminEditUser,
                 name: GestClubConstants.adminEditUser,
                 builder: (context, state) {
                   return EditUserPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminCreateClub,
+                name: GestClubConstants.adminCreateClub,
+                builder: (context, state) {
+                  return CreateClubPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditClub,
+                name: GestClubConstants.adminEditClub,
+                builder: (context, state) {
+                  return EditClubPage(club: state.extra as ClubEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminCreateEvent,
+                name: GestClubConstants.adminCreateEvent,
+                builder: (context, state) {
+                  return CreateEventPage(club: state.extra as ClubEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminListEvents,
+                name: GestClubConstants.adminListEvents,
+                builder: (context, state) {
+                  return EventsListPage(club: state.extra as ClubEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditEvent,
+                name: GestClubConstants.adminEditEvent,
+                builder: (context, state) {
+                  final map = state.extra as Map<String, dynamic>;
+                  final event = map['event'] as EventsEntity;
+                  final club = map['club'] as ClubEntity;
+
+                  return EditEventPage(event: event, club: club);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminCreateSpace,
+                name: GestClubConstants.adminCreateSpace,
+                builder: (context, state) {
+                  return CreateSpacePage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminListSpaces,
+                name: GestClubConstants.adminListSpaces,
+                builder: (context, state) {
+                  return SpacesListPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditSpace,
+                name: GestClubConstants.adminEditSpace,
+                builder: (context, state) {
+                  final map = state.extra as Map<String, dynamic>;
+                  final user = map['user'] as UserEntity;
+                  final space = map['space'] as SpaceEntity;
+                  final clubId = map['clubId'] as String;
+
+                  return EditSpacePage(
+                    user: user,
+                    space: space,
+                    clubId: clubId,
+                  );
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminCreateClassification,
+                name: GestClubConstants.adminCreateClassification,
+                builder: (context, state) {
+                  return CreateClassificationPage(
+                    user: state.extra as UserEntity,
+                  );
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditClassification,
+                name: GestClubConstants.adminEditClassification,
+                builder: (context, state) {
+                  return EditClassificationPage(
+                    user: state.extra as UserEntity,
+                  );
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminCreatePayment,
+                name: GestClubConstants.adminCreatePayment,
+                builder: (context, state) {
+                  return CreatePaymentPage(user: state.extra as UserEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminEditPayment,
+                name: GestClubConstants.adminEditPayment,
+                builder: (context, state) {
+                  return EditPaymentPage(payment: state.extra as PaymentEntity);
+                },
+              ),
+              GoRoute(
+                path: GestClubConstants.pathAdminListPayments,
+                name: GestClubConstants.adminListPayments,
+                builder: (context, state) {
+                  return PaymentsListPage(user: state.extra as UserEntity);
                 },
               ),
             ],

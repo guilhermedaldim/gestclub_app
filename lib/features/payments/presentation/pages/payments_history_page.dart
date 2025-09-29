@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 
 class PaymentsHistoryPage extends StatefulWidget {
   final UserEntity user;
-  final ClubEntity club;
+  final ClubEntity? club;
 
   const PaymentsHistoryPage({
     super.key,
@@ -86,15 +86,12 @@ class _PaymentsHistoryPageState extends State<PaymentsHistoryPage> {
                     amount: payment.amount,
                     description: payment.description,
                     createdAt: payment.createdAt?.formatDate() ?? '',
-                    paidAt: payment.paidAt?.formatDate(),
+                    paidAt: payment.paidAt?.formatDate() ?? '',
                     status: getStatus(payment.status),
                     onPressed: () async {
                       await context.pushNamed(
                         GestClubConstants.pathPayments,
-                        extra: {
-                          'payment': state.payments[index],
-                          'club': widget.club,
-                        },
+                        extra: {'payment': payment, 'club': widget.club},
                       );
 
                       _paymentsBloc.add(

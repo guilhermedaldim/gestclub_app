@@ -1,10 +1,9 @@
-// Exemplo de TennisClassState e TennisClassCubit
-
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gestclub_core/gestclub_core.dart';
 
 class TennisClassState {
-  final String selectedClass;
-  final List<String> availableClasses;
+  final ClassEntity? selectedClass;
+  final List<ClassEntity> availableClasses;
 
   TennisClassState({
     required this.selectedClass,
@@ -12,8 +11,8 @@ class TennisClassState {
   });
 
   TennisClassState copyWith({
-    String? selectedClass,
-    List<String>? availableClasses,
+    ClassEntity? selectedClass,
+    List<ClassEntity>? availableClasses,
   }) {
     return TennisClassState(
       selectedClass: selectedClass ?? this.selectedClass,
@@ -24,17 +23,17 @@ class TennisClassState {
 
 class TennisClassCubit extends Cubit<TennisClassState> {
   TennisClassCubit()
-    : super(TennisClassState(selectedClass: 'A', availableClasses: []));
+    : super(TennisClassState(selectedClass: null, availableClasses: []));
 
-  void setAvailableClasses(List<String> classes) {
+  void setAvailableClasses(List<ClassEntity> classes) {
     emit(
       state.copyWith(
         availableClasses: classes,
-        selectedClass: classes.isNotEmpty ? classes.first : state.selectedClass,
+        selectedClass: classes.isNotEmpty ? classes.first : null,
       ),
     );
   }
 
-  void changeClass(String className) =>
-      emit(state.copyWith(selectedClass: className));
+  void changeClass(ClassEntity classOption) =>
+      emit(state.copyWith(selectedClass: classOption));
 }

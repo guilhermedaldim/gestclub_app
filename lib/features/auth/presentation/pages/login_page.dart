@@ -49,7 +49,7 @@ class _LoginPageState extends State<LoginPage> {
             emailInput: GestClubInput(
               controller: emailController,
               label: AppLocalizations.of(context)!.loginEmailInput,
-              validator: GestclubAppValidators.emailValidator,
+              validator: GestClubAppValidators.emailValidator,
             ),
             passwordInput: BlocBuilder<PasswordVisibilityCubit, bool>(
               builder: (context, isVisible) {
@@ -57,7 +57,7 @@ class _LoginPageState extends State<LoginPage> {
                   controller: passwordController,
                   label: AppLocalizations.of(context)!.loginPasswordInput,
                   obscure: isVisible,
-                  validator: GestclubAppValidators.nameValidator,
+                  validator: GestClubAppValidators.nameValidator,
                   suffixIcon: Padding(
                     padding: EdgeInsets.only(right: GestClubSizes.eight),
                     child: IconButton(
@@ -133,7 +133,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void forgotPassword() {
-    final error = GestclubAppValidators.emailValidator(emailController.text);
+    final error = GestClubAppValidators.emailValidator(emailController.text);
 
     if (error != null) {
       showGestClubSnackBar(

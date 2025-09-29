@@ -108,7 +108,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                               )!.resetPassowordNewPasswordInput,
                               obscure: isVisible,
                               validator:
-                                  GestclubAppValidators.passwordValidator,
+                                  GestClubAppValidators.passwordValidator,
                               suffixIcon: Padding(
                                 padding: EdgeInsets.only(
                                   right: GestClubSizes.eight,
@@ -136,7 +136,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                               )!.resetPassowordConfirmNewPasswordInput,
                               obscure: isVisible,
                               validator:
-                                  GestclubAppValidators.passwordValidator,
+                                  GestClubAppValidators.passwordValidator,
                               suffixIcon: Padding(
                                 padding: EdgeInsets.only(
                                   right: GestClubSizes.eight,

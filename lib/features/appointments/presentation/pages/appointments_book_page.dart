@@ -36,7 +36,7 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
       ..add(
         AppointmentsEvent.getAppointmentsByDate(
           date: _initialDate,
-          spaceId: widget.space.id,
+          spaceId: widget.space.id ?? '',
         ),
       );
   }
@@ -142,7 +142,7 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
                           _appointmentsBloc.add(
                             AppointmentsEvent.getAppointmentsByDate(
                               date: currentDate,
-                              spaceId: widget.space.id,
+                              spaceId: widget.space.id ?? '',
                             ),
                           );
                         }
@@ -181,7 +181,7 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
     _appointmentsBloc.add(
       AppointmentsEvent.getAppointmentsByDate(
         date: selectedDay,
-        spaceId: widget.space.id,
+        spaceId: widget.space.id ?? '',
       ),
     );
   }
@@ -231,13 +231,13 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
     BuildContext context,
     Map<String, dynamic> slot,
   ) async {
-    final DateTime dateSelected = slot['start'];
+    _calendarCubit.onDaySelected(slot['start']);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) {
         return AppointmentConfirmationDialog(
           spaceName: widget.space.name,
-          date: dateSelected.formatFullDateTime(),
+          date: _calendarCubit.state.formatFullDateTime(),
           onPressedConfirm: () => context.pop(true),
           onPressedCancel: () => context.pop(false),
         );
@@ -251,9 +251,9 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
             id: '',
             user: widget.user,
             userId: widget.user.id,
-            spaceId: widget.space.id,
+            spaceId: widget.space.id ?? '',
             space: widget.space,
-            date: dateSelected,
+            date: _calendarCubit.state,
           ),
         ),
       );

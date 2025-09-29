@@ -18,12 +18,59 @@ class GestClubAppDependencyInjection {
     // Appointment Calendar
     getIt.registerLazySingleton<CalendarCubit>(() => CalendarCubit());
 
-    // Football Year
+    // Beach Tennis Class
     getIt.registerLazySingleton<BeachTennisClassCubit>(
       () => BeachTennisClassCubit(),
     );
 
     // Tennis Class
     getIt.registerLazySingleton<TennisClassCubit>(() => TennisClassCubit());
+
+    // User Category Cubit
+    getIt.registerLazySingleton<UserCategoryCubit>(() => UserCategoryCubit());
+
+    // Club Logo Cubit
+    getIt.registerLazySingleton<ClubLogoCubit>(() => ClubLogoCubit());
+
+    // Event Date Cubit
+    getIt.registerLazySingleton<EventDateCubit>(() => EventDateCubit());
+
+    // Event Image Cubit
+    getIt.registerLazySingleton<EventImageCubit>(() => EventImageCubit());
+
+    // Event Type Cubit
+    getIt.registerLazySingleton<EventTypeCubit>(() => EventTypeCubit());
+
+    // Space Image Cubit
+    getIt.registerLazySingleton<SpaceImageCubit>(() => SpaceImageCubit());
+
+    // Space Type Cubit
+    getIt.registerLazySingleton<SpaceTypeCubit>(() => SpaceTypeCubit());
+
+    //Space Allowed Category Type Cubit
+    getIt.registerLazySingleton<SpaceAllowedCategoryTypeCubit>(
+      () => SpaceAllowedCategoryTypeCubit(),
+    );
+
+    //Space Period Cubit
+    getIt.registerLazySingleton<SpacePeriodCubit>(() => SpacePeriodCubit());
+
+    //Classifications Sports Cubit
+    getIt.registerLazySingleton<SportsCubit>(() => SportsCubit());
+
+    //Classifications Sport Cubit
+    getIt.registerLazySingleton<SportCubit>(() => SportCubit());
+
+    //Classifications Class Cubit
+    getIt.registerLazySingleton<ClassCubit>(() => ClassCubit());
+
+    //Payments Status Cubit
+    getIt.registerLazySingleton<PaymentStatusCubit>(() => PaymentStatusCubit());
+
+    //Payments Date Cubit
+    getIt.registerLazySingleton<PaymentDateCubit>(() => PaymentDateCubit());
+
+    //Payments User Cubit
+    getIt.registerLazySingleton<PaymentUserCubit>(() => PaymentUserCubit());
   }
 }
