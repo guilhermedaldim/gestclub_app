@@ -245,7 +245,12 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                               items: _sportCubit.sports.map((s) {
                                 return DropdownMenuItem<SportEntity>(
                                   value: s,
-                                  child: Text(s.name),
+                                  child: Text(
+                                    s.name,
+                                    style: GestClubTypography.body.copyWith(
+                                      fontWeight: GestClubFontWeights.normal,
+                                    ),
+                                  ),
                                 );
                               }).toList(),
                               onChanged: (value) {
@@ -327,7 +332,14 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                                     items: _classCubit.classes.map((c) {
                                       return DropdownMenuItem<ClassEntity>(
                                         value: c,
-                                        child: Text(c.name),
+                                        child: Text(
+                                          c.name,
+                                          style: GestClubTypography.body
+                                              .copyWith(
+                                                fontWeight:
+                                                    GestClubFontWeights.normal,
+                                              ),
+                                        ),
                                       );
                                     }).toList(),
                                     onChanged: (value) async {

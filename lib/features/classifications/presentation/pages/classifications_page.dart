@@ -232,7 +232,12 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                 items: state.availableClasses.map((c) {
                   return DropdownMenuItem(
                     value: c,
-                    child: Text(c.name, style: GestClubTypography.paragraph),
+                    child: Text(
+                      c.name,
+                      style: GestClubTypography.body.copyWith(
+                        fontWeight: GestClubFontWeights.normal,
+                      ),
+                    ),
                   );
                 }).toList(),
                 decoration: InputDecoration(
@@ -318,7 +323,12 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                 items: state.availableClasses.map((c) {
                   return DropdownMenuItem(
                     value: c,
-                    child: Text(c.name, style: GestClubTypography.paragraph),
+                    child: Text(
+                      c.name,
+                      style: GestClubTypography.body.copyWith(
+                        fontWeight: GestClubFontWeights.normal,
+                      ),
+                    ),
                   );
                 }).toList(),
                 decoration: InputDecoration(

@@ -71,7 +71,9 @@ class _PaymentsListPageState extends State<PaymentsListPage> {
                             value: user,
                             child: Text(
                               user?.name ?? user?.email ?? '',
-                              style: GestClubTypography.body,
+                              style: GestClubTypography.body.copyWith(
+                                fontWeight: GestClubFontWeights.normal,
+                              ),
                             ),
                           );
                         }).toList(),
@@ -118,7 +120,26 @@ class _PaymentsListPageState extends State<PaymentsListPage> {
                   }
 
                   if (state is LoadingPaymentsState) {
-                    return const Center(child: CircularProgressIndicator());
+                    return SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          GestClubListTileShimmer(
+                            showLeading: true,
+                            showSubtitle: true,
+                          ),
+                          Divider(),
+                          GestClubListTileShimmer(
+                            showLeading: true,
+                            showSubtitle: true,
+                          ),
+                          Divider(),
+                          GestClubListTileShimmer(
+                            showLeading: true,
+                            showSubtitle: true,
+                          ),
+                        ],
+                      ),
+                    );
                   }
 
                   if (state is ErrorPaymentsState) {

@@ -121,7 +121,9 @@ class _CreatePaymentPageState extends State<CreatePaymentPage> {
                                 value: user,
                                 child: Text(
                                   user?.name ?? user?.email ?? '',
-                                  style: GestClubTypography.body,
+                                  style: GestClubTypography.body.copyWith(
+                                    fontWeight: GestClubFontWeights.normal,
+                                  ),
                                 ),
                               );
                             }).toList(),
@@ -197,9 +199,10 @@ class _CreatePaymentPageState extends State<CreatePaymentPage> {
                           return DropdownMenuItem(
                             value: status,
                             child: Text(
-                              status
-                                  .text, // se precisar, mapear para tradução também
-                              style: GestClubTypography.body,
+                              status.text,
+                              style: GestClubTypography.body.copyWith(
+                                fontWeight: GestClubFontWeights.normal,
+                              ),
                             ),
                           );
                         }).toList(),

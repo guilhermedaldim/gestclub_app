@@ -196,7 +196,9 @@ class _EditPaymentPageState extends State<EditPaymentPage> {
                             value: status,
                             child: Text(
                               status.text,
-                              style: GestClubTypography.body,
+                              style: GestClubTypography.body.copyWith(
+                                fontWeight: GestClubFontWeights.normal,
+                              ),
                             ),
                           );
                         }).toList(),

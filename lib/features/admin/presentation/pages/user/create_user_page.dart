@@ -123,7 +123,9 @@ class _CreateUserPageState extends State<CreateUserPage> {
                             value: category,
                             child: Text(
                               category.text,
-                              style: GestClubTypography.body,
+                              style: GestClubTypography.body.copyWith(
+                                fontWeight: GestClubFontWeights.normal,
+                              ),
                             ),
                           );
                         }).toList(),
