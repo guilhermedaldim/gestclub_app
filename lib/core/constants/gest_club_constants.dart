@@ -1,9 +1,4 @@
 class GestClubConstants {
-  //DATABASE
-  static const projectUrl = 'https://wvyvqkcbssrjclxscuio.supabase.co';
-  static const projectKey =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2eXZxa2Nic3NyamNseHNjdWlvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTMzODI3NjMsImV4cCI6MjA2ODk1ODc2M30.N6MWwfL-WMA7uR0BxyCEiXg6Ddp5lGBdsNX-yXzdTxE';
-
   //PATHS
   static const pathSplash = '/splash';
   static const pathLogin = '/login';

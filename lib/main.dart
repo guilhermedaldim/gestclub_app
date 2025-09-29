@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
@@ -11,10 +12,14 @@ void main() async {
   //FeatureFlags featureFlags = FeatureFlags.fromFlavor(AppFlavor.flavorType);
 
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env');
   await Supabase.initialize(
-    url: GestClubConstants.projectUrl,
-    anonKey: GestClubConstants.projectKey,
+    url: dotenv.env['SUPABASE_URL']!,
+    anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
   );
+
+  print('SUPABASE_URL: ${dotenv.env['SUPABASE_URL']}');
+
   await DependencyInjection.initialize();
   await GestClubAppDependencyInjection.initialize();
   GestClubAppDeepLinkService().listenAuthChanges();
