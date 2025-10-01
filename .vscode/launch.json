@@ -51,6 +51,19 @@
                 "--dart-define=FLAVOR=dev",
                 "--dart-define=ENVIRONMENT=dev"
             ]
+        },
+        {
+            "name": "GestClub App Prod Release",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_prod.dart",
+            "args": [
+                "--release",
+                "--flavor",
+                "prod",
+                "--dart-define=FLAVOR=prod",
+                "--dart-define=ENVIRONMENT=prod"
+            ]
         }
     ]
 }

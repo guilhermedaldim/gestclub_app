@@ -9,10 +9,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
   const String flavor = String.fromEnvironment('FLAVOR');
-  //FeatureFlags featureFlags = FeatureFlags.fromFlavor(AppFlavor.flavorType);
 
   WidgetsFlutterBinding.ensureInitialized();
-  await dotenv.load(fileName: '.env');
+  await dotenv.load(fileName: flavor == 'dev' ? '.env.dev' : '.env.prod');
   await Supabase.initialize(
     url: dotenv.env[GestClubConstants.url]!,
     anonKey: dotenv.env[GestClubConstants.key]!,

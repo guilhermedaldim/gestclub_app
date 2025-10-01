@@ -46,3 +46,5 @@ app.*.map.json
 
 **/firebase-adminsdk.json
 .env
+.env.prod
+.env.dev
