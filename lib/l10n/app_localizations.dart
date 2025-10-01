@@ -316,6 +316,12 @@ abstract class AppLocalizations {
   /// **'Nenhum jogador encontrado.'**
   String get classificationsEmptyMessage;
 
+  /// No description provided for @classificationsSportEmptyMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum esporte encontrado.'**
+  String get classificationsSportEmptyMessage;
+
   /// No description provided for @paymentsHistoricAppBarTitle.
   ///
   /// In pt, this message translates to:

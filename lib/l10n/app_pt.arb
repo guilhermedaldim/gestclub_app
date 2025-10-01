@@ -36,6 +36,7 @@
   "classificationsLabelAno": "Ano",
   "classificationsLabelClasse": "Classe",
   "classificationsEmptyMessage": "Nenhum jogador encontrado.",
+  "classificationsSportEmptyMessage": "Nenhum esporte encontrado.",
   "paymentsHistoricAppBarTitle": "Histórico de Pagamentos",
   "paymentsAppBarTitle": "Pagamento",
   "adminAppBarTitle": "Painel Administrativo",
