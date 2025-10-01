@@ -1,4 +1,8 @@
 class GestClubConstants {
+  //DATABASE
+  static const url = 'SUPABASE_URL';
+  static const key = 'SUPABASE_ANON_KEY';
+
   //PATHS
   static const pathSplash = '/splash';
   static const pathLogin = '/login';
