@@ -190,7 +190,7 @@ class _EditPaymentPageState extends State<EditPaymentPage> {
                     bloc: _paymentStatusCubit,
                     builder: (context, status) {
                       return DropdownButtonFormField<PaymentStatus>(
-                        value: status,
+                        initialValue: status,
                         items: PaymentStatus.values.map((status) {
                           return DropdownMenuItem(
                             value: status,

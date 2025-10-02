@@ -70,7 +70,7 @@ class _SpacesListPageState extends State<SpacesListPage> {
               padding: const EdgeInsets.symmetric(
                 vertical: GestClubSizes.sixteen,
               ),
-              separatorBuilder: (_, __) => const Divider(),
+              separatorBuilder: (_, _) => const Divider(),
               itemBuilder: (context, index) {
                 final space = spaces[index];
                 return GestClubListTile(

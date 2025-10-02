@@ -68,9 +68,7 @@ class _UsersListPageState extends State<UsersListPage> {
               padding: const EdgeInsets.symmetric(
                 vertical: GestClubSizes.sixteen,
               ),
-              separatorBuilder: (_, __) {
-                return const Divider();
-              },
+              separatorBuilder: (_, _) => const Divider(),
               itemBuilder: (context, index) {
                 final user = state.users[index];
                 return GestClubListTile(

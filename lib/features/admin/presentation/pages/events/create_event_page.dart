@@ -143,7 +143,7 @@ class _CreateEventPageState extends State<CreateEventPage> {
                           bloc: _eventTypeCubit,
                           builder: (context, selectedType) {
                             return DropdownButtonFormField<EventType>(
-                              value: selectedType,
+                              initialValue: selectedType,
                               decoration: InputDecoration(
                                 labelText: AppLocalizations.of(
                                   context,

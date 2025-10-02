@@ -115,7 +115,7 @@ class _CreatePaymentPageState extends State<CreatePaymentPage> {
                               : <UserEntity>[];
 
                           return DropdownButtonFormField<UserEntity>(
-                            value: selectedUser,
+                            initialValue: selectedUser,
                             items: users.map((user) {
                               return DropdownMenuItem<UserEntity>(
                                 value: user,
@@ -194,7 +194,7 @@ class _CreatePaymentPageState extends State<CreatePaymentPage> {
                   BlocBuilder<PaymentStatusCubit, PaymentStatus>(
                     builder: (context, status) {
                       return DropdownButtonFormField<PaymentStatus>(
-                        value: status,
+                        initialValue: status,
                         items: PaymentStatus.values.map((status) {
                           return DropdownMenuItem(
                             value: status,

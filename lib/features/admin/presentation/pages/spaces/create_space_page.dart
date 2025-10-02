@@ -152,7 +152,7 @@ class _CreateSpacePageState extends State<CreateSpacePage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 DropdownButtonFormField<SpaceType>(
-                                  value: selectedType,
+                                  initialValue: selectedType,
                                   decoration: InputDecoration(
                                     labelText: AppLocalizations.of(
                                       context,

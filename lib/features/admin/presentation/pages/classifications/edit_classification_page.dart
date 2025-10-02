@@ -179,7 +179,7 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
                           shrinkWrap: true,
                           physics: NeverScrollableScrollPhysics(),
                           itemCount: sports.length,
-                          separatorBuilder: (_, __) => Divider(),
+                          separatorBuilder: (_, _) => Divider(),
                           itemBuilder: (context, index) {
                             final sport = sports[index];
                             return ListTile(
@@ -300,7 +300,7 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
                           shrinkWrap: true,
                           physics: NeverScrollableScrollPhysics(),
                           itemCount: classes.length,
-                          separatorBuilder: (_, __) => Divider(),
+                          separatorBuilder: (_, _) => Divider(),
                           itemBuilder: (context, index) {
                             final classe = classes[index];
                             return ListTile(
@@ -455,7 +455,7 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
       itemCount: players.length,
-      separatorBuilder: (_, __) => Divider(),
+      separatorBuilder: (_, _) => Divider(),
       itemBuilder: (context, index) {
         final player = players[index];
         return GestClubListTile(
@@ -886,14 +886,11 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
                 spacing: GestClubSizes.sixteen,
                 children: [
                   Flexible(
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: GestClubOutlinedButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        text: AppLocalizations.of(
-                          context,
-                        )!.adminEditarClassificacoesButtonCancelar,
-                      ),
+                    child: GestClubOutlinedButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      text: AppLocalizations.of(
+                        context,
+                      )!.adminEditarClassificacoesButtonCancelar,
                     ),
                   ),
                   BlocBuilder<ClassificationsBloc, ClassificationsState>(

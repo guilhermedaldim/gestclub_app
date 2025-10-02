@@ -134,10 +134,6 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
               );
             });
 
-            _classificationsBloc.add(
-              GetClassesByClubIdEvent(clubId: widget.user.clubId ?? ''),
-            );
-
             if (_sportCubit.state?.category == 'tenis') {
               _classificationsBloc.add(
                 GetTennisClassesEvent(sportId: _sportCubit.state?.id ?? ''),
@@ -231,7 +227,7 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                           bloc: _sportCubit,
                           builder: (context, selectedSport) {
                             return DropdownButtonFormField<SportEntity>(
-                              value: selectedSport,
+                              initialValue: selectedSport,
                               isExpanded: true,
                               icon: isLoadingSports
                                   ? const SizedBox(
@@ -318,7 +314,7 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                               children: [
                                 Expanded(
                                   child: DropdownButtonFormField<ClassEntity>(
-                                    value: selectedClass,
+                                    initialValue: selectedClass,
                                     isExpanded: true,
                                     icon: isLoadingClasses
                                         ? const SizedBox(
@@ -583,28 +579,21 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
     if (_formKeyModal.currentState!.validate()) {
       context.pop();
 
-      if (_sportCubit.state?.id == null) {
-        // Esporte ainda não existe -> cria primeiro
-        _classificationsBloc.add(
-          CreateSportEvent(
-            sport: SportEntity(
-              name: _sportCubit.state?.name ?? '',
-              clubId: widget.user.clubId ?? '',
-              category: _sportCubit.state?.category ?? '',
-            ),
+      _classificationsBloc.add(
+        CreateClassEvent(
+          classe: ClassEntity(
+            name: inputModalController.text.trim(),
+            sportId: _sportCubit.state?.id,
+            clubId: widget.user.clubId ?? '',
           ),
-        );
-      } else {
-        _classificationsBloc.add(
-          CreateClassEvent(
-            classe: ClassEntity(
-              name: inputModalController.text.trim(),
-              sportId: _sportCubit.state?.id ?? '',
-              clubId: widget.user.clubId ?? '',
-            ),
+          sport: SportEntity(
+            id: _sportCubit.state?.id,
+            name: _sportCubit.state?.name ?? '',
+            clubId: _sportCubit.state?.clubId ?? '',
+            category: _sportCubit.state?.category ?? '',
           ),
-        );
-      }
+        ),
+      );
 
       inputModalController.clear();
     }
