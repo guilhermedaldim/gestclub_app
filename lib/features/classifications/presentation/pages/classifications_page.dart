@@ -135,23 +135,6 @@ class _ClassificationsPageState extends State<ClassificationsPage>
         child: BlocBuilder<SportsCubit, List<SportEntity>>(
           bloc: _sportsCubit,
           builder: (context, sports) {
-            if (sports.isEmpty) {
-              return Column(
-                children: [
-                  const GestClubClassificationHeaderShimmer(),
-                  Expanded(
-                    child: ListView.separated(
-                      itemCount: 3,
-                      separatorBuilder: (context, index) =>
-                          const Divider(height: 1),
-                      itemBuilder: (_, index) =>
-                          const GestClubClassificationTileShimmer(),
-                    ),
-                  ),
-                ],
-              );
-            }
-
             final orderedSports = [...sports];
             orderedSports.sort((a, b) {
               if (a.category == 'tenis') return -1;
@@ -172,34 +155,48 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                     icon: const Icon(Icons.arrow_back),
                     onPressed: () => context.go(GestClubConstants.pathHome),
                   ),
-                  bottom: TabBar(
-                    tabs: orderedSports.map((s) {
-                      if (s.category == 'tenis') {
-                        return Tab(
-                          text: AppLocalizations.of(
-                            context,
-                          )!.classificationsTabTenis,
-                        );
-                      } else {
-                        return Tab(
-                          text: AppLocalizations.of(
-                            context,
-                          )!.classificationsTabBeachTennis,
-                        );
-                      }
-                    }).toList(),
-                    onTap: _onTabPressed,
-                  ),
+                  bottom: sports.isEmpty
+                      ? null
+                      : TabBar(
+                          tabs: orderedSports.map((s) {
+                            if (s.category == 'tenis') {
+                              return Tab(
+                                text: AppLocalizations.of(
+                                  context,
+                                )!
+                                    .classificationsTabTenis,
+                              );
+                            } else {
+                              return Tab(
+                                text: AppLocalizations.of(
+                                  context,
+                                )!
+                                    .classificationsTabBeachTennis,
+                              );
+                            }
+                          }).toList(),
+                          onTap: _onTabPressed,
+                        ),
                 ),
-                body: TabBarView(
-                  children: orderedSports.map((s) {
-                    if (s.category == 'tenis') {
-                      return _buildTennisTab;
-                    } else {
-                      return _buildBeachTennisTab;
-                    }
-                  }).toList(),
-                ),
+                body: sports.isEmpty
+                    ? Center(
+                        child: Text(
+                          AppLocalizations.of(
+                            context,
+                          )!
+                              .classificationsSportEmptyMessage,
+                          style: GestClubTypography.body,
+                        ),
+                      )
+                    : TabBarView(
+                        children: orderedSports.map((s) {
+                          if (s.category == 'tenis') {
+                            return _buildTennisTab;
+                          } else {
+                            return _buildBeachTennisTab;
+                          }
+                        }).toList(),
+                      ),
               ),
             );
           },
@@ -243,7 +240,8 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(
                     context,
-                  )!.classificationsLabelClasse,
+                  )!
+                      .classificationsLabelClasse,
                   labelStyle: GestClubTypography.paragraph,
                 ),
               );
@@ -334,7 +332,8 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(
                     context,
-                  )!.classificationsLabelClasse,
+                  )!
+                      .classificationsLabelClasse,
                   labelStyle: GestClubTypography.paragraph,
                 ),
               );

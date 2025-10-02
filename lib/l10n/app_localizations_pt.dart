@@ -123,6 +123,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get classificationsEmptyMessage => 'Nenhum jogador encontrado.';
 
   @override
+  String get classificationsSportEmptyMessage => 'Nenhum esporte encontrado.';
+
+  @override
   String get paymentsHistoricAppBarTitle => 'Histórico de Pagamentos';
 
   @override
