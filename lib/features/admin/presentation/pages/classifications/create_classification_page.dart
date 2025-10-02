@@ -102,7 +102,19 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
             // Aqui você já tem o SportEntity com ID
             final newSport = state.sport;
 
-            // Atualiza o SportCubit com o esporte recém criado
+            // Pega a lista atual de esportes do cubit
+            final currentSports = List<SportEntity>.from(_sportCubit.sports);
+
+            // Remove qualquer esporte que já tenha a mesma category
+            currentSports.removeWhere((s) => s.category == newSport.category);
+
+            // Adiciona o novo esporte
+            currentSports.add(newSport);
+
+            // Atualiza o cubit com a lista nova
+            _sportCubit.setSports(currentSports);
+
+            // Por fim, seleciona o esporte recém criado
             _sportCubit.select(newSport);
 
             _classificationsBloc.add(
