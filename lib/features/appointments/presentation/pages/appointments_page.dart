@@ -104,9 +104,8 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                     padding: const EdgeInsets.all(GestClubSizes.sixteen),
                     child: ListView.separated(
                       itemCount: state.spaces.length,
-                      separatorBuilder: (_, __) {
-                        return const SizedBox(height: GestClubSizes.eight);
-                      },
+                      separatorBuilder: (_, _) =>
+                          const SizedBox(height: GestClubSizes.eight),
                       itemBuilder: (context, index) {
                         final space = state.spaces[index];
                         return GestClubCard(
@@ -162,9 +161,8 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                     padding: const EdgeInsets.all(GestClubSizes.sixteen),
                     child: ListView.separated(
                       itemCount: state.appointments.length,
-                      separatorBuilder: (_, __) {
-                        return const SizedBox(height: GestClubSizes.eight);
-                      },
+                      separatorBuilder: (_, _) =>
+                          const SizedBox(height: GestClubSizes.eight),
                       itemBuilder: (context, index) {
                         final appointment = state.appointments[index];
 

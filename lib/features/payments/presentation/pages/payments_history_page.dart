@@ -75,9 +75,8 @@ class _PaymentsHistoryPageState extends State<PaymentsHistoryPage> {
               return ListView.separated(
                 padding: const EdgeInsets.all(GestClubSizes.sixteen),
                 itemCount: state.payments.length,
-                separatorBuilder: (_, __) {
-                  return const SizedBox(height: GestClubSizes.eight);
-                },
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: GestClubSizes.eight),
                 itemBuilder: (context, index) {
                   final PaymentEntity payment = state.payments[index];
 

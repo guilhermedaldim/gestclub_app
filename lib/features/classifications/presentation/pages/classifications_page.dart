@@ -163,15 +163,13 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                               return Tab(
                                 text: AppLocalizations.of(
                                   context,
-                                )!
-                                    .classificationsTabTenis,
+                                )!.classificationsTabTenis,
                               );
                             } else {
                               return Tab(
                                 text: AppLocalizations.of(
                                   context,
-                                )!
-                                    .classificationsTabBeachTennis,
+                                )!.classificationsTabBeachTennis,
                               );
                             }
                           }).toList(),
@@ -183,8 +181,7 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                         child: Text(
                           AppLocalizations.of(
                             context,
-                          )!
-                              .classificationsSportEmptyMessage,
+                          )!.classificationsSportEmptyMessage,
                           style: GestClubTypography.body,
                         ),
                       )
@@ -214,7 +211,7 @@ class _ClassificationsPageState extends State<ClassificationsPage>
             bloc: _tennisClassCubit,
             builder: (context, state) {
               return DropdownButtonFormField<ClassEntity>(
-                value: state.selectedClass,
+                initialValue: state.selectedClass,
                 onChanged: (value) {
                   if (value != null) {
                     _tennisClassCubit.changeClass(value);
@@ -240,8 +237,7 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(
                     context,
-                  )!
-                      .classificationsLabelClasse,
+                  )!.classificationsLabelClasse,
                   labelStyle: GestClubTypography.paragraph,
                 ),
               );
@@ -306,7 +302,7 @@ class _ClassificationsPageState extends State<ClassificationsPage>
             bloc: _beachTennisCubit,
             builder: (context, state) {
               return DropdownButtonFormField<ClassEntity>(
-                value: state.selectedClass,
+                initialValue: state.selectedClass,
                 onChanged: (value) {
                   if (value != null) {
                     _beachTennisCubit.changeClass(value);
@@ -332,8 +328,7 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                 decoration: InputDecoration(
                   labelText: AppLocalizations.of(
                     context,
-                  )!
-                      .classificationsLabelClasse,
+                  )!.classificationsLabelClasse,
                   labelStyle: GestClubTypography.paragraph,
                 ),
               );

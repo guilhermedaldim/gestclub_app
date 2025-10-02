@@ -65,7 +65,7 @@ class _PaymentsListPageState extends State<PaymentsListPage> {
                           : <UserEntity>[];
 
                       return DropdownButtonFormField<UserEntity>(
-                        value: selectedUser,
+                        initialValue: selectedUser,
                         items: users.map((user) {
                           return DropdownMenuItem<UserEntity>(
                             value: user,
@@ -168,7 +168,7 @@ class _PaymentsListPageState extends State<PaymentsListPage> {
 
                     return ListView.separated(
                       itemCount: state.payments.length,
-                      separatorBuilder: (_, __) => const Divider(),
+                      separatorBuilder: (_, _) => const Divider(),
                       itemBuilder: (context, index) {
                         final payment = state.payments[index];
                         return GestClubListTile(

@@ -294,7 +294,7 @@ class _EditSpacePageState extends State<EditSpacePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             DropdownButtonFormField<SpaceType>(
-              value: selectedType,
+              initialValue: selectedType,
               decoration: InputDecoration(
                 labelText: AppLocalizations.of(
                   context,

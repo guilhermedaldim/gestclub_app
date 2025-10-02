@@ -117,7 +117,7 @@ class _CreateUserPageState extends State<CreateUserPage> {
                   BlocBuilder<UserCategoryCubit, CategoryType?>(
                     builder: (context, selectedCategory) {
                       return DropdownButtonFormField<CategoryType>(
-                        value: selectedCategory,
+                        initialValue: selectedCategory,
                         items: CategoryType.values.map((category) {
                           return DropdownMenuItem<CategoryType>(
                             value: category,
