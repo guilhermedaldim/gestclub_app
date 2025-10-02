@@ -65,12 +65,12 @@ android {
     productFlavors {
         create("dev") {
             dimension = "default"
-            resValue(type = "string", name = "app_name", value = "GestClub App Dev")
+            resValue(type = "string", name = "app_name", value = "GestClub Dev")
         }
 
         create("prod") {
             dimension = "default"
-            resValue(type = "string", name = "app_name", value = "GestClub App")
+            resValue(type = "string", name = "app_name", value = "GestClub")
         }
     }
 }
