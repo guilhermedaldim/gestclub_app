@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gestclub_app/core/extension/gestclub_app_validators.dart';
@@ -73,6 +74,34 @@ class _LoginPageState extends State<LoginPage> {
             forgetPasswordButton: GestClubTextButton(
               text: AppLocalizations.of(context)!.loginForgetPasswordText,
               onPressed: forgotPassword,
+            ),
+            textLink: RichText(
+              text: TextSpan(
+                style: GestClubTypography.body.copyWith(
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? GestClubColors.textLighter
+                      : GestClubColors.textDarker,
+                ),
+                children: [
+                  TextSpan(
+                    text: AppLocalizations.of(context)!.loginNaoPossuiConta,
+                  ),
+                  TextSpan(
+                    text: AppLocalizations.of(context)!.loginCliqueAqui,
+                    style: GestClubTypography.body.copyWith(
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? GestClubColors.secondary
+                          : GestClubColors.primary,
+                      fontWeight: GestClubFontWeights.medium,
+                    ),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () => GestClubAppOpenlinkService.openLink(
+                        context,
+                        GestClubConstants.gestClubUrl,
+                      ),
+                  ),
+                ],
+              ),
             ),
             button: GestClubElevatedButton(
               text: AppLocalizations.of(context)!.loginEnterButton,

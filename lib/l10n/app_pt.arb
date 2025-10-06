@@ -7,6 +7,8 @@
   "loginEmailValidatorEmailInvalido": "E-mail inválido",
   "loginPasswordValidatorInformeSenha": "Informe sua senha",
   "loginEmailForgetPasswordEmailSuccess": "E-mail enviado com sucesso!",
+  "loginNaoPossuiConta": "Não possui conta? ",
+  "loginCliqueAqui":"Clique aqui.",
   "resetPassowordAppBarTitle": "Redefinir Senha",
   "resetPassowordSuccessMessage": "Senha alterada com sucesso.",
   "resetPassowordNewPasswordInput": "Nova senha",

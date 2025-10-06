@@ -34,6 +34,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'E-mail enviado com sucesso!';
 
   @override
+  String get loginNaoPossuiConta => 'Não possui conta? ';
+
+  @override
+  String get loginCliqueAqui => 'Clique aqui.';
+
+  @override
   String get resetPassowordAppBarTitle => 'Redefinir Senha';
 
   @override

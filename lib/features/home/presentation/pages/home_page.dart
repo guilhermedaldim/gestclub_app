@@ -4,7 +4,6 @@ import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -244,7 +243,11 @@ class _HomePageState extends State<HomePage> {
                             imageUrl: event.image,
                             date: event.date?.formatDate(),
                             isEvent: true,
-                            onPressed: () => openLink(event.url),
+                            onPressed: () =>
+                                GestClubAppOpenlinkService.openLink(
+                                  context,
+                                  event.url,
+                                ),
                           );
                         }).toList(),
                       ),
@@ -259,23 +262,5 @@ class _HomePageState extends State<HomePage> {
         },
       ),
     );
-  }
-
-  Future<void> openLink(String? url) async {
-    if (url == null || url.isEmpty) return;
-
-    final uri = Uri.parse(url);
-
-    try {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (e) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        showGestClubSnackBar(
-          context: context,
-          message: AppLocalizations.of(context)!.homeOpenLinkEventError,
-          backgroundColor: GestClubColors.red,
-        );
-      });
-    }
   }
 }

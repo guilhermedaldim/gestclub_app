@@ -142,6 +142,18 @@ abstract class AppLocalizations {
   /// **'E-mail enviado com sucesso!'**
   String get loginEmailForgetPasswordEmailSuccess;
 
+  /// No description provided for @loginNaoPossuiConta.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não possui conta? '**
+  String get loginNaoPossuiConta;
+
+  /// No description provided for @loginCliqueAqui.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clique aqui.'**
+  String get loginCliqueAqui;
+
   /// No description provided for @resetPassowordAppBarTitle.
   ///
   /// In pt, this message translates to:
