@@ -3,6 +3,9 @@ class GestClubConstants {
   static const url = 'SUPABASE_URL';
   static const key = 'SUPABASE_ANON_KEY';
 
+  //LINKS
+  static const gestClubUrl = 'https://gestclub.com.br';
+
   //PATHS
   static const pathSplash = '/splash';
   static const pathLogin = '/login';
