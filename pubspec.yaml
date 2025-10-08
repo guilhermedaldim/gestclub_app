@@ -1,7 +1,7 @@
 name: gestclub_app
 description: "GestClub App - Gerenciador Inteligente de clubes."
 publish_to: 'none'
-version: 0.1.0
+version: 1.0.0
 resolution: workspace
 
 environment:
@@ -14,10 +14,14 @@ dependencies:
     sdk: flutter
 
   gestclub_core:
-    path: ../gestclub_core
+    git: 
+      url: https://github.com/guilhermedaldim/gestclub_core
+      ref: v1.0.0
 
   gestclub_design_system:
-    path: ../gestclub_design_system
+    git:
+      url: https://github.com/guilhermedaldim/gestclub_design_system.git
+      ref: v1.0.0
 
   bloc: ^9.0.0
   brasil_fields: ^1.18.0
