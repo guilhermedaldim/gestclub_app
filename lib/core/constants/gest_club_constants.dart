@@ -5,6 +5,7 @@ class GestClubConstants {
 
   //LINKS
   static const gestClubUrl = 'https://gestclub.com.br';
+  static const gestClubUrlDev = 'https://gestclub-website.vercel.app/';
 
   //PATHS
   static const pathSplash = '/splash';

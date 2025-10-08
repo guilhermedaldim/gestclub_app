@@ -38,6 +38,8 @@ class _LoginPageState extends State<LoginPage> {
       builder: (context, state) {
         handleAuthState(state);
 
+        const String flavor = String.fromEnvironment('FLAVOR');
+
         return Form(
           key: _formKey,
           child: AuthBasePage(
@@ -97,7 +99,9 @@ class _LoginPageState extends State<LoginPage> {
                     recognizer: TapGestureRecognizer()
                       ..onTap = () => GestClubAppOpenlinkService.openLink(
                         context,
-                        GestClubConstants.gestClubUrl,
+                        flavor == 'dev'
+                            ? GestClubConstants.gestClubUrlDev
+                            : GestClubConstants.gestClubUrl,
                       ),
                   ),
                 ],

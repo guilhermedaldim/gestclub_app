@@ -45,7 +45,7 @@ void main() async {
           ),
         ],
         child: MaterialApp.router(
-          title: 'GestClub $flavor',
+          title: 'GestClub',
           theme: GestClubTheme.light,
           darkTheme: GestClubTheme.dark,
           routerConfig: AppRouter.routes,
