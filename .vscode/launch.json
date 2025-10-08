@@ -8,7 +8,7 @@
             "name": "GestClub App Dev",
             "request": "launch",
             "type": "dart",
-            "program": "lib/main_dev.dart",
+            "program": "lib/main.dart",
             "args": [
                 "--flavor",
                 "dev",
@@ -20,7 +20,7 @@
             "name": "GestClub App Prod",
             "request": "launch",
             "type": "dart",
-            "program": "lib/main_prod.dart",
+            "program": "lib/main.dart",
             "args": [
                 "--flavor",
                 "prod",
@@ -32,18 +32,37 @@
             "name": "GestClub App Dev Web",
             "request": "launch",
             "type": "dart",
-            "program": "lib/main_dev.dart",
+            "program": "lib/main.dart",
             "args": [
                 "-d",
                 "chrome",
                 "--web-experimental-hot-reload",
+                "--flavor",
+                "dev",
+                "--dart-define=FLAVOR=dev",
+                "--dart-define=ENVIRONMENT=dev"
+            ]
+        },
+        {
+            "name": "GestClub App Prod Web",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "args": [
+                "-d",
+                "chrome",
+                "--web-experimental-hot-reload",
+                "--flavor",
+                "prod",
+                "--dart-define=FLAVOR=prod",
+                "--dart-define=ENVIRONMENT=prod"
             ]
         },
         {
             "name": "GestClub App Dev Release",
             "request": "launch",
             "type": "dart",
-            "program": "lib/main_dev.dart",
+            "program": "lib/main.dart",
             "args": [
                 "--release",
                 "--flavor",
@@ -56,7 +75,7 @@
             "name": "GestClub App Prod Release",
             "request": "launch",
             "type": "dart",
-            "program": "lib/main_prod.dart",
+            "program": "lib/main.dart",
             "args": [
                 "--release",
                 "--flavor",
