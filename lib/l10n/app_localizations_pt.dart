@@ -61,19 +61,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homeAppBarTitle => 'GestClub';
 
   @override
-  String get homeDrawerClassificacoes => 'Classificações';
+  String get homeItemHome => 'Home';
 
   @override
-  String get homeDrawerAgendamentos => 'Agendamentos';
+  String get homeItemClassificacoes => 'Classificações';
 
   @override
-  String get homeDrawerEventos => 'Eventos';
+  String get homeItemAgendamentos => 'Agendamentos';
 
   @override
-  String get homeDrawerPagamentos => 'Pagamentos';
+  String get homeItemEventos => 'Eventos';
 
   @override
-  String get homeDrawerSair => 'Sair';
+  String get homeItemPagamentos => 'Pagamentos';
+
+  @override
+  String get homeItemAdministracao => 'Administração';
 
   @override
   String get homeOpenLinkEventError =>
@@ -109,6 +112,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get appointmentsBookAgendadoComSucesso =>
       'Agendamento realizado com sucesso para o dia: ';
+
+  @override
+  String get appointmentsProximosAgendamentos => 'Próximos agendamentos';
+
+  @override
+  String get appointmentsAgendamentosPassados => 'Agendamentos passados';
+
+  @override
+  String get appointmentsNenhumAgendamentoEncontrado =>
+      'Nenhum agendamento encontrado.';
 
   @override
   String get classificationsAppBarTitle => 'Classificações';

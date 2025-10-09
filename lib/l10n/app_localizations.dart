@@ -196,35 +196,41 @@ abstract class AppLocalizations {
   /// **'GestClub'**
   String get homeAppBarTitle;
 
-  /// No description provided for @homeDrawerClassificacoes.
+  /// No description provided for @homeItemHome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Home'**
+  String get homeItemHome;
+
+  /// No description provided for @homeItemClassificacoes.
   ///
   /// In pt, this message translates to:
   /// **'Classificações'**
-  String get homeDrawerClassificacoes;
+  String get homeItemClassificacoes;
 
-  /// No description provided for @homeDrawerAgendamentos.
+  /// No description provided for @homeItemAgendamentos.
   ///
   /// In pt, this message translates to:
   /// **'Agendamentos'**
-  String get homeDrawerAgendamentos;
+  String get homeItemAgendamentos;
 
-  /// No description provided for @homeDrawerEventos.
+  /// No description provided for @homeItemEventos.
   ///
   /// In pt, this message translates to:
   /// **'Eventos'**
-  String get homeDrawerEventos;
+  String get homeItemEventos;
 
-  /// No description provided for @homeDrawerPagamentos.
+  /// No description provided for @homeItemPagamentos.
   ///
   /// In pt, this message translates to:
   /// **'Pagamentos'**
-  String get homeDrawerPagamentos;
+  String get homeItemPagamentos;
 
-  /// No description provided for @homeDrawerSair.
+  /// No description provided for @homeItemAdministracao.
   ///
   /// In pt, this message translates to:
-  /// **'Sair'**
-  String get homeDrawerSair;
+  /// **'Administração'**
+  String get homeItemAdministracao;
 
   /// No description provided for @homeOpenLinkEventError.
   ///
@@ -291,6 +297,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Agendamento realizado com sucesso para o dia: '**
   String get appointmentsBookAgendadoComSucesso;
+
+  /// No description provided for @appointmentsProximosAgendamentos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximos agendamentos'**
+  String get appointmentsProximosAgendamentos;
+
+  /// No description provided for @appointmentsAgendamentosPassados.
+  ///
+  /// In pt, this message translates to:
+  /// **'Agendamentos passados'**
+  String get appointmentsAgendamentosPassados;
+
+  /// No description provided for @appointmentsNenhumAgendamentoEncontrado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum agendamento encontrado.'**
+  String get appointmentsNenhumAgendamentoEncontrado;
 
   /// No description provided for @classificationsAppBarTitle.
   ///
