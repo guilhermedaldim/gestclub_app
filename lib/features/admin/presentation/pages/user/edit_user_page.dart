@@ -132,38 +132,13 @@ class _EditUserPageState extends State<EditUserPage> {
               onPressed: () async {
                 final confirm = await showDialog<bool>(
                   context: context,
-                  builder: (_) => AlertDialog(
-                    backgroundColor: Theme.of(
+                  builder: (_) => GestClubDeleteDialog(
+                    title: AppLocalizations.of(
                       context,
-                    ).colorScheme.primaryContainer,
-                    title: Text(
-                      AppLocalizations.of(
-                        context,
-                      )!.adminEditarUsuarioDeleteTitle,
-                      style: GestClubTypography.headingMedium,
-                    ),
-                    content: Text(
-                      AppLocalizations.of(
-                        context,
-                      )!.adminEditarUsuarioDeleteText,
-                      style: GestClubTypography.body,
-                    ),
-                    actionsPadding: EdgeInsets.all(GestClubSizes.sixteen),
-                    actionsOverflowButtonSpacing: GestClubSizes.eight,
-                    actions: [
-                      GestClubElevatedButton(
-                        onPressed: () => Navigator.pop(context, false),
-                        text: AppLocalizations.of(
-                          context,
-                        )!.adminEditarUsuarioDeleteCancel,
-                      ),
-                      GestClubElevatedButton.red(
-                        onPressed: () => Navigator.pop(context, true),
-                        text: AppLocalizations.of(
-                          context,
-                        )!.adminEditarUsuarioDeleteConfirm,
-                      ),
-                    ],
+                    )!.adminEditarUsuarioDeleteTitle,
+                    content: AppLocalizations.of(
+                      context,
+                    )!.adminEditarUsuarioDeleteText,
                   ),
                 );
 
