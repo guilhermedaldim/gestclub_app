@@ -17,7 +17,6 @@ class AppointmentsPage extends StatefulWidget {
 class _AppointmentsPageState extends State<AppointmentsPage>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
-
   late final SpacesBloc _spacesBloc;
   late final AppointmentsBloc _appointmentsBloc;
 
@@ -49,10 +48,6 @@ class _AppointmentsPageState extends State<AppointmentsPage>
             AppLocalizations.of(context)!.appointmentsAppBarTitle,
             style: GestClubTypography.body,
           ),
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back),
-            onPressed: () => context.go(GestClubConstants.pathHome),
-          ),
           centerTitle: true,
           bottom: TabBar(
             controller: _tabController,
@@ -74,6 +69,7 @@ class _AppointmentsPageState extends State<AppointmentsPage>
         body: TabBarView(
           controller: _tabController,
           children: [
+            /// --- ABA 1: Agendar horário ---
             BlocBuilder<SpacesBloc, SpacesState>(
               bloc: _spacesBloc,
               builder: (context, state) {
@@ -131,6 +127,8 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                 return const SizedBox.shrink();
               },
             ),
+
+            /// --- ABA 2: Meus Agendamentos ---
             BlocBuilder<AppointmentsBloc, AppointmentsState>(
               bloc: _appointmentsBloc,
               builder: (context, state) {
@@ -141,7 +139,10 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                       child: Column(
                         spacing: GestClubSizes.eight,
                         children: const [
+                          SizedBox(height: GestClubSizes.sixteen),
                           GestClubAppointmentCardShimmer(),
+                          GestClubAppointmentCardShimmer(),
+                          SizedBox(height: GestClubSizes.sixteen),
                           GestClubAppointmentCardShimmer(),
                           GestClubAppointmentCardShimmer(),
                         ],
@@ -157,22 +158,78 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                 }
 
                 if (state is SuccessAppointmentsState) {
+                  final now = DateTime.now();
+
+                  final upcomingAppointments =
+                      state.appointments
+                          .where((a) => a.date != null && a.date!.isAfter(now))
+                          .toList()
+                        ..sort((a, b) => a.date!.compareTo(b.date!));
+
+                  final pastAppointments =
+                      state.appointments
+                          .where((a) => a.date != null && a.date!.isBefore(now))
+                          .toList()
+                        ..sort((a, b) => b.date!.compareTo(a.date!));
+
                   return Padding(
                     padding: const EdgeInsets.all(GestClubSizes.sixteen),
-                    child: ListView.separated(
-                      itemCount: state.appointments.length,
-                      separatorBuilder: (_, _) =>
-                          const SizedBox(height: GestClubSizes.eight),
-                      itemBuilder: (context, index) {
-                        final appointment = state.appointments[index];
-
-                        return GestClubAppointmentCard(
-                          spaceName: appointment.space.name,
-                          userName: appointment.user.name!,
-                          date:
-                              '${AppLocalizations.of(context)!.appointmentsCardData} ${appointment.date?.formatFullDateTime()}.',
-                        );
-                      },
+                    child: ListView(
+                      children: [
+                        if (upcomingAppointments.isNotEmpty) ...[
+                          Text(
+                            'Próximos agendamentos',
+                            style: GestClubTypography.headingMedium,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: GestClubSizes.sixteen),
+                          ...upcomingAppointments.map(
+                            (appointment) => Padding(
+                              padding: const EdgeInsets.only(
+                                bottom: GestClubSizes.eight,
+                              ),
+                              child: GestClubAppointmentCard(
+                                spaceName: appointment.space.name,
+                                userName: appointment.user.name!,
+                                date:
+                                    '${AppLocalizations.of(context)!.appointmentsCardData} ${appointment.date?.formatFullDateTime()}.',
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: GestClubSizes.sixteen),
+                          Divider(),
+                        ],
+                        if (pastAppointments.isNotEmpty) ...[
+                          SizedBox(height: GestClubSizes.eight),
+                          Text(
+                            'Agendamentos passados',
+                            style: GestClubTypography.headingMedium,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: GestClubSizes.sixteen),
+                          ...pastAppointments.map(
+                            (appointment) => Padding(
+                              padding: const EdgeInsets.only(
+                                bottom: GestClubSizes.eight,
+                              ),
+                              child: GestClubAppointmentCard(
+                                spaceName: appointment.space.name,
+                                userName: appointment.user.name!,
+                                date:
+                                    '${AppLocalizations.of(context)!.appointmentsCardData} ${appointment.date?.formatFullDateTime()}.',
+                              ),
+                            ),
+                          ),
+                        ],
+                        if (upcomingAppointments.isEmpty &&
+                            pastAppointments.isEmpty)
+                          Center(
+                            child: Text(
+                              'Nenhum agendamento encontrado.',
+                              style: GestClubTypography.body,
+                            ),
+                          ),
+                      ],
                     ),
                   );
                 }
