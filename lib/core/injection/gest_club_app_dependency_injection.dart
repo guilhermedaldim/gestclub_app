@@ -15,6 +15,14 @@ class GestClubAppDependencyInjection {
       () => ConfirmPasswordVisibilityCubit(),
     );
 
+    // Home Navigation Cubit
+    getIt.registerLazySingleton<HomeNavigationCubit>(
+      () => HomeNavigationCubit(),
+    );
+
+    // Home Club Cubit
+    getIt.registerLazySingleton<HomeClubCubit>(() => HomeClubCubit());
+
     // Appointment Calendar
     getIt.registerLazySingleton<CalendarCubit>(() => CalendarCubit());
 

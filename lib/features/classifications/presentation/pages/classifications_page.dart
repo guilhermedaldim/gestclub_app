@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
-import 'package:go_router/go_router.dart';
 
 class ClassificationsPage extends StatefulWidget {
   final UserEntity user;
@@ -151,10 +150,6 @@ class _ClassificationsPageState extends State<ClassificationsPage>
                     style: GestClubTypography.body,
                   ),
                   centerTitle: true,
-                  leading: IconButton(
-                    icon: const Icon(Icons.arrow_back),
-                    onPressed: () => context.go(GestClubConstants.pathHome),
-                  ),
                   bottom: sports.isEmpty
                       ? null
                       : TabBar(

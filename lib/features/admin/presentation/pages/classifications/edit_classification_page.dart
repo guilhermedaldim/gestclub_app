@@ -502,7 +502,7 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
   void _deleteSport(SportEntity sport) async {
     final confirm = await showDialog<bool>(
       context: context,
-      builder: (_) => deleteDialog(
+      builder: (_) => GestClubDeleteDialog(
         title: AppLocalizations.of(
           context,
         )!.adminEditarClassificacoesSportsDeleteTitle,
@@ -549,7 +549,7 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
   void _deleteClass(ClassEntity classe) async {
     final confirm = await showDialog<bool>(
       context: context,
-      builder: (_) => deleteDialog(
+      builder: (_) => GestClubDeleteDialog(
         title: AppLocalizations.of(
           context,
         )!.adminEditarClassificacoesClassesDeleteTitle,
@@ -596,7 +596,7 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
   void _deletePlayer(PlayerEntity player) async {
     final confirm = await showDialog<bool>(
       context: context,
-      builder: (_) => deleteDialog(
+      builder: (_) => GestClubDeleteDialog(
         title: AppLocalizations.of(
           context,
         )!.adminEditarClassificacoesPlayersDeleteTitle,
@@ -634,30 +634,6 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
         classId: _classCubit.state?.id ?? '',
         clubId: widget.user.clubId ?? '',
       ),
-    );
-  }
-
-  AlertDialog deleteDialog({required String title, required String content}) {
-    return AlertDialog(
-      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-      title: Text(title, style: GestClubTypography.headingMedium),
-      content: Text(content, style: GestClubTypography.body),
-      actionsPadding: EdgeInsets.all(GestClubSizes.sixteen),
-      actionsOverflowButtonSpacing: GestClubSizes.eight,
-      actions: [
-        GestClubElevatedButton(
-          onPressed: () => Navigator.pop(context, false),
-          text: AppLocalizations.of(
-            context,
-          )!.adminEditarClassificacoesButtonCancelar,
-        ),
-        GestClubElevatedButton.red(
-          onPressed: () => Navigator.pop(context, true),
-          text: AppLocalizations.of(
-            context,
-          )!.adminEditarClassificacoesButtonConfirm,
-        ),
-      ],
     );
   }
 

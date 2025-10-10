@@ -41,10 +41,6 @@ class _PaymentsHistoryPageState extends State<PaymentsHistoryPage> {
             style: GestClubTypography.body,
           ),
           centerTitle: true,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back),
-            onPressed: () => context.go(GestClubConstants.pathHome),
-          ),
         ),
         body: BlocBuilder<PaymentsBloc, PaymentsState>(
           bloc: _paymentsBloc,

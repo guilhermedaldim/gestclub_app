@@ -139,38 +139,13 @@ class _EditSpacePageState extends State<EditSpacePage> {
                     onPressed: () async {
                       final confirm = await showDialog<bool>(
                         context: context,
-                        builder: (_) => AlertDialog(
-                          backgroundColor: Theme.of(
+                        builder: (_) => GestClubDeleteDialog(
+                          title: AppLocalizations.of(
                             context,
-                          ).colorScheme.primaryContainer,
-                          title: Text(
-                            AppLocalizations.of(
-                              context,
-                            )!.adminEditarEspacoDeleteTitle,
-                            style: GestClubTypography.headingMedium,
-                          ),
-                          content: Text(
-                            AppLocalizations.of(
-                              context,
-                            )!.adminEditarEspacoDeleteText,
-                            style: GestClubTypography.body,
-                          ),
-                          actionsPadding: EdgeInsets.all(GestClubSizes.sixteen),
-                          actionsOverflowButtonSpacing: GestClubSizes.eight,
-                          actions: [
-                            GestClubElevatedButton(
-                              onPressed: () => Navigator.pop(context, false),
-                              text: AppLocalizations.of(
-                                context,
-                              )!.adminEditarEspacoDeleteCancel,
-                            ),
-                            GestClubElevatedButton.red(
-                              onPressed: () => Navigator.pop(context, true),
-                              text: AppLocalizations.of(
-                                context,
-                              )!.adminEditarEspacoDeleteConfirm,
-                            ),
-                          ],
+                          )!.adminEditarEspacoDeleteTitle,
+                          content: AppLocalizations.of(
+                            context,
+                          )!.adminEditarEspacoDeleteText,
                         ),
                       );
 

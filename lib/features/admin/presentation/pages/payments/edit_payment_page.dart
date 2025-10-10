@@ -97,40 +97,13 @@ class _EditPaymentPageState extends State<EditPaymentPage> {
                 onPressed: () async {
                   final confirm = await showDialog<bool>(
                     context: context,
-                    builder: (_) => AlertDialog(
-                      backgroundColor: Theme.of(
+                    builder: (_) => GestClubDeleteDialog(
+                      title: AppLocalizations.of(
                         context,
-                      ).colorScheme.primaryContainer,
-                      title: Text(
-                        AppLocalizations.of(
-                          context,
-                        )!.adminEditarPagamentoDeleteTitle,
-                        style: GestClubTypography.headingMedium,
-                      ),
-                      content: Text(
-                        AppLocalizations.of(
-                          context,
-                        )!.adminEditarPagamentoDeleteText,
-                        style: GestClubTypography.body,
-                      ),
-                      actionsPadding: const EdgeInsets.all(
-                        GestClubSizes.sixteen,
-                      ),
-                      actionsOverflowButtonSpacing: GestClubSizes.eight,
-                      actions: [
-                        GestClubElevatedButton(
-                          onPressed: () => Navigator.pop(context, false),
-                          text: AppLocalizations.of(
-                            context,
-                          )!.adminEditarPagamentoDeleteCancel,
-                        ),
-                        GestClubElevatedButton.red(
-                          onPressed: () => Navigator.pop(context, true),
-                          text: AppLocalizations.of(
-                            context,
-                          )!.adminEditarPagamentoDeleteConfirm,
-                        ),
-                      ],
+                      )!.adminEditarPagamentoDeleteTitle,
+                      content: AppLocalizations.of(
+                        context,
+                      )!.adminEditarPagamentoDeleteText,
                     ),
                   );
 

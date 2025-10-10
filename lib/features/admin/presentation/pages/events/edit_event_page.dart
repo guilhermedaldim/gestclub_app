@@ -102,38 +102,13 @@ class _EditEventPageState extends State<EditEventPage> {
                     onPressed: () async {
                       final confirm = await showDialog<bool>(
                         context: context,
-                        builder: (_) => AlertDialog(
-                          backgroundColor: Theme.of(
+                        builder: (_) => GestClubDeleteDialog(
+                          title: AppLocalizations.of(
                             context,
-                          ).colorScheme.primaryContainer,
-                          title: Text(
-                            AppLocalizations.of(
-                              context,
-                            )!.adminEditarEventoDeleteTitle,
-                            style: GestClubTypography.headingMedium,
-                          ),
-                          content: Text(
-                            AppLocalizations.of(
-                              context,
-                            )!.adminEditarEventoDeleteText,
-                            style: GestClubTypography.body,
-                          ),
-                          actionsPadding: EdgeInsets.all(GestClubSizes.sixteen),
-                          actionsOverflowButtonSpacing: GestClubSizes.eight,
-                          actions: [
-                            GestClubElevatedButton(
-                              onPressed: () => Navigator.pop(context, false),
-                              text: AppLocalizations.of(
-                                context,
-                              )!.adminEditarEventoDeleteCancel,
-                            ),
-                            GestClubElevatedButton.red(
-                              onPressed: () => Navigator.pop(context, true),
-                              text: AppLocalizations.of(
-                                context,
-                              )!.adminEditarEventoDeleteConfirm,
-                            ),
-                          ],
+                          )!.adminEditarEventoDeleteTitle,
+                          content: AppLocalizations.of(
+                            context,
+                          )!.adminEditarEventoDeleteText,
                         ),
                       );
 
