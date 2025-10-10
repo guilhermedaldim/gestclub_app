@@ -1,7 +1,7 @@
 name: gestclub_app
 description: "GestClub App - Gerenciador Inteligente de clubes."
 publish_to: 'none'
-version: 1.0.0
+version: 1.0.1
 resolution: workspace
 
 environment:
