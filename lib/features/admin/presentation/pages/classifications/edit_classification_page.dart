@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
+import 'package:go_router/go_router.dart';
 
 class EditClassificationPage extends StatefulWidget {
   final UserEntity user;
@@ -17,6 +18,7 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
   late ClassificationsBloc _classificationsBloc;
   late SportCubit _sportCubit;
   late ClassCubit _classCubit;
+  late PlayerImageCubit _playerImageCubit;
 
   final ExpansibleController _sportsController = ExpansibleController();
   final ExpansibleController _classesController = ExpansibleController();
@@ -32,6 +34,7 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
 
     _sportCubit = context.getIt.get<SportCubit>();
     _classCubit = context.getIt.get<ClassCubit>();
+    _playerImageCubit = context.getIt.get<PlayerImageCubit>();
 
     _sportCubit.clear();
     _classCubit.clear();
@@ -39,411 +42,435 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener(
-      bloc: _classificationsBloc,
-      listener: (context, state) {
-        if (state is LoadingUpdateSportState ||
-            state is LoadingUpdateClassState ||
-            state is LoadingUpdatePlayerState) {
-          isLoading = true;
-        }
+    return BlocProvider(
+      create: (context) => context.getIt.get<PlayerImageCubit>(),
+      child: BlocListener(
+        bloc: _classificationsBloc,
+        listener: (context, state) {
+          if (state is LoadingUpdateSportState ||
+              state is LoadingUpdateClassState ||
+              state is LoadingUpdatePlayerState) {
+            isLoading = true;
+          }
 
-        if (state is ErrorUpdateSportState ||
-            state is ErrorUpdatePlayerState ||
-            state is ErrorUpdateClassState ||
-            state is ErrorDeleteSportState ||
-            state is ErrorDeleteClassState ||
-            state is ErrorDeletePlayerState) {
-          isLoading = false;
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            showGestClubSnackBar(
-              context: context,
-              message: (state as dynamic).error!,
-              backgroundColor: GestClubColors.red,
+          if (state is ErrorUpdateSportState ||
+              state is ErrorUpdatePlayerState ||
+              state is ErrorUpdateClassState ||
+              state is ErrorDeleteSportState ||
+              state is ErrorDeleteClassState ||
+              state is ErrorDeletePlayerState) {
+            isLoading = false;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              showGestClubSnackBar(
+                context: context,
+                message: (state as dynamic).error!,
+                backgroundColor: GestClubColors.red,
+              );
+            });
+          }
+
+          if (state is SuccessUpdateSportState) {
+            _callbackSuccessSport(
+              AppLocalizations.of(
+                context,
+              )!.adminEditarClassificacoesSportsUpdateSuccess,
             );
-          });
-        }
+          }
 
-        if (state is SuccessUpdateSportState) {
-          _callbackSuccessSport(
-            AppLocalizations.of(
-              context,
-            )!.adminEditarClassificacoesSportsUpdateSuccess,
-          );
-        }
+          if (state is SuccessDeleteSportState) {
+            _callbackSuccessSport(
+              AppLocalizations.of(
+                context,
+              )!.adminEditarClassificacoesSportsDeleteSuccess,
+            );
+          }
 
-        if (state is SuccessDeleteSportState) {
-          _callbackSuccessSport(
-            AppLocalizations.of(
-              context,
-            )!.adminEditarClassificacoesSportsDeleteSuccess,
-          );
-        }
+          if (state is SuccessUpdateClassState) {
+            _callbackSuccessClass(
+              AppLocalizations.of(
+                context,
+              )!.adminEditarClassificacoesClassesUpdateSuccess,
+            );
+          }
 
-        if (state is SuccessUpdateClassState) {
-          _callbackSuccessClass(
-            AppLocalizations.of(
-              context,
-            )!.adminEditarClassificacoesClassesUpdateSuccess,
-          );
-        }
+          if (state is SuccessDeleteClassState) {
+            _callbackSuccessClass(
+              AppLocalizations.of(
+                context,
+              )!.adminEditarClassificacoesClassesDeleteSuccess,
+            );
+          }
 
-        if (state is SuccessDeleteClassState) {
-          _callbackSuccessClass(
-            AppLocalizations.of(
-              context,
-            )!.adminEditarClassificacoesClassesDeleteSuccess,
-          );
-        }
+          if (state is SuccessUpdatePlayerState) {
+            _callbackSuccessPlayer(
+              AppLocalizations.of(
+                context,
+              )!.adminEditarClassificacoesPlayersUpdateSuccess,
+            );
+          }
 
-        if (state is SuccessUpdatePlayerState) {
-          _callbackSuccessPlayer(
-            AppLocalizations.of(
-              context,
-            )!.adminEditarClassificacoesPlayersUpdateSuccess,
-          );
-        }
-
-        if (state is SuccessDeletePlayerState) {
-          _callbackSuccessPlayer(
-            AppLocalizations.of(
-              context,
-            )!.adminEditarClassificacoesPlayersDeleteSuccess,
-          );
-        }
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            AppLocalizations.of(context)!.adminEditarClassificacoesAppBarTitle,
-            style: GestClubTypography.body,
+          if (state is SuccessDeletePlayerState) {
+            _callbackSuccessPlayer(
+              AppLocalizations.of(
+                context,
+              )!.adminEditarClassificacoesPlayersDeleteSuccess,
+            );
+          }
+        },
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(
+              AppLocalizations.of(
+                context,
+              )!.adminEditarClassificacoesAppBarTitle,
+              style: GestClubTypography.body,
+            ),
+            centerTitle: true,
           ),
-          centerTitle: true,
-        ),
-        body: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              /// Esportes
-              ExpansionTile(
-                controller: _sportsController,
-                title: Text(
-                  AppLocalizations.of(
-                    context,
-                  )!.adminEditarClassificacoesSportsTitle,
-                  style: GestClubTypography.headingMedium,
-                ),
-                initiallyExpanded: true,
-                onExpansionChanged: (value) {
-                  if (value) {
-                    _classificationsBloc.add(
-                      GetSportsByClubIdEvent(clubId: widget.user.clubId ?? ''),
-                    );
-                  }
-                },
-                children: [
-                  BlocBuilder<ClassificationsBloc, ClassificationsState>(
-                    bloc: _classificationsBloc,
-                    builder: (context, state) {
-                      if (state is LoadingSportsByClubIdState) {
-                        return Padding(
-                          padding: const EdgeInsets.all(GestClubSizes.sixteen),
-                          child: Column(
-                            children: [
-                              GestClubListTileShimmer(
-                                showLeading: false,
-                                showTrailing: true,
-                              ),
-                              GestClubListTileShimmer(
-                                showLeading: false,
-                                showTrailing: true,
-                              ),
-                            ],
-                          ),
-                        );
-                      }
-
-                      if (state is ErrorSportsByClubIdState) {
-                        return Center(
-                          child: Text(
-                            state.error!,
-                            style: GestClubTypography.body,
-                          ),
-                        );
-                      }
-
-                      if (state is SuccessSportsByClubIdState) {
-                        final sports = state.sports;
-
-                        return ListView.separated(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: sports.length,
-                          separatorBuilder: (_, _) => Divider(),
-                          itemBuilder: (context, index) {
-                            final sport = sports[index];
-                            return ListTile(
-                              title: Text(
-                                sport.name,
-                                style: GestClubTypography.body,
-                              ),
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton(
-                                    icon: Icon(Icons.edit),
-                                    onPressed: () => _editSport(sport),
-                                  ),
-                                  IconButton(
-                                    icon: Icon(Icons.delete),
-                                    onPressed: () => _deleteSport(sport),
-                                  ),
-                                ],
-                              ),
-                              contentPadding: EdgeInsets.only(
-                                left: GestClubSizes.twentyFour,
-                                right: GestClubSizes.sixteen,
-                              ),
-                              onTap: () {
-                                _sportCubit.select(sport);
-                                _classificationsBloc.add(
-                                  GetClassesByClubIdEvent(
-                                    clubId: widget.user.clubId ?? '',
-                                  ),
-                                );
-
-                                _sportsController.collapse();
-                                _classesController.expand();
-                              },
-                            );
-                          },
-                        );
-                      }
-                      return SizedBox.shrink();
-                    },
+          body: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// Esportes
+                ExpansionTile(
+                  controller: _sportsController,
+                  title: Text(
+                    AppLocalizations.of(
+                      context,
+                    )!.adminEditarClassificacoesSportsTitle,
+                    style: GestClubTypography.headingMedium,
                   ),
-                ],
-              ),
-
-              /// Classes
-              ExpansionTile(
-                controller: _classesController,
-                title: Text(
-                  AppLocalizations.of(
-                    context,
-                  )!.adminEditarClassificacoesClassesTitle,
-                  style: GestClubTypography.headingMedium,
-                ),
-                onExpansionChanged: (value) {
-                  if (value) {
-                    _classificationsBloc.add(
-                      GetClassesByClubIdEvent(clubId: widget.user.clubId ?? ''),
-                    );
-                  }
-                },
-                children: [
-                  BlocBuilder<ClassificationsBloc, ClassificationsState>(
-                    bloc: _classificationsBloc,
-                    builder: (context, state) {
-                      if (state is LoadingClassesByClubIdState) {
-                        return Padding(
-                          padding: const EdgeInsets.all(GestClubSizes.sixteen),
-                          child: Column(
-                            children: [
-                              GestClubListTileShimmer(
-                                showLeading: false,
-                                showTrailing: true,
-                              ),
-                              GestClubListTileShimmer(
-                                showLeading: false,
-                                showTrailing: true,
-                              ),
-                              GestClubListTileShimmer(
-                                showLeading: false,
-                                showTrailing: true,
-                              ),
-                            ],
-                          ),
-                        );
-                      }
-
-                      if (state is ErrorClassesByClubIdState) {
-                        return Center(
-                          child: Text(
-                            state.error!,
-                            style: GestClubTypography.body,
-                          ),
-                        );
-                      }
-
-                      if (state is SuccessClassesByClubIdState) {
-                        final selectedSport = _sportCubit.state;
-                        final classes = state.classes
-                            .where((c) => c.sportId == selectedSport?.id)
-                            .toList();
-
-                        if (classes.isEmpty) {
+                  initiallyExpanded: true,
+                  onExpansionChanged: (value) {
+                    if (value) {
+                      _classificationsBloc.add(
+                        GetSportsByClubIdEvent(
+                          clubId: widget.user.clubId ?? '',
+                        ),
+                      );
+                    }
+                  },
+                  children: [
+                    BlocBuilder<ClassificationsBloc, ClassificationsState>(
+                      bloc: _classificationsBloc,
+                      buildWhen: (previous, current) {
+                        return current is LoadingSportsByClubIdState ||
+                            current is ErrorSportsByClubIdState ||
+                            current is SuccessSportsByClubIdState;
+                      },
+                      builder: (context, state) {
+                        if (state is LoadingSportsByClubIdState) {
                           return Padding(
                             padding: const EdgeInsets.all(
                               GestClubSizes.sixteen,
                             ),
+                            child: Column(
+                              children: [
+                                GestClubListTileShimmer(
+                                  showLeading: false,
+                                  showTrailing: true,
+                                ),
+                                GestClubListTileShimmer(
+                                  showLeading: false,
+                                  showTrailing: true,
+                                ),
+                              ],
+                            ),
+                          );
+                        }
+
+                        if (state is ErrorSportsByClubIdState) {
+                          return Center(
                             child: Text(
-                              AppLocalizations.of(
-                                context,
-                              )!.adminEditarClassificacoesClassesEmpty,
+                              state.error!,
                               style: GestClubTypography.body,
                             ),
                           );
                         }
 
-                        return ListView.separated(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: classes.length,
-                          separatorBuilder: (_, _) => Divider(),
-                          itemBuilder: (context, index) {
-                            final classe = classes[index];
-                            return ListTile(
-                              title: Text(
-                                classe.name,
-                                style: GestClubTypography.body,
-                              ),
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton(
-                                    icon: Icon(Icons.edit),
-                                    onPressed: () => _editClass(classe),
-                                  ),
-                                  IconButton(
-                                    icon: Icon(Icons.delete),
-                                    onPressed: () => _deleteClass(classe),
-                                  ),
-                                ],
-                              ),
-                              contentPadding: EdgeInsets.only(
-                                left: GestClubSizes.twentyFour,
-                                right: GestClubSizes.sixteen,
-                              ),
-                              onTap: () {
-                                _classCubit.select(classe);
-                                if (_sportCubit.state?.category == 'tenis') {
+                        if (state is SuccessSportsByClubIdState) {
+                          final sports = state.sports;
+
+                          return ListView.separated(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: sports.length,
+                            separatorBuilder: (_, _) => Divider(),
+                            itemBuilder: (context, index) {
+                              final sport = sports[index];
+                              return ListTile(
+                                title: Text(
+                                  sport.name,
+                                  style: GestClubTypography.body,
+                                ),
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    IconButton(
+                                      icon: Icon(Icons.edit),
+                                      onPressed: () => _editSport(sport),
+                                    ),
+                                    IconButton(
+                                      icon: Icon(Icons.delete),
+                                      onPressed: () => _deleteSport(sport),
+                                    ),
+                                  ],
+                                ),
+                                contentPadding: EdgeInsets.only(
+                                  left: GestClubSizes.twentyFour,
+                                  right: GestClubSizes.sixteen,
+                                ),
+                                onTap: () {
+                                  _sportCubit.select(sport);
                                   _classificationsBloc.add(
-                                    GetTennisRankingEvent(
-                                      classId: classe.id ?? '',
+                                    GetClassesByClubIdEvent(
                                       clubId: widget.user.clubId ?? '',
                                     ),
                                   );
-                                } else {
-                                  _classificationsBloc.add(
-                                    GetBeachTennisClassificationEvent(
-                                      classId: classe.id ?? '',
-                                      clubId: widget.user.clubId ?? '',
-                                    ),
-                                  );
-                                }
 
-                                _classesController.collapse();
-                                _playersController.expand();
-                              },
-                            );
-                          },
-                        );
-                      }
-                      return SizedBox.shrink();
-                    },
-                  ),
-                ],
-              ),
-
-              /// Jogadores
-              ExpansionTile(
-                controller: _playersController,
-                title: Text(
-                  AppLocalizations.of(
-                    context,
-                  )!.adminEditarClassificacoesPlayersTitle,
-                  style: GestClubTypography.headingMedium,
+                                  _sportsController.collapse();
+                                  _classesController.expand();
+                                },
+                              );
+                            },
+                          );
+                        }
+                        return SizedBox.shrink();
+                      },
+                    ),
+                  ],
                 ),
-                children: [
-                  BlocBuilder<ClassificationsBloc, ClassificationsState>(
-                    bloc: _classificationsBloc,
-                    builder: (context, state) {
-                      if (state is LoadingTennisRankingState ||
-                          state is LoadingBeachTennisClassificationState) {
-                        return Padding(
-                          padding: const EdgeInsets.all(GestClubSizes.sixteen),
-                          child: Column(
-                            children: [
-                              GestClubListTileShimmer(
-                                showLeading: false,
-                                showTrailing: true,
-                              ),
-                              GestClubListTileShimmer(
-                                showLeading: false,
-                                showTrailing: true,
-                              ),
-                              GestClubListTileShimmer(
-                                showLeading: false,
-                                showTrailing: true,
-                              ),
-                            ],
-                          ),
-                        );
-                      }
 
-                      if (state is ErrorBeachTennisClassificationState) {
-                        return Padding(
-                          padding: const EdgeInsets.all(GestClubSizes.sixteen),
-                          child: Center(
-                            child: Text(
-                              state.error!,
-                              style: GestClubTypography.body,
+                /// Classes
+                ExpansionTile(
+                  controller: _classesController,
+                  title: Text(
+                    AppLocalizations.of(
+                      context,
+                    )!.adminEditarClassificacoesClassesTitle,
+                    style: GestClubTypography.headingMedium,
+                  ),
+                  onExpansionChanged: (value) {
+                    if (value) {
+                      _classificationsBloc.add(
+                        GetClassesByClubIdEvent(
+                          clubId: widget.user.clubId ?? '',
+                        ),
+                      );
+                    }
+                  },
+                  children: [
+                    BlocBuilder<ClassificationsBloc, ClassificationsState>(
+                      bloc: _classificationsBloc,
+                      builder: (context, state) {
+                        if (state is LoadingClassesByClubIdState) {
+                          return Padding(
+                            padding: const EdgeInsets.all(
+                              GestClubSizes.sixteen,
                             ),
-                          ),
-                        );
-                      }
-
-                      if (state is ErrorTennisRankingState) {
-                        return Padding(
-                          padding: const EdgeInsets.all(GestClubSizes.sixteen),
-                          child: Center(
-                            child: Text(
-                              state.error!,
-                              style: GestClubTypography.body,
+                            child: Column(
+                              children: [
+                                GestClubListTileShimmer(
+                                  showLeading: false,
+                                  showTrailing: true,
+                                ),
+                                GestClubListTileShimmer(
+                                  showLeading: false,
+                                  showTrailing: true,
+                                ),
+                                GestClubListTileShimmer(
+                                  showLeading: false,
+                                  showTrailing: true,
+                                ),
+                              ],
                             ),
-                          ),
-                        );
-                      }
+                          );
+                        }
 
-                      if (state is SuccessTennisRankingState ||
-                          state is SuccessBeachTennisClassificationState) {
-                        final players = (state as dynamic).players;
-                        if (players.isEmpty) {
+                        if (state is ErrorClassesByClubIdState) {
                           return Center(
-                            child: Padding(
+                            child: Text(
+                              state.error!,
+                              style: GestClubTypography.body,
+                            ),
+                          );
+                        }
+
+                        if (state is SuccessClassesByClubIdState) {
+                          final selectedSport = _sportCubit.state;
+                          final classes = state.classes
+                              .where((c) => c.sportId == selectedSport?.id)
+                              .toList();
+
+                          if (classes.isEmpty) {
+                            return Padding(
                               padding: const EdgeInsets.all(
                                 GestClubSizes.sixteen,
                               ),
                               child: Text(
                                 AppLocalizations.of(
                                   context,
-                                )!.adminEditarClassificacoesPlayersEmpty,
+                                )!.adminEditarClassificacoesClassesEmpty,
+                                style: GestClubTypography.body,
+                              ),
+                            );
+                          }
+
+                          return ListView.separated(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: classes.length,
+                            separatorBuilder: (_, _) => Divider(),
+                            itemBuilder: (context, index) {
+                              final classe = classes[index];
+                              return ListTile(
+                                title: Text(
+                                  classe.name,
+                                  style: GestClubTypography.body,
+                                ),
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    IconButton(
+                                      icon: Icon(Icons.edit),
+                                      onPressed: () => _editClass(classe),
+                                    ),
+                                    IconButton(
+                                      icon: Icon(Icons.delete),
+                                      onPressed: () => _deleteClass(classe),
+                                    ),
+                                  ],
+                                ),
+                                contentPadding: EdgeInsets.only(
+                                  left: GestClubSizes.twentyFour,
+                                  right: GestClubSizes.sixteen,
+                                ),
+                                onTap: () {
+                                  _classCubit.select(classe);
+                                  if (_sportCubit.state?.category == 'tenis') {
+                                    _classificationsBloc.add(
+                                      GetTennisRankingEvent(
+                                        classId: classe.id ?? '',
+                                        clubId: widget.user.clubId ?? '',
+                                      ),
+                                    );
+                                  } else {
+                                    _classificationsBloc.add(
+                                      GetBeachTennisClassificationEvent(
+                                        classId: classe.id ?? '',
+                                        clubId: widget.user.clubId ?? '',
+                                      ),
+                                    );
+                                  }
+
+                                  _classesController.collapse();
+                                  _playersController.expand();
+                                },
+                              );
+                            },
+                          );
+                        }
+                        return SizedBox.shrink();
+                      },
+                    ),
+                  ],
+                ),
+
+                /// Jogadores
+                ExpansionTile(
+                  controller: _playersController,
+                  title: Text(
+                    AppLocalizations.of(
+                      context,
+                    )!.adminEditarClassificacoesPlayersTitle,
+                    style: GestClubTypography.headingMedium,
+                  ),
+                  children: [
+                    BlocBuilder<ClassificationsBloc, ClassificationsState>(
+                      bloc: _classificationsBloc,
+                      builder: (context, state) {
+                        if (state is LoadingTennisRankingState ||
+                            state is LoadingBeachTennisClassificationState) {
+                          return Padding(
+                            padding: const EdgeInsets.all(
+                              GestClubSizes.sixteen,
+                            ),
+                            child: Column(
+                              children: [
+                                GestClubListTileShimmer(
+                                  showLeading: false,
+                                  showTrailing: true,
+                                ),
+                                GestClubListTileShimmer(
+                                  showLeading: false,
+                                  showTrailing: true,
+                                ),
+                                GestClubListTileShimmer(
+                                  showLeading: false,
+                                  showTrailing: true,
+                                ),
+                              ],
+                            ),
+                          );
+                        }
+
+                        if (state is ErrorBeachTennisClassificationState) {
+                          return Padding(
+                            padding: const EdgeInsets.all(
+                              GestClubSizes.sixteen,
+                            ),
+                            child: Center(
+                              child: Text(
+                                state.error!,
                                 style: GestClubTypography.body,
                               ),
                             ),
                           );
                         }
 
-                        return playersList(players);
-                      }
+                        if (state is ErrorTennisRankingState) {
+                          return Padding(
+                            padding: const EdgeInsets.all(
+                              GestClubSizes.sixteen,
+                            ),
+                            child: Center(
+                              child: Text(
+                                state.error!,
+                                style: GestClubTypography.body,
+                              ),
+                            ),
+                          );
+                        }
 
-                      return SizedBox.shrink();
-                    },
-                  ),
-                ],
-              ),
-            ],
+                        if (state is SuccessTennisRankingState ||
+                            state is SuccessBeachTennisClassificationState) {
+                          final players = (state as dynamic).players;
+                          if (players.isEmpty) {
+                            return Center(
+                              child: Padding(
+                                padding: const EdgeInsets.all(
+                                  GestClubSizes.sixteen,
+                                ),
+                                child: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.adminEditarClassificacoesPlayersEmpty,
+                                  style: GestClubTypography.body,
+                                ),
+                              ),
+                            );
+                          }
+
+                          return playersList(players);
+                        }
+
+                        return SizedBox.shrink();
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -459,10 +486,16 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
       itemBuilder: (context, index) {
         final player = players[index];
         return GestClubListTile(
-          leading: Text('${player.rank}', style: GestClubTypography.body),
+          leading: GestClubUserAvatar(
+            image: player.image,
+            text: player.name.initials,
+            rank: player.rank,
+            showBadge: true,
+            showMedal: false,
+          ),
           title: Text(player.name, style: GestClubTypography.body),
           subtitle: Text(
-            "${AppLocalizations.of(context)!.adminEditarClassificacoesPlayersInputPontos} : ${player.points ?? '-'}",
+            "${AppLocalizations.of(context)!.adminEditarClassificacoesPlayersInputPontos}: ${player.points ?? '-'}",
             style: GestClubTypography.paragraph,
           ),
           trailing: Row(
@@ -809,6 +842,7 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
       text: player.points.toString(),
     );
     final rankController = TextEditingController(text: player.rank.toString());
+    _playerImageCubit.setImageUrl(player.image);
 
     await showModalBottomSheet(
       context: context,
@@ -825,6 +859,7 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 AppLocalizations.of(
@@ -855,6 +890,32 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
                 )!.adminEditarClassificacoesPlayersInputRank,
                 keyboardType: TextInputType.number,
               ),
+              SizedBox(height: GestClubSizes.sixteen),
+              Text('Imagem do jogador: ', style: GestClubTypography.body),
+              SizedBox(height: GestClubSizes.sixteen),
+              BlocBuilder<PlayerImageCubit, String?>(
+                bloc: _playerImageCubit,
+                builder: (context, imageUrl) {
+                  return Center(
+                    child: InkWell(
+                      onTap: () async => await _playerImageCubit.pickLogo(),
+                      child: imageUrl == null
+                          ? gestClubAppNoImagePreview(
+                              context,
+                              text: AppLocalizations.of(
+                                context,
+                              )!.adminEditarClassificacoesPlayersNenhumaImagemSelecionada,
+                            )
+                          : ClipRRect(
+                              borderRadius: BorderRadius.circular(
+                                GestClubSizes.sixteen,
+                              ),
+                              child: gestClubAppImagePreview(imageUrl),
+                            ),
+                    ),
+                  );
+                },
+              ),
               const SizedBox(height: GestClubSizes.twentyFour),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -876,7 +937,13 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
 
                       return Flexible(
                         child: GestClubElevatedButton(
-                          onPressed: () {
+                          onPressed: () async {
+                            final finalImageUrl = await _playerImageCubit
+                                .uploadImage(
+                                  context: context,
+                                  playerId: player.id,
+                                );
+
                             final updated = player.copyWith(
                               name: nameController.text.trim(),
                               points:
@@ -885,9 +952,11 @@ class _EditClassificationPageState extends State<EditClassificationPage> {
                               rank:
                                   int.tryParse(rankController.text) ??
                                   player.rank,
+                              image: finalImageUrl,
                             );
                             onSave(updated);
-                            Navigator.of(context).pop();
+                            // ignore: use_build_context_synchronously
+                            context.pop();
                           },
                           text: AppLocalizations.of(
                             context,

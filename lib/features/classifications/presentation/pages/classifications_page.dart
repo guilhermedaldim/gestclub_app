@@ -420,6 +420,8 @@ class _ClassificationsPageState extends State<ClassificationsPage>
             itemBuilder: (_, index) {
               final player = players[index];
               return GestClubClassificationTile(
+                image: player.image,
+                initials: player.name.initials,
                 rank: player.rank ?? 0,
                 name: player.name,
                 points: player.points ?? 0,

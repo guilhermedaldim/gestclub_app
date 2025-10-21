@@ -244,6 +244,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get adminCadastrarUsuarioSuccess => 'Usuário criado com sucesso!';
 
   @override
+  String get adminCadastrarUsuarioTextNenhumaImagemSelecionada =>
+      'Nenhuma imagem selecionada';
+
+  @override
   String get adminEditarUsuarioAppBarTitle => 'Editar Usuário';
 
   @override
@@ -280,6 +284,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get adminEditarUsuarioDeleteConfirm => 'Excluir';
+
+  @override
+  String get adminEditarUsuarioTextNenhumaImagemSelecionada =>
+      'Nenhuma imagem selecionada';
 
   @override
   String get adminListUsuarioAppBarTitle => 'Selecionar usuário';
@@ -617,6 +625,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get adminCadastrarJogadorSuccess => 'Jogador cadastrado com sucesso!';
 
   @override
+  String get adminCadastrarJogadorNenhumaImagemSelecionada =>
+      'Nenhuma imagem selecionada';
+
+  @override
   String get adminEditarClassificacoesAppBarTitle =>
       'Editar Esportes, Classes e Jogadores';
 
@@ -705,6 +717,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get adminEditarClassificacoesPlayersEmpty =>
       'Nenhum jogador nesta classe';
+
+  @override
+  String get adminEditarClassificacoesPlayersNenhumaImagemSelecionada =>
+      'Nenhuma imagem selecionada';
 
   @override
   String get adminEditarClassificacoesButtonCancelar => 'Cancelar';

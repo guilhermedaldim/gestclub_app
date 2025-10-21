@@ -30,7 +30,9 @@ class _HomePageState extends State<HomePage> {
 
     final authLocalDatabase = context.getIt.get<AuthLocalDatabase>();
     authLocalDatabase.getUser().then((userId) {
-      if (userId != null) _authBloc.add(CurrentUser());
+      if (userId != null) {
+        _authBloc.add(CurrentUser());
+      }
     });
   }
 
@@ -201,7 +203,8 @@ class _HomePageState extends State<HomePage> {
             return Padding(
               padding: const EdgeInsets.all(GestClubSizes.sixteen),
               child: GestClubUserCard(
-                initials: user.name?.initials ?? '',
+                image: user.image,
+                initials: user.name?.initials,
                 name: user.name ?? '',
                 category: user.category?.translated ?? '',
                 clubName: _clubCubit.state?.name ?? '',
