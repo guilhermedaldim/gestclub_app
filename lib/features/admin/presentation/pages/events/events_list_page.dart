@@ -78,12 +78,12 @@ class _EventsListPageState extends State<EventsListPage> {
                   leading: event.image != null
                       ? ClipRRect(
                           borderRadius: BorderRadius.circular(
-                            GestClubSizes.eight,
+                            GestClubSizes.twentyFour,
                           ),
                           child: Image.network(
                             event.image!,
-                            width: GestClubSizes.forty,
-                            height: GestClubSizes.forty,
+                            width: GestClubSizes.fortyEight,
+                            height: GestClubSizes.fortyEight,
                             fit: BoxFit.cover,
                           ),
                         )
