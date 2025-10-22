@@ -78,12 +78,12 @@ class _SpacesListPageState extends State<SpacesListPage> {
                   leading: space.image != null
                       ? ClipRRect(
                           borderRadius: BorderRadius.circular(
-                            GestClubSizes.eight,
+                            GestClubSizes.twentyFour,
                           ),
                           child: Image.network(
                             space.image!,
-                            width: GestClubSizes.forty,
-                            height: GestClubSizes.forty,
+                            width: GestClubSizes.fortyEight,
+                            height: GestClubSizes.fortyEight,
                             fit: BoxFit.cover,
                           ),
                         )

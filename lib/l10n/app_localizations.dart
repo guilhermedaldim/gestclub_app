@@ -544,6 +544,12 @@ abstract class AppLocalizations {
   /// **'Usuário criado com sucesso!'**
   String get adminCadastrarUsuarioSuccess;
 
+  /// No description provided for @adminCadastrarUsuarioTextNenhumaImagemSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma imagem selecionada'**
+  String get adminCadastrarUsuarioTextNenhumaImagemSelecionada;
+
   /// No description provided for @adminEditarUsuarioAppBarTitle.
   ///
   /// In pt, this message translates to:
@@ -615,6 +621,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Excluir'**
   String get adminEditarUsuarioDeleteConfirm;
+
+  /// No description provided for @adminEditarUsuarioTextNenhumaImagemSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma imagem selecionada'**
+  String get adminEditarUsuarioTextNenhumaImagemSelecionada;
 
   /// No description provided for @adminListUsuarioAppBarTitle.
   ///
@@ -1234,6 +1246,12 @@ abstract class AppLocalizations {
   /// **'Jogador cadastrado com sucesso!'**
   String get adminCadastrarJogadorSuccess;
 
+  /// No description provided for @adminCadastrarJogadorNenhumaImagemSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma imagem selecionada'**
+  String get adminCadastrarJogadorNenhumaImagemSelecionada;
+
   /// No description provided for @adminEditarClassificacoesAppBarTitle.
   ///
   /// In pt, this message translates to:
@@ -1389,6 +1407,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nenhum jogador nesta classe'**
   String get adminEditarClassificacoesPlayersEmpty;
+
+  /// No description provided for @adminEditarClassificacoesPlayersNenhumaImagemSelecionada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma imagem selecionada'**
+  String get adminEditarClassificacoesPlayersNenhumaImagemSelecionada;
 
   /// No description provided for @adminEditarClassificacoesButtonCancelar.
   ///

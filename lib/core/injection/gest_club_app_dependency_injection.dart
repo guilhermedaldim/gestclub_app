@@ -37,6 +37,9 @@ class GestClubAppDependencyInjection {
     // User Category Cubit
     getIt.registerLazySingleton<UserCategoryCubit>(() => UserCategoryCubit());
 
+    // User Image Cubit
+    getIt.registerLazySingleton<UserImageCubit>(() => UserImageCubit());
+
     // Club Logo Cubit
     getIt.registerLazySingleton<ClubLogoCubit>(() => ClubLogoCubit());
 
@@ -71,6 +74,9 @@ class GestClubAppDependencyInjection {
 
     //Classifications Class Cubit
     getIt.registerLazySingleton<ClassCubit>(() => ClassCubit());
+
+    // Classifications Player Image Cubit
+    getIt.registerLazySingleton<PlayerImageCubit>(() => PlayerImageCubit());
 
     //Payments Status Cubit
     getIt.registerLazySingleton<PaymentStatusCubit>(() => PaymentStatusCubit());

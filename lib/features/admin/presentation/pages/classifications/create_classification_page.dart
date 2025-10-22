@@ -20,6 +20,7 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
   late ClassificationsBloc _classificationsBloc;
   late SportCubit _sportCubit;
   late ClassCubit _classCubit;
+  late PlayerImageCubit _playerImageCubit;
 
   final _formKey = GlobalKey<FormState>();
   final _formKeyModal = GlobalKey<FormState>();
@@ -39,9 +40,11 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
       ..add(GetSportsByClubIdEvent(clubId: widget.user.clubId ?? ''));
     _sportCubit = context.getIt.get<SportCubit>();
     _classCubit = context.getIt.get<ClassCubit>();
+    _playerImageCubit = context.getIt.get<PlayerImageCubit>();
 
     _sportCubit.clear();
     _classCubit.clear();
+    _playerImageCubit.clearImage();
     playerNameController.clear();
     playerPointsController.clear();
     playerRankController.clear();
@@ -54,6 +57,7 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
       providers: [
         BlocProvider<SportCubit>.value(value: _sportCubit),
         BlocProvider<ClassCubit>.value(value: _classCubit),
+        BlocProvider<PlayerImageCubit>.value(value: _playerImageCubit),
       ],
       child: BlocListener<ClassificationsBloc, ClassificationsState>(
         bloc: _classificationsBloc,
@@ -199,6 +203,11 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                     /// Dropdown de esportes
                     BlocBuilder<ClassificationsBloc, ClassificationsState>(
                       bloc: _classificationsBloc,
+                      buildWhen: (previous, current) {
+                        return current is LoadingSportsByClubIdState ||
+                            current is ErrorSportsByClubIdState ||
+                            current is SuccessSportsByClubIdState;
+                      },
                       builder: (context, state) {
                         final isLoadingSports =
                             state is LoadingSportsByClubIdState;
@@ -305,6 +314,15 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                     /// Dropdown de classes
                     BlocBuilder<ClassificationsBloc, ClassificationsState>(
                       bloc: _classificationsBloc,
+                      buildWhen: (previous, current) {
+                        return current is LoadingClassesByClubIdState ||
+                            current is LoadingBeachTennisClassesState ||
+                            current is LoadingTennisClassesState ||
+                            current is ErrorSportsByClubIdState ||
+                            current is SuccessSportsByClubIdState ||
+                            current is SuccessTennisClassesState ||
+                            current is SuccessBeachTennisClassesState;
+                      },
                       builder: (context, state) {
                         final isLoadingClasses =
                             state is LoadingClassesByClubIdState ||
@@ -446,6 +464,32 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                       )!.adminCadastrarJogadorInputRank,
                       keyboardType: TextInputType.number,
                     ),
+                    SizedBox(height: GestClubSizes.sixteen),
+                    Text('Imagem do jogador: ', style: GestClubTypography.body),
+                    SizedBox(height: GestClubSizes.sixteen),
+                    BlocBuilder<PlayerImageCubit, String?>(
+                      builder: (context, imageUrl) {
+                        return Center(
+                          child: InkWell(
+                            onTap: () async =>
+                                await _playerImageCubit.pickLogo(),
+                            child: imageUrl == null
+                                ? gestClubAppNoImagePreview(
+                                    context,
+                                    text: AppLocalizations.of(
+                                      context,
+                                    )!.adminCadastrarJogadorNenhumaImagemSelecionada,
+                                  )
+                                : ClipRRect(
+                                    borderRadius: BorderRadius.circular(
+                                      GestClubSizes.sixteen,
+                                    ),
+                                    child: gestClubAppImagePreview(imageUrl),
+                                  ),
+                          ),
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -467,7 +511,7 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                             context,
                           )!.adminCadastrarJogadorButton,
                           isLoading: isLoading,
-                          onPressed: () {
+                          onPressed: () async {
                             if (_formKey.currentState!.validate()) {
                               final selectedSport = _sportCubit.state;
                               final selectedClass = _classCubit.state;
@@ -476,6 +520,9 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                                   selectedClass == null) {
                                 return;
                               }
+
+                              final finalImageUrl = await _playerImageCubit
+                                  .uploadImage(context: context);
 
                               if (selectedSport.id == null) {
                                 // Esporte ainda não existe -> cria primeiro
@@ -501,6 +548,7 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                                       ),
                                       clubId: widget.user.clubId ?? '',
                                       classId: selectedClass.id ?? '',
+                                      image: finalImageUrl,
                                     ),
                                   ),
                                 );
@@ -518,6 +566,7 @@ class _CreateClassificationPageState extends State<CreateClassificationPage> {
                                       ),
                                       clubId: widget.user.clubId ?? '',
                                       classId: selectedClass.id ?? '',
+                                      image: finalImageUrl,
                                     ),
                                   ),
                                 );

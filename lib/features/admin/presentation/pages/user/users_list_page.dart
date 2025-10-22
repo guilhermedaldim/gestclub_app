@@ -76,7 +76,10 @@ class _UsersListPageState extends State<UsersListPage> {
                     user?.name ?? '',
                     style: GestClubTypography.paragraph,
                   ),
-                  leading: GestClubUserAvatar(text: user?.name?.initials ?? ''),
+                  leading: GestClubUserAvatar(
+                    image: user?.image,
+                    text: user?.name?.initials,
+                  ),
                   onTap: () {
                     context
                         .pushNamed(GestClubConstants.adminEditUser, extra: user)
