@@ -7,8 +7,9 @@ import 'package:go_router/go_router.dart';
 
 class AppointmentsPage extends StatefulWidget {
   final UserEntity user;
+  final ClubEntity? club;
 
-  const AppointmentsPage({super.key, required this.user});
+  const AppointmentsPage({super.key, required this.user, required this.club});
 
   @override
   State<AppointmentsPage> createState() => _AppointmentsPageState();
@@ -112,7 +113,11 @@ class _AppointmentsPageState extends State<AppointmentsPage>
                           button: GestClubElevatedButton(
                             onPressed: () => context.pushNamed(
                               GestClubConstants.appointmentsBook,
-                              extra: {'space': space, 'user': widget.user},
+                              extra: {
+                                'space': space,
+                                'user': widget.user,
+                                'club': widget.club,
+                              },
                             ),
                             text: AppLocalizations.of(
                               context,

@@ -4,15 +4,19 @@ import 'package:gestclub_app/lib.dart';
 import 'package:gestclub_core/gestclub_core.dart';
 import 'package:gestclub_design_system/gestclub_design_system.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 
 class AppointmentsBookPage extends StatefulWidget {
   final UserEntity user;
   final SpaceEntity space;
+  final ClubEntity club;
 
   const AppointmentsBookPage({
     super.key,
     required this.user,
     required this.space,
+    required this.club,
   });
 
   @override
@@ -129,12 +133,30 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
                         }
 
                         if (state is SuccessAppointmentCreateState) {
+                          final appointment = state.appointment;
+
+                          final reservation = {
+                            'location': appointment.space.name,
+                            'label': DateFormat(
+                              'HH:mm',
+                            ).format(appointment.date ?? DateTime.now()),
+                            'date': appointment.date?.formatFullDateTime(),
+                            'reservedBy': appointment.user.name,
+                          };
+
                           WidgetsBinding.instance.addPostFrameCallback((_) {
                             showGestClubSnackBar(
                               context: context,
                               message:
                                   '${AppLocalizations.of(context)!.appointmentsBookAgendadoComSucesso} ${currentDate.formatFullDateTime()}',
                               backgroundColor: GestClubColors.green,
+                              actionLabel: 'Compartilhar',
+                              actionBackgroundColor:
+                                  GestClubColors.backgroundLighter,
+                              actionTextColor: GestClubColors.green,
+                              onActionPressed: () =>
+                                  shareReservation(reservation),
+                              duration: Duration(seconds: 8),
                             );
                           });
 
@@ -190,26 +212,66 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
     List<Map<String, Map<String, dynamic>>> slots,
     List<AppointmentEntity> appointments,
   ) {
-    final allSlots = slots.map((slotMap) {
-      final label = slotMap.keys.first;
-      final slot = slotMap.values.first;
-      final slotStart = slot['start'] as DateTime;
-      final slotEnd = slot['end'] as DateTime;
+    final now = DateTime.now();
+    const int nextDayOpenHour = 18; // 18h
 
-      final reservedAppointment = appointments
-          .where((a) => a.date?.isAtSameMomentAs(slotStart) ?? false)
-          .cast<AppointmentEntity?>()
-          .toList()
-          .firstOrNull;
+    final today = DateTime(now.year, now.month, now.day);
+    final tomorrow = today.add(const Duration(days: 1));
 
-      return {
-        'label': label,
-        'start': slotStart,
-        'end': slotEnd,
-        'isReserved': reservedAppointment != null,
-        'reservedBy': reservedAppointment?.user.name,
-      };
-    }).toList();
+    final allSlots = slots
+        .map((slotMap) {
+          final label = slotMap.keys.first;
+          final slot = slotMap.values.first;
+          final slotStart = slot['start'] as DateTime;
+          final slotEnd = slot['end'] as DateTime;
+
+          final slotDay = DateTime(
+            slotStart.year,
+            slotStart.month,
+            slotStart.day,
+          );
+
+          // REGRA 1: não mostrar horários no passado (se for hoje)
+          if (slotDay == today && slotStart.isBefore(now)) {
+            return null;
+          }
+
+          // REGRA 2: só abrir amanhã após 18h
+          if (slotDay == tomorrow && widget.space.type == SpaceType.court) {
+            final openTomorrowAt = DateTime(
+              today.year,
+              today.month,
+              today.day,
+              nextDayOpenHour,
+            );
+
+            if (now.isBefore(openTomorrowAt)) {
+              return null;
+            }
+          }
+
+          // REGRA 3: bloquear dias depois de amanhã
+          if (slotDay.isAfter(tomorrow) &&
+              widget.space.type == SpaceType.court) {
+            return null;
+          }
+
+          final reservedAppointment = appointments
+              .where((a) => a.date?.isAtSameMomentAs(slotStart) ?? false)
+              .cast<AppointmentEntity?>()
+              .toList()
+              .firstOrNull;
+
+          return {
+            'label': label,
+            'start': slotStart,
+            'end': slotEnd,
+            'isReserved': reservedAppointment != null,
+            'reservedBy': reservedAppointment?.user.name,
+          };
+        })
+        .whereType<Map<String, dynamic>>()
+        .toList();
 
     return {
       'Manhã': allSlots.where((date) {
@@ -258,5 +320,19 @@ class _AppointmentsBookPageState extends State<AppointmentsBookPage> {
         ),
       );
     }
+  }
+
+  void shareReservation(Map<String, dynamic> reservation) {
+    final text =
+        '''📅 *Reserva confirmada no ${widget.club.name}!*
+
+📍 Local: ${reservation['location'] ?? 'Gest Club'}
+🕒 Horário: ${reservation['label']}
+📆 Data: ${reservation['date']}
+👤 Reservado por: ${reservation['reservedBy']}
+
+Qualquer coisa me avisa 👍''';
+
+    SharePlus.instance.share(ShareParams(text: text));
   }
 }
