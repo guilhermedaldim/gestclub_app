@@ -116,7 +116,7 @@ class _HomePageState extends State<HomePage> {
                               children: [
                                 _buildHomeContent(user: user),
                                 ClassificationsPage(user: user),
-                                AppointmentsPage(user: user),
+                                AppointmentsPage(user: user, club: club),
                                 PaymentsHistoryPage(club: club, user: user),
                                 user.category == CategoryType.admin
                                     ? AdminPage(club: club, user: user)

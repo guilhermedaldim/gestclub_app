@@ -52,8 +52,13 @@ class AppRouter {
           GoRoute(
             path: GestClubConstants.pathAppointments,
             name: GestClubConstants.appointments,
-            builder: (context, state) =>
-                AppointmentsPage(user: state.extra as UserEntity),
+            builder: (context, state) {
+              final map = state.extra as Map<String, dynamic>;
+              final user = map['user'] as UserEntity;
+              final club = map['club'] as ClubEntity;
+
+              return AppointmentsPage(user: user, club: club);
+            },
             routes: [
               GoRoute(
                 path: GestClubConstants.pathAppointmentsBook,
@@ -62,8 +67,13 @@ class AppRouter {
                   final map = state.extra as Map<String, dynamic>;
                   final space = map['space'] as SpaceEntity;
                   final user = map['user'] as UserEntity;
+                  final club = map['club'] as ClubEntity;
 
-                  return AppointmentsBookPage(space: space, user: user);
+                  return AppointmentsBookPage(
+                    space: space,
+                    user: user,
+                    club: club,
+                  );
                 },
               ),
             ],
